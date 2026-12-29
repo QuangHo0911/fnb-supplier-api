@@ -5,5 +5,5 @@
 ## Quy tắc an toàn
 - Luôn chạy `rae` với `--isolated` để loại bỏ cookie, token và PII trước khi sinh code.
 - **Không commit** file `.har`, cookie, token, API key, hay raw snapshot vào Git.
-- Lưu `.har` / raw snapshot cần giữ tại `/Users/apple/Artifacts/fnb-supplier-api/` rồi chạy `python3 /Users/apple/opc/spine/artifact_seal.py seal /Users/apple/Artifacts`.
+- Lưu `.har` / raw snapshot cần giữ tại `~/Artifacts/fnb-supplier-api/` rồi chạy `python3 ~/opc/spine/artifact_seal.py seal ~/Artifacts`.
 - Mọi connector phải đi qua adapter tương ứng trong `src/fnb_supplier_api/adapters/` trước khi gọi `POST /v1/ingest/offers`.

@@ -17,7 +17,7 @@ Control plane: Antigravity (`invoke_subagent`).
 - **C2.1 (C1 user):** Zero fabrication of supplier info (missing phone/address/brand/origin/VAT must be explicitly flagged as `null` / `UNKNOWN` / `OPEN[blocking]`, never invented).
 - **C2.2 (C2 user):** Zero API format violations (every row validated through canonical Pydantic schemas + Hard Gates; quarantine failures clearly separated and counted).
 - **C2.3 (C3 user):** Zero mismatch vs live Kamereo product information (names, prices, units, VAT flags, URLs, brands, availability match Kamereo).
-- **C2.4:** Respect anti-bot/CAPTCHA boundaries — never bypass CAPTCHA or auth gates; store raw `.har`/snapshots under `/Users/apple/Artifacts/fnb-supplier-api/` and seal with `artifact_seal.py` (never commit secrets or heavy data to Git).
+- **C2.4:** Respect anti-bot/CAPTCHA boundaries — never bypass CAPTCHA or auth gates; store raw `.har`/snapshots under `~/Artifacts/fnb-supplier-api/` and seal with `artifact_seal.py` (never commit secrets or heavy data to Git).
 - **V2.1 (V user):** Independently verify API output against live `https://kamereo.vn/` using **3 separate checker sessions on `Model: "flash"`** (stratified sampling + boundary/edge items + count reconciliation).
 - **GATE-2:** **STOP** and present Step 2 Markdown table + verification findings + coverage proof for Quang's approval before proceeding to Step 3.
 

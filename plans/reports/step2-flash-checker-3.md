@@ -1,7 +1,7 @@
 # STEP2-FLASH-CHECKER-3 Report — Live Browser Visual Verification (`kamereo.vn`)
 
 > **Attempt ID:** `step2-flash-checker-3-a1` · **Conversation ID:** `e611c72d-ef1e-471c-8d2c-2a813799ebe7` · **Model:** `flash` · **Role:** VERIFY (`browser`, host-verified origin `https://kamereo.vn`, zero blocked origins)
-> **Host screenshot proof:** `/Users/apple/.gemini/antigravity/brain/96040795-cd6b-47ef-b94a-561b0f261121/browser_evidence/e611c72d-ef1e-471c-8d2c-2a813799ebe7/final_step_22.png`
+> **Host screenshot proof:** `~/.gemini/antigravity/brain/96040795-cd6b-47ef-b94a-561b0f261121/browser_evidence/e611c72d-ef1e-471c-8d2c-2a813799ebe7/final_step_22.png`
 
 ## 1. Contact / Distributor Info (`https://kamereo.vn/lien-he-kamereo`)
 - **HCM (`Miền Nam`):** `Tòa nhà The Manor Officetel, 89 Nguyễn Hữu Cảnh, Thạnh Mỹ Tây, TP Hồ Chí Minh.`

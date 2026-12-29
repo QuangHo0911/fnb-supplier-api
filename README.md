@@ -3,9 +3,9 @@
 > **Mục tiêu:** API tổng hợp thông tin nhà cung cấp F&B từ nguồn công khai tại **Hồ Chí Minh (`HCM`)**, **Hà Nội (`HAN`)** và **Đà Nẵng (`DAD`)**, kèm Hard Gate thương hiệu (fail-closed), provenance nguồn URL, vai trò đơn vị bán (`distributor`), và ánh xạ danh mục động.
 
 ## Vị trí trong hệ thống `~/opc`
-- **Tầng:** `T1` *(Công cụ & API dùng chung — tạm đặt `visibility: private`; đổi sang `T2` nếu chứa bảng giá/hợp đồng mật của khách hàng)*
-- **Đường dẫn:** `/Users/apple/Products/fnb-supplier-api`
-- **Kho dữ liệu nặng ngoài Git (`.har`, raw snapshots, preview DB):** `/Users/apple/Artifacts/fnb-supplier-api/`
+- **Tầng:** `T1` *(Công cụ & API dùng chung — `visibility: public`; chuyển sang `private`/`T2` nếu chứa bảng giá/hợp đồng mật của khách hàng)*
+- **Đường dẫn:** `~/Products/fnb-supplier-api`
+- **Kho dữ liệu nặng ngoài Git (`.har`, raw snapshots, preview DB):** `~/Artifacts/fnb-supplier-api/`
 
 ## Tech stack
 - **Python 3.12+ + `uv`** (đồng bộ trực tiếp với `kalil0321/reverse-api-engineer` / `rae`)
@@ -35,7 +35,7 @@ uv run uvicorn fnb_supplier_api.main:app --reload
 uv run fnb-refresh-kamereo --regions HCM,HN --limit 10 --dry-run
 
 # Cập nhật toàn bộ vào DB mặc định (lưu raw snapshot ngoài Git):
-uv run fnb-refresh-kamereo --regions HCM,HN --raw-out /Users/apple/Artifacts/fnb-supplier-api/kamereo_latest_raw.json
+uv run fnb-refresh-kamereo --regions HCM,HN --raw-out ~/Artifacts/fnb-supplier-api/kamereo_latest_raw.json
 
 # Hoặc đẩy qua HTTP API đang chạy:
 uv run fnb-refresh-kamereo --regions HCM,HN --api-url http://127.0.0.1:8000
@@ -72,4 +72,4 @@ uv run fnb-refresh-kamereo --regions HCM,HN --api-url http://127.0.0.1:8000
 
 ## Trạng thái
 - Hoàn tất khung API, 2 migration Alembic (`0001_initial` → `0002_hard_gate_fixes`), sửa toàn bộ `M-01..M-22`, connector/adapter/CLI `fnb-refresh-kamereo` đã kiểm chứng với dữ liệu thật `kamereo.vn` (`HCM` + `HN`).
-- Chưa cấu hình auth/rate-limit deploy hay đẩy lên GitHub remote.
+- Chưa cấu hình auth/rate-limit cho môi trường deploy.

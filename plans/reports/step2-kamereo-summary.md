@@ -24,10 +24,10 @@
   - *(Lưu ý trung thực: trang `/lien-he-kamereo` & `main.0b1613a7.js` xác nhận `0812 46 37 27`, `info@kamereo.vn` và địa chỉ 2 tòa nhà; riêng số `0902 163 816` và chi tiết `Tầng 1` / `Tầng 13` / `Phường Dịch Vọng Hậu` lấy trực tiếp từ `detailsV2` trong GraphQL sản phẩm như `GRO289`.)*
 
 ## Tệp đầu ra (ngoài Git, đã niêm phong `Artifacts/manifest.json`)
-- **Bảng Markdown toàn bộ 4.155 dòng để duyệt:** `/Users/apple/Artifacts/fnb-supplier-api/kamereo_products_table.md` (`3.968` offer + `187` quarantine)
-- **Canonical JSON:** `/Users/apple/Artifacts/fnb-supplier-api/kamereo_canonical_offers.json`
-- **Quarantine JSON:** `/Users/apple/Artifacts/fnb-supplier-api/kamereo_quarantine.json`
-- **Preview SQLite DB:** `/Users/apple/Artifacts/fnb-supplier-api/kamereo_step2_preview.db`
+- **Bảng Markdown toàn bộ 4.155 dòng để duyệt:** `~/Artifacts/fnb-supplier-api/kamereo_products_table.md` (`3.968` offer + `187` quarantine)
+- **Canonical JSON:** `~/Artifacts/fnb-supplier-api/kamereo_canonical_offers.json`
+- **Quarantine JSON:** `~/Artifacts/fnb-supplier-api/kamereo_quarantine.json`
+- **Preview SQLite DB:** `~/Artifacts/fnb-supplier-api/kamereo_step2_preview.db`
 
 ## Kết quả 3 checker độc lập (model `flash`)
 - **Checker 1 (`66d6516d-4a2a-45c5-9b72-9abe49f8456b`, GraphQL live):** [step2-flash-checker-1.md](step2-flash-checker-1.md) — lượt 2: **`30/30` khớp tuyệt đối** (20 HN + 10 HCM).
