@@ -54,6 +54,10 @@ uv run fnb-refresh-cloudmart --regions DAD,HCM --db-url "sqlite:///$HOME/Artifac
 # HiFood (Hà Nội — Sapo /products.json; 0 thông báo VAT trên web/chính sách -> giữ price_includes_vat=None):
 uv run fnb-refresh-hifood --regions HAN --limit 10 --dry-run
 uv run fnb-refresh-hifood --regions HAN --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/hifood/hifood_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/hifood/hifood_latest_raw.json"
+
+# Vinbar (TP.HCM — Haravan /collections/all/products.json; /pages/chinh-sach-ban-hang ghi đã gồm VAT nhưng không ghi %, không bịa VAT %):
+uv run fnb-refresh-vinbar --regions HCM --limit 10 --dry-run
+uv run fnb-refresh-vinbar --regions HCM --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/vinbar/vinbar_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/vinbar/vinbar_latest_raw.json"
 ```
 
 ## Thiết kế dữ liệu cốt lõi
