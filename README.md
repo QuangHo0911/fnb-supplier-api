@@ -42,6 +42,10 @@ uv run fnb-refresh-kamereo --regions HCM,HN --api-url http://127.0.0.1:8000
 # Food Life (Đà Nẵng — WooCommerce Store API; giá chưa/đã gồm VAT không đồng nhất theo SP, không bịa VAT):
 uv run fnb-refresh-foodlife --regions DAD --limit 10 --dry-run
 uv run fnb-refresh-foodlife --regions DAD --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/foodlife/foodlife_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/foodlife/foodlife_latest_raw.json"
+
+# TopVietFood (Đà Nẵng — WooCommerce Store API; ~50 SP ghi đã gồm VAT nhưng không ghi %, không bịa VAT %):
+uv run fnb-refresh-topvietfood --regions DAD --limit 10 --dry-run
+uv run fnb-refresh-topvietfood --regions DAD --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/topvietfood/topvietfood_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/topvietfood/topvietfood_latest_raw.json"
 ```
 
 ## Thiết kế dữ liệu cốt lõi
