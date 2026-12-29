@@ -21,6 +21,7 @@ dev = [
 
 [project.scripts]
 fnb-refresh-kamereo = "fnb_supplier_api.scripts.refresh_kamereo:main"
+fnb-refresh-foodlife = "fnb_supplier_api.scripts.refresh_foodlife:main"
 
 [build-system]
 requires = ["hatchling"]

@@ -36,6 +36,14 @@ uv run fnb-refresh-kamereo --regions HCM,HN --raw-out ~/Artifacts/fnb-supplier-a
 uv run fnb-refresh-kamereo --regions HCM,HN --api-url http://127.0.0.1:8000
 ```
 
+## Cập nhật dữ liệu từ các nguồn Batch 1 (`fnb-refresh-<slug>`)
+
+```bash
+# Food Life (Đà Nẵng — WooCommerce Store API; giá chưa/đã gồm VAT không đồng nhất theo SP, không bịa VAT):
+uv run fnb-refresh-foodlife --regions DAD --limit 10 --dry-run
+uv run fnb-refresh-foodlife --regions DAD --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/foodlife/foodlife_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/foodlife/foodlife_latest_raw.json"
+```
+
 ## Thiết kế dữ liệu cốt lõi
 
 - **`suppliers`**: `supplier_id`, `name`, `supplier_role` (`distributor | manufacturer | wholesaler | retailer | producer`), `city_code` (`HCM | HAN | DAD`), `address` *(nullable khi nguồn công khai không cung cấp — không bịa)*, `phone` *(nullable)*, `secondary_phones[]`, `website_url`, `external_refs`, `dedupe_key`.
