@@ -2,11 +2,6 @@
 
 > **Mục tiêu:** API tổng hợp thông tin nhà cung cấp F&B từ nguồn công khai tại **Hồ Chí Minh (`HCM`)**, **Hà Nội (`HAN`)** và **Đà Nẵng (`DAD`)**, kèm Hard Gate thương hiệu (fail-closed), provenance nguồn URL, vai trò đơn vị bán (`distributor`), và ánh xạ danh mục động.
 
-## Vị trí trong hệ thống `~/opc`
-- **Tầng:** `T1` *(Công cụ & API dùng chung — `visibility: public`; chuyển sang `private`/`T2` nếu chứa bảng giá/hợp đồng mật của khách hàng)*
-- **Đường dẫn:** `~/Products/fnb-supplier-api`
-- **Kho dữ liệu nặng ngoài Git (`.har`, raw snapshots, preview DB):** `~/Artifacts/fnb-supplier-api/`
-
 ## Tech stack
 - **Python 3.12+ + `uv`** (đồng bộ trực tiếp với `kalil0321/reverse-api-engineer` / `rae`)
 - **FastAPI + Pydantic v2** (1 nguồn sự thật cho validation & OpenAPI)
