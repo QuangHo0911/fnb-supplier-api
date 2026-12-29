@@ -23,6 +23,7 @@ dev = [
 fnb-refresh-kamereo = "fnb_supplier_api.scripts.refresh_kamereo:main"
 fnb-refresh-foodlife = "fnb_supplier_api.scripts.refresh_foodlife:main"
 fnb-refresh-topvietfood = "fnb_supplier_api.scripts.refresh_topvietfood:main"
+fnb-refresh-cloudmart = "fnb_supplier_api.scripts.refresh_cloudmart:main"
 
 [build-system]
 requires = ["hatchling"]
