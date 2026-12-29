@@ -50,6 +50,10 @@ uv run fnb-refresh-topvietfood --regions DAD --db-url "sqlite:///$HOME/Artifacts
 # Cloud Mart (Đà Nẵng & TP.HCM — WooCommerce Store API; /giao-dich-chung/ ghi đã gồm VAT nhưng giỏ hàng giữ nguyên số lẻ giống giá chưa VAT 8% từ KiotViet -> giữ price_includes_vat=None):
 uv run fnb-refresh-cloudmart --regions DAD,HCM --limit 10 --dry-run
 uv run fnb-refresh-cloudmart --regions DAD,HCM --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/cloudmart/cloudmart_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/cloudmart/cloudmart_latest_raw.json"
+
+# HiFood (Hà Nội — Sapo /products.json; 0 thông báo VAT trên web/chính sách -> giữ price_includes_vat=None):
+uv run fnb-refresh-hifood --regions HAN --limit 10 --dry-run
+uv run fnb-refresh-hifood --regions HAN --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/hifood/hifood_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/hifood/hifood_latest_raw.json"
 ```
 
 ## Thiết kế dữ liệu cốt lõi
