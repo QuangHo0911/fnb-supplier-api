@@ -1,6 +1,9 @@
 .DS_Store
 __pycache__/
 *.pyc
+*.egg-info/
+.venv/
+.pytest_cache/
 node_modules/
 dist/
 .next/
@@ -8,3 +11,10 @@ dist/
 .env.*
 *.log
 *.tmp
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.har
+data/raw/

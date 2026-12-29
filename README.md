@@ -1,12 +1,75 @@
 # fnb-supplier-api
 
-> **Mục tiêu:** Chứa API nhà cung cấp trong lĩnh vực F&B.
+> **Mục tiêu:** API tổng hợp thông tin nhà cung cấp F&B từ nguồn công khai tại **Hồ Chí Minh (`HCM`)**, **Hà Nội (`HAN`)** và **Đà Nẵng (`DAD`)**, kèm Hard Gate thương hiệu (fail-closed), provenance nguồn URL, vai trò đơn vị bán (`distributor`), và ánh xạ danh mục động.
 
 ## Vị trí trong hệ thống `~/opc`
 - **Tầng:** `T1` *(Công cụ & API dùng chung — tạm đặt `visibility: private`; đổi sang `T2` nếu chứa bảng giá/hợp đồng mật của khách hàng)*
 - **Đường dẫn:** `/Users/apple/Products/fnb-supplier-api`
-- **Kho dữ liệu nặng ngoài Git (nếu có):** `/Users/apple/Artifacts/fnb-supplier-api/`
+- **Kho dữ liệu nặng ngoài Git (`.har`, raw snapshots, preview DB):** `/Users/apple/Artifacts/fnb-supplier-api/`
+
+## Tech stack
+- **Python 3.12+ + `uv`** (đồng bộ trực tiếp với `kalil0321/reverse-api-engineer` / `rae`)
+- **FastAPI + Pydantic v2** (1 nguồn sự thật cho validation & OpenAPI)
+- **SQLAlchemy 2.0 + Alembic** (`SQLite` mặc định cho MVP; `ExactDecimal` lưu chính xác chuỗi số trên SQLite và `NUMERIC(20,4)` trên PostgreSQL)
+- **`httpx` + `tenacity`** cho connector nguồn công khai (`kamereo.vn`)
+- **`pytest`** kiểm thử unit + API + migration + adapter offline
+
+## Chạy nhanh (local)
+
+```bash
+uv sync --python 3.12
+uv run alembic upgrade head
+uv run uvicorn fnb_supplier_api.main:app --reload
+```
+
+- Swagger UI: `http://127.0.0.1:8000/docs`
+- OpenAPI JSON: `http://127.0.0.1:8000/openapi.json`
+- Chạy test: `uv run pytest`
+
+## Cập nhật dữ liệu tự động từ `kamereo.vn`
+
+> **Lưu ý quan trọng:** Backend GraphQL của Kamereo đọc vùng tính giá/tồn kho từ HTTP header **`X-CustomHeader: HCM|HN`** (không chỉ `filter.regionCode`). `KamereoClient` luôn tự gắn header này cho mọi request. Hiện Kamereo phục vụ **`HCM`** và **`HN`** (`DAD` trả 0 sản phẩm).
+
+```bash
+# Chạy thử không ghi DB thật:
+uv run fnb-refresh-kamereo --regions HCM,HN --limit 10 --dry-run
+
+# Cập nhật toàn bộ vào DB mặc định (lưu raw snapshot ngoài Git):
+uv run fnb-refresh-kamereo --regions HCM,HN --raw-out /Users/apple/Artifacts/fnb-supplier-api/kamereo_latest_raw.json
+
+# Hoặc đẩy qua HTTP API đang chạy:
+uv run fnb-refresh-kamereo --regions HCM,HN --api-url http://127.0.0.1:8000
+```
+
+## Thiết kế dữ liệu cốt lõi
+
+- **`suppliers`**: `supplier_id`, `name`, `supplier_role` (`distributor | manufacturer | wholesaler | retailer | producer`), `city_code` (`HCM | HAN | DAD`), `address` *(nullable khi nguồn công khai không cung cấp — không bịa)*, `phone` *(nullable)*, `secondary_phones[]`, `website_url`, `external_refs`, `dedupe_key`.
+- **`offers`**: mặt hàng báo giá gắn qua `supplier_id` (và `distributor_id` tùy chọn).
+  - `unit`: `ml`, `l`, `g`, `kg`, `can`, `bottle`, `jar`, `pack`, `box`, `carton`, `bag`, `bunch`, `tray`, `pail`, `block`, `roll`, `set`, `pcs`.
+  - `unit_price`: **chưa VAT**, **`Decimal` chính xác (không làm tròn về số nguyên VND; giữ tối đa 4 chữ số thập phân với phép chia vô hạn)**, xuất JSON dạng chuỗi để tránh sai số float.
+  - `vat_status` (`taxable | exempt | no_declaration | null`) + `vat_rate` (`0 | 5 | 8 | 10 | null`).
+  - `total_price`, `price_per_base_unit` (`₫/kg` hoặc `₫/l`): **server tự tính**.
+  - `source`: `platform`, `source_type`, `source_sku`, `raw_category`, `url`, `api_endpoint`, `price_includes_vat`, `raw_price`, `fetched_at` (UTC), `http_status`.
+- **`offer_price_history`**: tự động chụp lịch sử giá + quy cách (`unit`, `net_content`) + provenance khi tạo mới hoặc khi có thay đổi.
+- **`categories` + `source_category_mappings` + `ingestion_quarantine`**: danh mục động (**40 mã khởi đầu** gồm thực phẩm + `cleaning_supplies`, `kitchen_consumable`, `office_household`, **không khóa cứng enum**). `raw_category_norm` giữ nguyên dấu tiếng Việt (`Bơ ≠ Bò`, `Đậu ≠ Dầu`).
+
+## Hard Gates (`HG-BRAND-01..05` & `HG-SRC-01..05`)
+
+- **`HG-BRAND-01..05`:** tôn trọng `Category.review_status` (fail-closed); cưỡng chế `brand_policy` (`REQUIRED` / `OPTIONAL` / `CONDITIONAL`); chống lách blocklist (Unicode `Cf`/`Cc`, `NFKC`, homoglyph Cyrillic, ngoặc/dấu phân tách, slang VN); nhất quán `brand_status × brand`; dọn sạch `brand` & tạo `brand_slug` không rỗng kể cả hãng phi Latinh.
+- **`HG-SRC-01..05`:** làm sạch URL (sort query, bỏ port mặc định, chống SSRF/host rỗng/token kép/matrix/fragment) + che secret trong `raw_payload` quarantine; bắt buộc `url` cho nguồn web/PDF; khóa upsert idempotent `(platform, sku:<sku>)` / `(platform, url:<sha256>)`; bắt buộc `price_includes_vat` & `raw_price` khi tách VAT; bắt buộc `fetched_at` có múi giờ (chuẩn UTC), chặn ghi đè ngược và chặn response lỗi `http_status >= 400`.
+
+## Endpoints chính
+
+| Nhóm | Endpoint | Ghi chú |
+|---|---|---|
+| Health | `GET /health` | Kiểm tra trạng thái service |
+| Danh mục | `GET / POST /v1/categories`, `PATCH /v1/categories/{code}` | Thêm/sửa `brand_policy` động & tự rà lại offer cũ |
+| Ánh xạ | `GET /v1/category-mappings`, `PATCH /v1/category-mappings/{id}` | Duyệt `raw_category` giữ dấu tiếng Việt |
+| NCC | `GET / POST /v1/suppliers`, `GET / PATCH /v1/suppliers/{id}` | `409` khi đụng `dedupe_key`, giữ `external_refs` đa sàn |
+| Mặt hàng | `GET / POST /v1/offers`, `GET /v1/offers/{id}`, `GET /v1/offers/{id}/history` | Lọc `city_code`, `distributor_id`, tìm kiếm `LIKE` escaped |
+| Pipeline `rae` | `POST /v1/ingest/offers` | Nạp batch idempotent, không sập batch |
+| Quarantine | `GET /v1/quarantine`, `PATCH /v1/quarantine/{id}`, `GET /v1/quarantine/summary`, `POST /v1/quarantine/reprocess` | Dedupe pending, gom theo `mapping_id`, đánh dấu `discarded` |
 
 ## Trạng thái
-- Khởi tạo khung repo local (chưa chốt tech stack, schema dữ liệu, hay đẩy lên GitHub remote).
-- Mọi quyết định về schema, nguồn dữ liệu nhà cung cấp, xác thực/quyền truy cập, và public hay private cần xác nhận trước khi triển khai (`OPEN[blocking]`).
+- Hoàn tất khung API, 2 migration Alembic (`0001_initial` → `0002_hard_gate_fixes`), sửa toàn bộ `M-01..M-22`, connector/adapter/CLI `fnb-refresh-kamereo` đã kiểm chứng với dữ liệu thật `kamereo.vn` (`HCM` + `HN`).
+- Chưa cấu hình auth/rate-limit deploy hay đẩy lên GitHub remote.

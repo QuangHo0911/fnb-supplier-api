@@ -1,0 +1,35 @@
+[project]
+name = "fnb-supplier-api"
+version = "0.1.0"
+description = "API tổng hợp nhà cung cấp F&B tại HCM, Hà Nội, Đà Nẵng kèm Hard Gate thương hiệu, nguồn URL và ánh xạ danh mục động."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.14,<2.0",
+    "fastapi>=0.115,<1.0",
+    "httpx>=0.27,<1.0",
+    "pydantic>=2.9,<3.0",
+    "sqlalchemy>=2.0.35,<3.0",
+    "tenacity>=9.0,<10.0",
+    "uvicorn[standard]>=0.32,<1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<10.0",
+]
+
+[project.scripts]
+fnb-refresh-kamereo = "fnb_supplier_api.scripts.refresh_kamereo:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fnb_supplier_api"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v"
