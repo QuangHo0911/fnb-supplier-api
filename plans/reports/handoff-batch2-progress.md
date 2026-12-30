@@ -3,7 +3,10 @@
 - **Baseline commit:** `9861be7` (`origin/main`)
 - **Master funnel:** `/Users/apple/Artifacts/fnb-supplier-api/discovery_funnel_master.json`
 - **Tổng domain duy nhất đã kiểm tra:** **118** (Batch 1: 24 + mới: 94; trùng loại: 0)
-- **Phân loại:** `completed_baseline=6`, `eligible_fast=41`, `slow_crawl_queued=0`, `needs_api_discovery=49`, `skipped=22`
+- **Phân loại funnel gốc:** `completed_baseline=6`, `eligible_fast=41`, `slow_crawl_queued=0`, `needs_api_discovery=49`, `skipped=22`
+- **Trạng thái sau Wave 1 (`9060a0b`):** `completed_baseline=6` + `batch2_wave1_done=6` (`phuocvihoian`, `tamvietsupply`, `hlfoods`, `haisan24h`, `tongkhonuockhoang`, `hutrapack`) + `batch2_skipped=1` (`hikarifoods`, tổng `skipped=23`) + `chua_toi_luot=34` (`eligible_fast` còn lại).
+- **Tổng 12 DB sau Wave 1:** `8,844` raw = `7,691` offers + `1,105` pending (`ingestion_quarantine`) + `48` discarded (`NON_FNB_DISCARDED`), `0` lỗi FK, `685` `brand_slug` duy nhất, `0` xung đột.
+- **Báo cáo Wave 1:** `plans/reports/handoff-batch2-report.md`
 - **Ghi chú sửa lỗi đo Crawl-delay từ Batch 1:** Đã đọc verbatim `robots.txt` theo từng block `User-agent`. `Crawl-delay: 10` tại `thucphamplaza`, `farmersmarket`, `homefarm`, `phacheviet`, `beemart` nằm ở block `AhrefsBot`/`SemrushBot`/`PerplexityBot`/`meta-externalagent`, **không** áp dụng cho `User-agent: *`. Các rule `Disallow: /collections/*+*` / `*sort_by*` cũng không cấm `/collections/all/products.json` hay `/products.json`. Ngược lại `mmpro`, `gopimart`, `nguyenlieuantoan`, `mylanmart`, `thanhtieneco`, `gyomujapan`, `khonguyenlieu` có `Disallow` thật và đã bị loại (`skipped`).
 
 ## Ma trận độ phủ 7 ngành × 3 thành phố
@@ -28,7 +31,7 @@
 | 4 | `hlfoods` | `DAD` | `1_fresh_produce` | `woo_store_v1` | 36 | `done` | 15 / 21 / 0 | `e804fcf` |
 | 5 | `haisan24h` | `HAN` | `2_meat_seafood` | `woo_store_v1` | 52 parents / 54 SKUs | `done` | 51 / 3 / 0 | `99f83cf` |
 | 6 | `tongkhonuockhoang` | `HAN` | `5_beverage_dairy` | `woo_store_v1` | 63 | `done` | 59 / 4 / 0 | `a4da773` |
-| 7 | `hutrapack` | `HCM,HAN,DAD` | `7_supplies_packaging` | `woo_store_v1` | 73 × 3 = 219 | `done` | 219 / 0 / 0 | pending_commit |
+| 7 | `hutrapack` | `HCM,HAN,DAD` | `7_supplies_packaging` | `woo_store_v1` | 73 × 3 = 219 | `done` | 219 / 0 / 0 | `9060a0b` |
 | 8 | `anbinhphat` | `HCM` | `5_beverage_dairy` | `woo_store_v1` | 115 | `chua_toi_luot` | - | - |
 | 9 | `biogreen` | `HCM,DAD` | `7_supplies_packaging` | `woo_store_v1` | 128 | `chua_toi_luot` | - | - |
 | 10 | `bactom` | `HAN` | `1_fresh_produce,2_meat_seafood,3_dry_goods` | `woo_store_v1` | 162 | `chua_toi_luot` | - | - |
