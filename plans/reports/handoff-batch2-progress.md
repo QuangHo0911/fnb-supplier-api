@@ -33,8 +33,8 @@
 | 6 | `tongkhonuockhoang` | `HAN` | `5_beverage_dairy` | `woo_store_v1` | 63 | `done` | 59 / 4 / 0 | `a4da773` |
 | 7 | `hutrapack` | `HCM,HAN,DAD` | `7_supplies_packaging` | `woo_store_v1` | 73 × 3 = 219 | `done` | 219 / 0 / 0 | `9060a0b` |
 | 8 | `anbinhphat` | `HCM` | `5_beverage_dairy` | `woo_store_v1` | 115 | `done` | 109 / 6 / 0 | `6451ae4` |
-| 9 | `biogreen` | `HCM,DAD` | `7_supplies_packaging` | `woo_store_v1` | 128 parents / 242 × 2 = 484 | `done` | 470 / 0 / 14 | pending_commit |
-| 10 | `bactom` | `HAN` | `1_fresh_produce,2_meat_seafood,3_dry_goods` | `woo_store_v1` | 162 | `chua_toi_luot` | - | - |
+| 9 | `biogreen` | `HCM,DAD` | `7_supplies_packaging` | `woo_store_v1` | 128 parents / 242 × 2 = 484 | `done` | 470 / 0 / 14 | `6f24bba` |
+| 10 | `bactom` | `HAN` | `1_fresh_produce,2_meat_seafood,3_dry_goods` | `woo_store_v1` | 162 | `done` | 138 / 24 / 0 | pending_commit |
 | 11 | `labanfood` | `DAD` | `2_meat_seafood` | `woo_store_v1` | 184 | `chua_toi_luot` | - | - |
 | 12 | `ptphucthinh` | `HAN,HCM` | `7_supplies_packaging` | `woo_store_v1` | 418 | `chua_toi_luot` | - | - |
 | 13 | `queenpack` | `HAN` | `7_supplies_packaging` | `woo_store_v1` | 471 | `chua_toi_luot` | - | - |

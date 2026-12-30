@@ -94,6 +94,10 @@ uv run fnb-refresh-anbinhphat --regions HCM --db-url "sqlite:///$HOME/Artifacts/
 # Biogreen (TP.HCM & Đà Nẵng — WooCommerce Store API, manufacturer ly/tô/hộp/ống hút sinh học; simple + variations, tách HG-SCOPE-01 in logo):
 uv run fnb-refresh-biogreen --regions HCM,DAD --limit 10 --dry-run
 uv run fnb-refresh-biogreen --regions HCM,DAD --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/biogreen/biogreen_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/biogreen/biogreen_latest_raw.json"
+
+# Bác Tôm & Farms (Hà Nội — WooCommerce Store API, retailer rau củ hữu cơ/thịt/hải sản/hàng khô; 0 công bố VAT -> price_includes_vat=None):
+uv run fnb-refresh-bactom --regions HAN --limit 10 --dry-run
+uv run fnb-refresh-bactom --regions HAN --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/bactom/bactom_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/bactom/bactom_latest_raw.json"
 ```
 
 ## Thiết kế dữ liệu cốt lõi
