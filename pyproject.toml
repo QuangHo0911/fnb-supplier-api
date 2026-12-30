@@ -29,6 +29,7 @@ fnb-refresh-vinbar = "fnb_supplier_api.scripts.refresh_vinbar:main"
 fnb-refresh-phuocvihoian = "fnb_supplier_api.scripts.refresh_phuocvihoian:main"
 fnb-refresh-tamvietsupply = "fnb_supplier_api.scripts.refresh_tamvietsupply:main"
 fnb-refresh-hlfoods = "fnb_supplier_api.scripts.refresh_hlfoods:main"
+fnb-refresh-haisan24h = "fnb_supplier_api.scripts.refresh_haisan24h:main"
 
 [build-system]
 requires = ["hatchling"]
