@@ -106,6 +106,10 @@ uv run fnb-refresh-labanfood --regions DAD,HAN,HCM --db-url "sqlite:///$HOME/Art
 # Queen Pack (Hà Nội & TP.HCM — WooCommerce Store API, manufacturer bao bì/hộp/tô/ly/túi F&B; 0 công bố VAT -> price_includes_vat=None):
 uv run fnb-refresh-queenpack --regions HAN,HCM --limit 10 --dry-run
 uv run fnb-refresh-queenpack --regions HAN,HCM --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/queenpack/queenpack_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/queenpack/queenpack_latest_raw.json"
+
+# KOTA / ANN (TP.HCM — WooCommerce Store API, distributor nguyên liệu & dụng cụ pha chế/làm bánh; 0 công bố VAT -> price_includes_vat=None):
+uv run fnb-refresh-kotavn --regions HCM --limit 10 --dry-run
+uv run fnb-refresh-kotavn --regions HCM --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/kotavn/kotavn_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/kotavn/kotavn_latest_raw.json"
 ```
 
 ## Thiết kế dữ liệu cốt lõi

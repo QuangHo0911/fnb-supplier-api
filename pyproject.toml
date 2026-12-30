@@ -37,6 +37,7 @@ fnb-refresh-biogreen = "fnb_supplier_api.scripts.refresh_biogreen:main"
 fnb-refresh-bactom = "fnb_supplier_api.scripts.refresh_bactom:main"
 fnb-refresh-labanfood = "fnb_supplier_api.scripts.refresh_labanfood:main"
 fnb-refresh-queenpack = "fnb_supplier_api.scripts.refresh_queenpack:main"
+fnb-refresh-kotavn = "fnb_supplier_api.scripts.refresh_kotavn:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]

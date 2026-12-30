@@ -37,8 +37,8 @@
 | 10 | `bactom` | `HAN` | `1_fresh_produce,2_meat_seafood,3_dry_goods` | `woo_store_v1` | 162 | `done` | 138 / 24 / 0 | `9d47454` |
 | 11 | `labanfood` | `DAD,HAN,HCM` | `2_meat_seafood` | `woo_store_v1` | 184 parents / 185 × 3 = 555 | `done` | 411 / 144 / 0 | `7c0e140` |
 | 12 | `ptphucthinh` | `HAN,HCM` | `7_supplies_packaging` | `woo_store_v1` | 418 | `chua_toi_luot` | - | - |
-| 13 | `queenpack` | `HAN,HCM` | `7_supplies_packaging` | `woo_store_v1` | 471 × 2 = 942 | `done` | 942 / 0 / 0 | pending_commit |
-| 14 | `kotavn` | `HCM` | `6_barista_baking,7_supplies_packaging` | `woo_store_v1` | 520 | `chua_toi_luot` | - | - |
+| 13 | `queenpack` | `HAN,HCM` | `7_supplies_packaging` | `woo_store_v1` | 471 × 2 = 942 | `done` | 942 / 0 / 0 | `b8d6e81` |
+| 14 | `kotavn` | `HCM` | `6_barista_baking,7_supplies_packaging` | `woo_store_v1` | 520 parents / 521 SKUs | `done` | 376 / 145 / 0 | (this commit) |
 | 15 | `mrrocoffee` | `DAD` | `5_beverage_dairy` | `haravan_collections_json` | ? | `chua_toi_luot` | - | - |
 | 16 | `zinfood` | `HAN,DAD,HCM` | `2_meat_seafood` | `haravan_collections_json` | ? | `chua_toi_luot` | - | - |
 | 17 | `danavimart` | `DAD` | `1_fresh_produce,2_meat_seafood,3_dry_goods,4_seasonings_oil,5_beverage_dairy` | `haravan_collections_json` | ? | `chua_toi_luot` | - | - |
