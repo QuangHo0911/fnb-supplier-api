@@ -90,8 +90,66 @@ _OUTER_PUNCT_RE = re.compile(r"^[\s\-_.!?,;:/\\|()\[\]{}<>\"'«»“”‘’*@#
 _INTERNAL_SEP_RE = re.compile(r"[\s\-_./\\|]+")
 _MULTI_SPACE_RE = re.compile(r"\s+")
 _ALNUM_RE = re.compile(r"[^\W_]", re.UNICODE)
-_INTERNAL_DOT_ABBR_RE = re.compile(r"(?:[A-Za-z]\.){2,}$")
+_INTERNAL_DOT_ABBR_RE = re.compile(r"(?:[A-Za-z]\.){2,}$|\b(?:Co|Inc|Ltd|Corp)\.$")
 _PRICE_TOLERANCE = Decimal("0.01")
+
+# Cross-DB canonical display names (HG-BRAND-05/06) keyed by normalized slug (eliminates casing/spacing splits).
+BRAND_CANONICAL_ALIASES: dict[str, str] = {
+    "nissi": "Nissi",
+    "tasany": "Tasany",
+    "king": "King",
+    "osterberg": "Osterberg",
+    "boddob": "Boddob",
+    "boduo": "Boduo",
+    "ewald": "Ewald",
+    "foodclub": "FoodClub",
+    "hosen": "Hosen",
+    "icehot": "Icehot",
+    "lermao": "Lermao",
+    "monin": "Monin",
+    "rich-s": "Rich's",
+    "vinamilk": "Vinamilk",
+    "kun-han": "Kun Han",
+    "kunhan": "Kun Han",
+    "lavie": "La Vie",
+    "la-vie": "La Vie",
+    "red-bull": "Red Bull",
+    "redbull": "Red Bull",
+    "sunup": "SunUp",
+    "sun-up": "SunUp",
+    "con-bo-cuoi": "Con Bò Cười",
+    "midfiled": "Midfield",
+    "milaac": "Millac",
+    "wondeful": "Wonderful",
+    "wonderfull": "Wonderful",
+    "zestty": "Zesty",
+    "omninblend": "Omniblend",
+    "nesle": "Nestlé",
+    "mama-rosa": "Mama Rosa",
+    "golden-farm": "Golden Farm",
+    "da-vinci": "DaVinci",
+    "davinci": "DaVinci",
+    "hang-huy": "Hàng Huy",
+    "mao-mao": "Mao Mao",
+    "maomao": "Mao Mao",
+    "bibi": "BiBi",
+    "isi": "iSi",
+    "baker-s-choice": "Bakers' Choice",
+    "bakers-choice": "Bakers' Choice",
+    "da-lat-milk": "Đà Lạt Milk",
+    "dalat-milk": "Đà Lạt Milk",
+    "minh-hanh": "Minh Hạnh",
+    "ami": "Ami",
+    "oasis": "Oasis",
+    "bach-phuoc-sang": "Bách Phước Sang",
+    "hukobe": "Hukobe",
+    "gia-thinh-phat": "Gia Thịnh Phát",
+    "ipos": "iPOS",
+    "hiep-long": "Hiệp Long",
+    "whip-it": "Whip-it",
+    "yelanshan": "YeLanShan",
+    "nissin": "Nissin",
+}
 
 
 @dataclass(frozen=True)
@@ -135,6 +193,10 @@ def clean_display_brand(brand: str) -> str:
         if opener is not None and trimmed.count(opener) >= trimmed.count(ch):
             break
         trimmed = trimmed[:-1]
+    if trimmed:
+        alias = BRAND_CANONICAL_ALIASES.get(normalize_brand_slug(trimmed))
+        if alias is not None:
+            return alias
     return trimmed
 
 

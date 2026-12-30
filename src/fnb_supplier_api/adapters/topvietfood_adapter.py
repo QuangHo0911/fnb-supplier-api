@@ -223,12 +223,30 @@ class TopVietFoodAdapter(BaseSourceAdapter):
             if cu in TOPVIETFOOD_CATEGORY_MAP:
                 mapped_cat = TOPVIETFOOD_CATEGORY_MAP[cu]
                 break
+        if mapped_cat is None:
+            if re.search(r"\b(?:ba\s+chỉ|lõi\s+vai|bắp\s+bò|bắp\s+hoa|thăn|lưỡi|nạm|gầu|gân|xương\s+ống|tim\s+heo|cổ\s+heo|sườn|dẻ\s+sườn|nạc\s+vai|đùi|má\s+đùi|cánh\s+gà|chân\s+gà|móng\s+giò|khoanh\s+giò|mỡ|thịt\s+bò|thịt\s+heo|thịt\s+gà|ức\s+gà|tỏi\s+gà|bò\s+úc|heo\s+nga)\b", name, re.IGNORECASE):
+                mapped_cat = "frozen_meat"
+            elif re.search(r"\b(?:cá\s+basa|cá\s+hồi|cá\s+cam|cá\s+saba|mực|tôm\s+)\b", name, re.IGNORECASE):
+                mapped_cat = "frozen_seafood"
+            elif re.search(r"\b(?:cá\s+viên|bò\s+viên|tôm\s+viên|khoai\s+môn\s+viên|khoai\s+lang\s+kén|viên\s+thả\s+lẩu|thanh\s+cua)\b", name, re.IGNORECASE):
+                mapped_cat = "frozen_prepared_food"
+            elif re.search(r"\b(?:xúc\s+xích|dồi\s+sụn|hồ\s+lô)\b", name, re.IGNORECASE):
+                mapped_cat = "processed_meat"
+            elif re.search(r"\b(?:khoai\s+tây|bắp\s+ngọt)\b", name, re.IGNORECASE):
+                mapped_cat = "frozen_produce"
+            elif re.search(r"\bphô\s+mai\b", name, re.IGNORECASE):
+                mapped_cat = "butter_cheese"
 
         brand_name = _extract_brand(name, short_txt, full_txt)
         brand_status = "branded" if brand_name else "unbranded"
         mapped_cat = resolve_frozen_protein_category(mapped_cat, name, brand_name)
 
         unit, net_val, net_unit = _extract_size(name)
+        permalink = str(raw_record.get("permalink") or "")
+        if unit == "pack" and net_val is None and re.search(r"lẻ\s*\(\s*1\s*kg\s*\)", name, re.IGNORECASE):
+            unit, net_val, net_unit = "kg", 1.0, "kg"
+        elif unit == "pack" and permalink.rstrip("/").endswith("-tui"):
+            unit = "bag"
 
         prices = raw_record.get("prices") or {}
         p_str = str(prices.get("price") or "").strip()
@@ -239,6 +257,10 @@ class TopVietFoodAdapter(BaseSourceAdapter):
             price_includes_vat, vat_status, vat_rate = None, None, None
 
         origin_iso = _extract_single_origin(name, short_txt, full_txt)
+        origin_region: str | None = None
+        om = _ORIGIN_LINE_RE.search(full_txt)
+        if om:
+            origin_region = re.sub(r"\s+", " ", om.group(1)).strip(" .;,")[:160] or None
         sku = html.unescape(str(raw_record.get("sku") or "")).strip() or f"TVF-{pid}"
         fetched_iso = self.fetched_at.astimezone(UTC).isoformat().replace("+00:00", "Z")
 
@@ -256,7 +278,7 @@ class TopVietFoodAdapter(BaseSourceAdapter):
             "vat_status": vat_status,
             "vat_rate": vat_rate,
             "origin_country": origin_iso,
-            "origin_region": None,
+            "origin_region": origin_region,
             "source": {
                 "platform": "topvietfood_dad",
                 "source_type": str(self.source_type),

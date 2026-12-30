@@ -7,7 +7,11 @@ from typing import Any
 
 from ..enums import SourceType
 from ..schemas import IngestOfferItem
-from .base import BaseSourceAdapter
+from .base import (
+    BaseSourceAdapter,
+    is_empty_container_or_machine,
+    resolve_manufacturing_origin_iso2,
+)
 
 # Verified public branch contact details from https://cloudmart.vn/lien-he/
 CLOUDMART_BRANCHES: dict[str, dict[str, Any]] = {
@@ -68,7 +72,11 @@ CLOUDMART_CATEGORY_MAP: dict[str, str] = {
     "Ly, cốc các loại": "kitchen_consumable",
     "Vật tư tiêu hao (ống hút, túi …)": "kitchen_consumable",
     "Vật tư tiêu hao (ống hút, túi ...)": "kitchen_consumable",
+    "Gas Các Loại": "kitchen_consumable",
     "Dụng Cụ Các Loại": "kitchen_equipment",
+    "Nước cốt dừa": "milk_cream",
+    "Xí Muội/Chanh Muối Các Loại": "pickled_preserved",
+    "Bánh/Kẹo/ Ngũ Cốc Các Loại": "other_packaged",
     "Hóa mỹ phẩm các loại": "cleaning_supplies",
 }
 
@@ -76,13 +84,22 @@ CLOUDMART_CATEGORY_MAP: dict[str, str] = {
 _CLOUDMART_TITLE_CATEGORY_RULES: tuple[tuple[re.Pattern[str], str], ...] = tuple(
     (re.compile(pat, re.IGNORECASE), cat_code)
     for pat, cat_code in (
-        (r"\btrân\s+châu\b", "topping_bubble_tea"),
-        (r"\b(?:syrup|puree|fruitmix|sinh\s+tố|mứt|bột\s+sữa)\b", "syrup_puree"),
-        (r"\b(?:hồng\s+trà|lục\s+trà|trà\s+đen|trà\s+thái|trà\s+túi\s+lọc|trà\s+cozy|trà\s+tam\s+mã|matcha|bột\s+ca[o]?cao)\b", "coffee_tea"),
-        (r"\b(?:kem\s+làm\s+bánh|sữa\s+chua)\b", "milk_cream"),
+        (r"\b(?:trân\s+châu|bột\s+thạch|bột\s+pudding)\b", "topping_bubble_tea"),
+        (r"\b(?:syrup|puree|fruitmix|sinh\s+tố|mứt|bột\s+sữa|bột\s+làm\s+kem)\b", "syrup_puree"),
+        (r"\b(?:hồng\s+trà|lục\s+trà|trà\s+đen|trà\s+thái|trà\s+túi\s+lọc|trà\s+cozy|trà\s+tam\s+mã|trà\s+hoa\s+đậu\s+biếc|matcha|bột\s+ca[o]?cao)\b", "coffee_tea"),
+        (r"\bbơ\s+lạt\b", "butter_cheese"),
+        (r"\b(?:kem\s+làm\s+bánh|kem\s+yogurt|kem\s+trang\s+trí|kem\s+sữa\s+whipping|whipping\s+cream|sữa\s+chua|sữa\s+đặc)\b", "milk_cream"),
         (r"\b(?:nước\s+ép|nước\s+suối|nước\s+uống\s+tăng\s+lực)\b", "beverage_rtd"),
         (r"\bchanh\s+muối\b", "pickled_preserved"),
-        (r"\b(?:chocolate|bơ\s+đậu\s+phộng)\b", "other_packaged"),
+        (r"\bcam\s+ngâm\s+đóng\s+hộp\b", "canned_veg_fruit"),
+        (r"\b(?:bột\s+m[ìỳ]|bột\s+làm\s+bánh)\b", "flour_starch"),
+        (r"\b(?:vụn\s+dừa|kỷ\s+tử|táo\s+đỏ\s+khô)\b", "dried_legume_nut"),
+        (r"\b(?:đường\s+ngọc\s+trai|đường\s+kiêng|đường\s+nâu)\b", "sugar_sweetener"),
+        (r"\bnước\s+rửa\s+tay\b", "cleaning_supplies"),
+        (r"\bthạch\s+cá\s+rau\s+câu\b", "topping_bubble_tea"),
+        (r"\bnem\s+chua\s+rán\b", "frozen_prepared_food"),
+        (r"\b(?:rây\s+lọc|bình\s+nhựa|bộ\s+cọ\s+quét|ramenkin|dụng\s+cụ\s+khui|máy\s+tạo\s+bọt|vợt\s+lược)\b", "kitchen_equipment"),
+        (r"\b(?:chocolate|socola\s+chip|bơ\s+đậu\s+phộng|hạt\s+phỉ\s+phết\s+cacao|kẹo\s+trang\s+trí|kẹo\s+mini|màu\s+đỏ\s+giáng\s+sinh|bột\s+hoa\s+đậu\s+biếc|dừa\s+giòn)\b", "other_packaged"),
     )
 )
 
@@ -226,6 +243,43 @@ _TITLE_BRAND_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
         (r"\bduy\s+tân\b", "Duy Tân"),
         (r"\bwondeful\b", "Wonderful"),
         (r"\b(?:hiệu|đậu\s+đỏ|hồng\s+trà)\s+king\b", "King"),
+        # Package 1-3 verified brands from Cloud Mart quarantine & gas/bakery lines
+        (r"\bvipep\b", "Vipep"),
+        (r"\bmao\s*mao\b", "Mao Mao"),
+        (r"\bbibi\b", "BiBi"),
+        (r"\bminh\s+hạnh\b", "Minh Hạnh"),
+        (r"\bth\s+true\s+yogurt\b", "TH True Yogurt"),
+        (r"\bknorr\b", "Knorr"),
+        (r"\bewald\b", "Ewald"),
+        (r"\boreo\b", "Oreo"),
+        (r"\bdole\b", "Dole"),
+        (r"\bdairymont\b", "Dairymont"),
+        (r"\bmillac\b", "Millac"),
+        (r"\bnutella\b", "Nutella"),
+        (r"\bvivo\b", "Vivo"),
+        (r"\bwhip-?it!?\b", "Whip-it"),
+        (r"\bisi\b", "iSi"),
+        (r"\bhiệp\s+long\b", "Hiệp Long"),
+        (r"\bgia\s+thịnh\s+phát\b", "Gia Thịnh Phát"),
+        (r"\btấn\s+lộc\b", "Tấn Lộc"),
+        (r"\bthuận\s+phát\b", "Thuận Phát"),
+        (r"\bmom\s+cooks\b", "Mom Cooks"),
+        (r"\byelanshan\b", "YeLanShan"),
+        (r"\bhàng\s+huy\b", "Hàng Huy"),
+        (r"\bbaker'?s?\s+choice\b", "Baker's Choice"),
+        (r"\bmaika\b", "Maika"),
+        (r"\bđà\s+lạt\s+milk\b", "Đà Lạt Milk"),
+        (r"\bcrown\b", "Crown"),
+        (r"\btopkid\b", "Topkid"),
+        (r"\basiamlik\b", "Asiamlik"),
+        (r"\bcocochips\b", "Cocochips"),
+        (r"\bpremierwin\b", "PremierWin"),
+        (r"\bamoza\b", "Amoza"),
+        (r"\bwilton\b", "Wilton"),
+        (r"\bglo\*?food\b", "Glofood"),
+        (r"\baquala\b", "Aquala"),
+        (r"\bniagara\s+farms?\b", "Niagara Farms"),
+        (r"\bxiaka\b", "XIAKA"),
     )
 )
 _CASE_SENSITIVE_BRAND_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
@@ -233,13 +287,18 @@ _CASE_SENSITIVE_BRAND_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
 )
 
 _TRAILING_UNIT_RE = re.compile(
-    r"[–\-]\s*(chai|gói|goi|hộp|hop|lon|bịch|cuộn|can|hũ|hủ|túi|khay|cái|thùng|bao|khối|lọ|bộ|vỉ|lốc|cây|kg|lít|l)\s*$",
+    r"(?:[–\-]\s*|\(\s*)(chai|gói|goi|hộp|hop|lon|bịch|cuộn|can|hũ|hủ|túi|khay|cái|thùng|bao|khối|lọ|bộ|vỉ|lốc|cây|xô|kg|lít|l)\s*\)?\s*$",
     re.IGNORECASE,
 )
-_PAREN_CARTON_RE = re.compile(r"\([^)]*(?:thùng|/t\b|h/t\b)[^)]*\)", re.IGNORECASE)
+_SLUG_UNIT_RE = re.compile(r"-(goi|chai|hop|lon|tui|xo|vi|hu|bich|cuon|thung|bao)$", re.IGNORECASE)
+_PAREN_CARTON_RE = re.compile(r"\([^)]*(?:thùng|/t\b|h/t\b|c/t\b|g/t\b)[^)]*\)", re.IGNORECASE)
 _CARTON_INNER_UNIT_RE = re.compile(r"\(\s*\d+\s*(chai|gói|hộp|h|lon|bịch|hũ|hủ|túi|lọ)\s*/\s*(?:thùng|t)\s*\)", re.IGNORECASE)
-_MULTIPACK_RE = re.compile(r"(?<!\d)(\d+(?:[.,]\d+)?)\s*(kg|gr|gam|g|ml|lít|l)\s*[*×x]\s*(\d+)\s*(?:túi|gói|viên|cái|hũ|hộp|lon|chai)?\b", re.IGNORECASE)
-_SIZE_RE = re.compile(r"(?<!\d)(\d+(?:[.,]\d+)?)\s*(kg|gr|gam|g|ml|lít|l)(?=\s|$|[^a-zA-Z]|x\d|\*\d)", re.IGNORECASE)
+_CARTON_DRINK_RE = re.compile(r"(?<!\d)(\d+(?:[.,]\d+)?)\s*(ml|lít|l)\s*[*×x]\s*(\d+)\s*(?:lon|chai)\b|\(\s*1\s*thùng\s*[x×*]\s*(\d+)\s*(?:lon|chai)\s*\)|\(\s*(\d+)\s*(?:chai|lon)\s*\)", re.IGNORECASE)
+_MULTIPACK_COUNT_FIRST_RE = re.compile(r"(?<!\d)(\d+)\s*(?:túi|gói|hũ|hộp|lon|chai)\s*[*×x]\s*(\d+(?:[.,]\d+)?)\s*(kg|gr|gam|g|ml|lít|l)(?=$|[\s).,;/|*×x+\-])", re.IGNORECASE)
+_MULTIPACK_SIZE_FIRST_RE = re.compile(r"(?<!\d)(\d+(?:[.,]\d+)?)\s*(kg|gr|gam|g|ml|lít|l)\s*[*×x]\s*(\d+)\s*(túi|gói|viên|cái|hũ|hộp|lon|chai|g)?(?=$|[\s).,;/|*×x+\-])", re.IGNORECASE)
+_MULTIPACK_BARE_SACHET_RE = re.compile(r"\(\s*(\d+)\s*[*×x]\s*(\d+(?:[.,]\d+)?)\s*(g|gr|gam)\s*\)", re.IGNORECASE)
+# Unicode-safe trailing boundary so Vietnamese "25 gói", "20 gói" NEVER match "g"!
+_SIZE_RE = re.compile(r"(?<!\d)(\d+(?:[.,]\d+)?)\s*(kg|gr|gam|g|ml|lít|l)(?=$|[\s).,;/|*×x+\-])", re.IGNORECASE)
 _ORIGIN_LINE_RE = re.compile(r"xuất\s*xứ\s*:\s*([^\n<|•;\-]+)", re.IGNORECASE)
 
 _UNIT_BY_VN: dict[str, str] = {
@@ -263,7 +322,14 @@ _UNIT_BY_VN: dict[str, str] = {
     "bao": "bag",
     "khối": "block",
     "bộ": "set",
-    "vỉ": "pack",
+    "vỉ": "tray",
+    "xô": "pail",
+    "xo": "pail",
+    "hu": "jar",
+    "bich": "bag",
+    "cuon": "roll",
+    "tui": "bag",
+    "thung": "carton",
     "lốc": "pack",
     "cây": "pack",
     "kg": "kg",
@@ -313,31 +379,84 @@ def _norm_unit_code(u_raw: str) -> str:
     return "l"
 
 
-def _extract_unit_and_size(title: str) -> tuple[str, float | None, str | None]:
+def _extract_unit_and_size(title: str, permalink: str = "") -> tuple[str, float | None, str | None]:
     unit = "pcs"
     mu = _TRAILING_UNIT_RE.search(title)
     if mu:
         unit = _UNIT_BY_VN.get(mu.group(1).lower(), "pcs")
+    elif re.search(r"\(\s*\d+\s*(?:kg|g|gr|l|ml)\s*/\s*xô\s*\)", title, re.IGNORECASE):
+        unit = "pail"
     else:
         mc = _CARTON_INNER_UNIT_RE.search(title)
         if mc:
             unit = _UNIT_BY_VN.get(mc.group(1).lower(), "pcs")
 
+    # Detect carton drink multipacks (e.g., "250ml*24lon", "330ml (1thùng x 24lon)", "Aquafina ( 24 chai)").
+    # Skip if title explicitly says "– Hộp/Lon/Chai" (unit is single item priced per bottle/can).
+    if unit == "pcs" or unit == "carton":
+        md = _CARTON_DRINK_RE.search(title)
+        if md:
+            if md.group(1) and md.group(2) and md.group(3):
+                per_val = float(md.group(1).replace(",", "."))
+                cnt = int(md.group(3))
+                return "carton", round(per_val * cnt, 4), _norm_unit_code(md.group(2))
+            if md.group(4):
+                ms0 = _SIZE_RE.search(title)
+                if ms0:
+                    return "carton", round(float(ms0.group(1).replace(",", ".")) * int(md.group(4)), 4), _norm_unit_code(ms0.group(2))
+                return "carton", None, None
+            if md.group(5) and int(md.group(5)) >= 6:
+                return "carton", None, None
+
+    # URL slug fallback when title omits unit (never override explicit title unit!).
+    if unit == "pcs" and permalink:
+        slug_tail = permalink.rstrip("/").rsplit("/", 1)[-1]
+        msl = _SLUG_UNIT_RE.search(slug_tail)
+        if msl:
+            unit = _UNIT_BY_VN.get(msl.group(1).lower(), "pcs")
+
     # Strip carton spec parentheticals like "(24h/t)" or "(12 chai/thùng)" before parsing single-item weight/volume.
     cleaned = _PAREN_CARTON_RE.sub(" ", title)
+    # HG-PACK-01: empty plastic/stainless containers have capacities, NOT food net weights.
+    if is_empty_container_or_machine(title):
+        return unit, None, None
     if unit == "carton":
+        # Check "(12 chai/thùng)" + "700ml" or "(1thùng x 24lon)" + "330ml"
+        mc_cnt = re.search(r"\(\s*(\d+)\s*(?:chai|lon|hộp)\s*/\s*thùng\s*\)", title, re.IGNORECASE)
+        ms_c = _SIZE_RE.search(cleaned)
+        if mc_cnt and ms_c and int(mc_cnt.group(1)) >= 2:
+            return "carton", round(float(ms_c.group(1).replace(",", ".")) * int(mc_cnt.group(1)), 4), _norm_unit_code(ms_c.group(2))
         return unit, None, None
 
-    # Handle multi-sachet packs like "2g*20 túi" -> 40.0 g (only when unit is box/pack/bag, NOT bottle "750ml x12"!).
-    if unit in ("box", "pack", "bag"):
-        mm = _MULTIPACK_RE.search(cleaned)
-        if mm:
-            # Skip bottle/can carton multipliers like "750ml x 12" where trailing text lacks sachet keyword.
-            frag = mm.group(0).lower()
-            if any(w in frag for w in ("túi", "gói", "viên", "cái")):
-                per_val = float(mm.group(1).replace(",", "."))
-                count = int(mm.group(3))
-                return unit, round(per_val * count, 4), _norm_unit_code(mm.group(2))
+    # Count-first multi-sachet packs: "(25 gói x 2g)", "(25 túi x 2g)" -> 50.0 g
+    m_cf = _MULTIPACK_COUNT_FIRST_RE.search(cleaned)
+    if m_cf:
+        cnt = int(m_cf.group(1))
+        per_val = float(m_cf.group(2).replace(",", "."))
+        return ("box" if unit == "pcs" else unit), round(cnt * per_val, 4), _norm_unit_code(m_cf.group(3))
+
+    # Bare "(25*2g)" -> 50.0 g
+    m_bs = _MULTIPACK_BARE_SACHET_RE.search(cleaned)
+    if m_bs:
+        cnt = int(m_bs.group(1))
+        per_val = float(m_bs.group(2).replace(",", "."))
+        return ("box" if unit == "pcs" else unit), round(cnt * per_val, 4), _norm_unit_code(m_bs.group(3))
+
+    # Size-first multi-sachet packs: "2.5gx50 gói", "2g*25 túi", "30g*20 túi", "10gx12g" (typo for 12 gói!)
+    m_sf = _MULTIPACK_SIZE_FIRST_RE.search(cleaned)
+    if m_sf:
+        per_val = float(m_sf.group(1).replace(",", "."))
+        unit_tok = _norm_unit_code(m_sf.group(2))
+        cnt = int(m_sf.group(3))
+        tail_tok = (m_sf.group(4) or "").lower()
+        is_tea = bool(re.search(r"\btrà\b|\btea\b", title, re.IGNORECASE)) and not bool(
+            re.search(r"trà\s+sữa|3\s*in\s*1|hòa\s+tan", title, re.IGNORECASE)
+        )
+        # HG-PACK-01 tea-box total-weight guard: "30g*20 túi" / "40g*20 túi" ALREADY prints total box weight!
+        if is_tea and tail_tok in ("túi", "gói") and unit_tok == "g" and per_val >= 15 and cnt >= 10:
+            return ("box" if unit == "pcs" else unit), per_val, "g"
+        if tail_tok in ("túi", "gói", "viên", "cái") or (tail_tok == "g" and cnt >= 6 and per_val >= 5 and is_tea):
+            return ("box" if unit == "pcs" else unit), round(per_val * cnt, 4), unit_tok
 
     ms = _SIZE_RE.search(cleaned)
     if not ms:
@@ -405,6 +524,17 @@ class CloudMartAdapter(BaseSourceAdapter):
                     break
         elif mapped_cat is None and "Gia vị các loại" in cat_names and re.search(r"\bmuối\b", name, re.IGNORECASE):
             mapped_cat = "salt"
+        # Title-level overrides fixing upstream Cloud Mart mis-categorizations (concentrates/jams, hibiscus, paper, consumables)
+        if re.search(r"\b(?:gas\s+soda|gas\s+kem|ống\s+hút|màng\s+ép\s+ly|ghim\s+kẹo|khăn\s+lau\s+quầy)\b", name, re.IGNORECASE):
+            mapped_cat = "kitchen_consumable"
+        elif re.search(r"\bgiấy\s+in\s+nhiệt\b", name, re.IGNORECASE):
+            mapped_cat = "office_household"
+        elif re.search(r"\b(?:mứt\s+lafresh|nước\s+cốt\s+(?!dừa)|sun\s*up)\b", name, re.IGNORECASE):
+            mapped_cat = "syrup_puree"
+        elif re.search(r"\bđài\s+quả\s+ngâm\s+hibiscus\b", name, re.IGNORECASE):
+            mapped_cat = "canned_veg_fruit"
+        elif re.search(r"\bchanh\s+muối\b", name, re.IGNORECASE):
+            mapped_cat = "pickled_preserved"
 
         brand_name: str | None = None
         for pat, canonical in _TITLE_BRAND_PATTERNS:
@@ -418,13 +548,15 @@ class CloudMartAdapter(BaseSourceAdapter):
                     break
         brand_status = "branded" if brand_name else "unbranded"
 
-        unit, net_val, net_unit = _extract_unit_and_size(name)
+        unit, net_val, net_unit = _extract_unit_and_size(name, str(raw_record.get("permalink") or ""))
 
         prices = raw_record.get("prices") or {}
         p_str = str(prices.get("price") or "").strip()
         raw_price: int | None = int(p_str) if p_str.isdigit() and int(p_str) > 0 else None
 
         origin_iso, origin_region = _extract_origin(full_txt)
+        if origin_iso is None and not re.search(r"trà\s+thái|đường\s+đen\s+đài\s+loan", name, re.IGNORECASE):
+            origin_iso = resolve_manufacturing_origin_iso2(name)
         # Always use CM-{pid} because 12 upstream Cloud Mart SKUs are duplicated across distinct product IDs!
         sku = f"CM-{pid}"
         fetched_iso = self.fetched_at.astimezone(UTC).isoformat().replace("+00:00", "Z")

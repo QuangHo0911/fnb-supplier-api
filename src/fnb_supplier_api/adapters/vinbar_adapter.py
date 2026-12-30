@@ -4,11 +4,16 @@ from datetime import UTC, datetime
 from decimal import Decimal
 import html
 import re
+import unicodedata
 from typing import Any
 
 from ..enums import SourceType
 from ..schemas import IngestOfferItem
-from .base import BaseSourceAdapter
+from .base import (
+    BaseSourceAdapter,
+    is_empty_container_or_machine,
+    resolve_manufacturing_origin_iso2,
+)
 
 # Verified public contact details from https://vinbar.vn/ footer (and policy at /pages/chinh-sach-ban-hang).
 VINBAR_SUPPLIER: dict[str, Any] = {
@@ -60,7 +65,19 @@ VINBAR_CATEGORY_MAP: dict[str, str] = {
     "túi zipper viền đỏ 1kg": "kitchen_consumable",
 }
 
-# Verified brands printed verbatim in Vinbar titles (fallback ONLY when Haravan vendor yields None).
+# Verified brands printed verbatim in Vinbar titles.
+# CONFLICT_PRIORITY brands run BEFORE Shopify vendor (HG-BRAND-07) because vendor field is wrong/stale on those SKUs!
+_TITLE_VENDOR_CONFLICT_OVERRIDES: tuple[tuple[re.Pattern[str], str], ...] = tuple(
+    (re.compile(pat, re.IGNORECASE), canonical)
+    for pat, canonical in (
+        (r"\bmama\s+rosa\b", "Mama Rosa"),
+        (r"\bdouxian\b", "DOUXIAN"),
+        (r"\bmao\s*mao\b", "Mao Mao"),
+        (r"\bphát\s+gia\s+nguyên\b", "Phát Gia Nguyên"),
+        (r"\blofaco\b", "LOFACO"),
+    )
+)
+
 _TITLE_BRAND_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
     (re.compile(pat, re.IGNORECASE), canonical)
     for pat, canonical in (
@@ -93,9 +110,59 @@ _TITLE_BRAND_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
         (r"\bdavinci\b", "DaVinci"),
         (r"\bmonin\b", "Monin"),
         (r"\bmaulin\b", "Maulin"),
-        (r"\byelanshan\b", "YELANSHAN"),
+        (r"\byelanshan\b", "YeLanShan"),
         (r"\btrăng\s+vàng\b", "TRĂNG VÀNG"),
+        # Package 1-3 verified missing brands
+        (r"\bringo\b", "Ringo"),
+        (r"\bsanaky\b", "Sanaky"),
+        (r"\bandes\b", "Andes"),
+        (r"\bipos\b", "iPOS"),
+        (r"\bkievit\b", "Kievit"),
+        (r"\bgia\s+thịnh\s+phát\b", "Gia Thịnh Phát"),
+        (r"\bvitamix\b", "Vitamix"),
+        (r"\bpaxike\b", "Paxike"),
+        (r"\bmilate\b", "Milate"),
+        (r"\bngôi\s+sao\s+phương\s+nam\b", "Ngôi Sao Phương Nam"),
+        (r"\bcholimex\b", "Cholimex"),
+        (r"\btam\s+mã\b", "Tam Mã"),
+        (r"\bfrima\b", "Frima"),
+        (r"\bhàng\s+huy\b", "Hàng Huy"),
+        (r"\bpromix\b", "Promix"),
+        (r"\bgemilai\b", "Gemilai"),
+        (r"\btân\s+nam\s+bắc\b", "Tân Nam Bắc"),
+        (r"\bbakers'?\s+choice\b", "Bakers' Choice"),
+        (r"\bding\s*fong\b", "Ding Fong"),
+        (r"\bmauripan\b", "Mauripan"),
+        (r"\bmeizan\b", "Meizan"),
+        (r"\bgia\s+uy\b", "Gia Uy"),
+        (r"\bbiên\s+hòa\b", "Biên Hòa"),
+        (r"\bliên\s+thành\b", "Liên Thành"),
+        (r"\bmilo\b", "Milo"),
+        (r"\baumis\b", "AUMIS"),
+        (r"\bglo\*?food\b", "Glofood"),
+        (r"\boreo\b", "Oreo"),
+        (r"\bvico\b", "Vico"),
+        (r"\bwonderfarm\b", "Wonderfarm"),
+        (r"\bboduo\b", "Boduo"),
+        (r"\bviệt\s+tín\b", "Việt Tín"),
+        (r"\bvinamilk\b", "Vinamilk"),
+        (r"\bhappy\s+barn\b", "Happy Barn"),
+        (r"\boatside\b", "Oatside"),
+        (r"\bl[uú]ave\b", "Lúave"),
+        (r"\btấn\s+lộc\b", "Tấn Lộc"),
+        (r"\blarosee\b", "LaRosee"),
+        (r"\bnamilux\b", "Namilux"),
+        (r"\bberrino\b", "Berrino"),
+        (r"\bdilmah\b", "Dilmah"),
+        (r"\bboddob\b", "Boddob"),
+        (r"\bminh\s+hạnh\b", "Minh Hạnh"),
+        (r"\bkun\s*han\b", "Kun Han"),
     )
+)
+_PROMO_UNIT_RE = re.compile(r"mua\s+\d+\s*(chai|hộp|gói|bịch|lon|can|hũ|hủ|thùng|túi|bao|lọ|cuộn)\s+giảm", re.IGNORECASE)
+_ORIGIN_HTML_RE = re.compile(
+    r"(?:nơi\s+sản\s+xuất|xuất\s*xứ(?:\s+từ)?|sản\s+xuất\s+tại)(?:\s*[:\-–]\s*|\s+)([^\n<|•;]+)",
+    re.IGNORECASE,
 )
 
 _VENDOR_COUNTRY_TO_ISO2: dict[str, str] = {
@@ -311,26 +378,43 @@ def _extract_unit_and_size(prod_title: str, variant_title: str | None) -> tuple[
         inner_unit_hint = unit_map.get(mc.group(1).lower())
 
     cleaned = _UNPAREN_CARTON_RE.sub(" ", _PAREN_CARTON_RE.sub(" ", primary))
+    # Guard substring traps: "TÀU HŨ"/"TÀU HỦ" (tofu) != "hũ"/"hủ" (jar), and "TRÀ TÚI LỌC" != "bag"!
+    unit_scan = re.sub(r"tàu\s+h[ũủ]", " ", cleaned, flags=re.IGNORECASE)
+    unit_scan = re.sub(r"trà\s+túi\s+lọc|\d+\s*(?:túi|gói)\s*[*×x]", " ", unit_scan, flags=re.IGNORECASE)
 
     unit = "pcs"
-    low = cleaned.lower()
-    for vn_u, code in unit_map.items():
-        if re.search(rf"(?<!\w){vn_u}(?!\w)", low):
-            unit = code
-            break
-    if unit == "pcs" and inner_unit_hint:
-        unit = inner_unit_hint
+    # Promo unit ("MUA 12 CHAI GIẢM 2K/CHAI") is the strongest explicit selling-unit signal on Vinbar!
+    mp = _PROMO_UNIT_RE.search(prod_title) or _PROMO_UNIT_RE.search(primary)
+    if mp:
+        unit = unit_map.get(mp.group(1).lower(), "pcs")
+    else:
+        low = unit_scan.lower()
+        for vn_u, code in unit_map.items():
+            if re.search(rf"(?<!\w){vn_u}(?!\w)", low):
+                unit = code
+                break
+        if unit == "pcs" and inner_unit_hint:
+            unit = inner_unit_hint
 
-    # Equipment/machine capacities (e.g., "MÁY LÀM ĐÁ HICON 150KG") are NOT product net weights!
-    if _EQUIPMENT_RE.search(prod_title) or unit == "carton":
+    # Equipment/machine/empty-container capacities (e.g., "MÁY LÀM ĐÁ 150KG", "LON NHỰA UNIBAR 700ML") are NOT food net weights!
+    if _EQUIPMENT_RE.search(prod_title) or is_empty_container_or_machine(prod_title) or unit == "carton":
         return unit, None, None
 
-    # Multi-sachet packs ("50 TÚI x 2G", "17GR x 18 GÓI")
+    # Multi-sachet packs ("50 TÚI x 2G", "17GR x 18 GÓI", or "GÓI 10GR 800 GÓI")
     m1 = _MULTIPACK_COUNT_FIRST_RE.search(primary)
     if m1:
         cnt = int(m1.group(1))
         per = float(m1.group(2).replace(",", "."))
         return unit, round(cnt * per, 4), _norm_net_unit(m1.group(3))
+    m_sep_cnt = re.search(
+        r"(?:gói|túi)\s+(\d+(?:[.,]\d+)?)\s*(kg|gr|gam|g|ml|lít|l)\s+(\d+)\s*(?:gói|túi)\b",
+        cleaned,
+        re.IGNORECASE,
+    )
+    if m_sep_cnt:
+        per = float(m_sep_cnt.group(1).replace(",", "."))
+        cnt = int(m_sep_cnt.group(3))
+        return unit, round(cnt * per, 4), _norm_net_unit(m_sep_cnt.group(2))
     m2 = _MULTIPACK_SIZE_FIRST_RE.search(cleaned)
     if m2 and any(w in m2.group(0).lower() for w in ("túi", "gói", "viên")):
         per = float(m2.group(1).replace(",", "."))
@@ -365,13 +449,49 @@ class VinbarAdapter(BaseSourceAdapter):
         prod_title = _clean_ws(raw_record.get("title"))
         raw_type = _clean_ws(raw_record.get("product_type")) or None
         mapped_cat = VINBAR_CATEGORY_MAP.get(raw_type.lower()) if raw_type else None
-        brand_name, origin_iso = _extract_vendor_brand_origin(raw_record.get("vendor"))
+        # Title-level overrides for equipment/office/syrup/tea/topping single-product Haravan types
+        if re.search(r"(?:vòi\s+xịt|đèn\s+khò|bình\s+làm\s+kem|bình\s+đun|máy\s+xay|máy\s+làm\s+đá|máy\s+định\s+lượng|lò\s+nướng)", prod_title, re.IGNORECASE):
+            mapped_cat = "kitchen_equipment"
+        elif re.search(r"(?:loa\s+thông\s+báo\s+chuyển\s+khoản|chân\s+đũa\s+inox.*menu\s+đèn\s+led|máy\s+(?:in|tin)\s+(?:nhiệt|tem\s+nhãn).*ipos|máy\s+tính\s+tiền\s+cầm\s+tay\s+pos)", prod_title, re.IGNORECASE):
+            mapped_cat = "office_household"
+        elif re.search(r"\bgas\s+(?:làm\s+)?(?:soda|kem|co2|n2o)\b", prod_title, re.IGNORECASE):
+            mapped_cat = "kitchen_consumable"
+        elif mapped_cat is None and re.search(r"^(?:siro|sinh\s+tố|puree)\b", prod_title, re.IGNORECASE):
+            mapped_cat = "syrup_puree"
+        elif mapped_cat is None and re.search(r"^(?:trân\s+châu|thạch)\b", prod_title, re.IGNORECASE):
+            mapped_cat = "topping_bubble_tea"
+        elif mapped_cat is None and re.search(r"^đào\s+ngâm\b", prod_title, re.IGNORECASE):
+            mapped_cat = "canned_veg_fruit"
+        elif mapped_cat is None and re.search(r"^đường\s+nâu\b", prod_title, re.IGNORECASE):
+            mapped_cat = "sugar_sweetener"
+
+        brand_name, vendor_origin_iso = _extract_vendor_brand_origin(raw_record.get("vendor"))
+        # HG-BRAND-07: verified title brand overrides mismatched Shopify vendor!
+        for pat, canonical in _TITLE_VENDOR_CONFLICT_OVERRIDES:
+            if pat.search(prod_title):
+                brand_name = canonical
+                break
         if brand_name is None:
             for pat, canonical in _TITLE_BRAND_PATTERNS:
                 if pat.search(prod_title):
                     brand_name = canonical
                     break
         brand_status = "branded" if brand_name else "unbranded"
+
+        # HG-ORIGIN-01: explicit "Xuất xứ:" in body_html (manufacturing country first!) ALWAYS beats vendor country!
+        body_txt = re.sub(r"<br\s*/?>|</p>|</li>", "\n", str(raw_record.get("body_html") or ""), flags=re.IGNORECASE)
+        body_txt = html.unescape(re.sub(r"<[^>]+>", " ", body_txt))
+        origin_iso: str | None = None
+        origin_region: str | None = None
+        mo = _ORIGIN_HTML_RE.search(body_txt)
+        if mo:
+            raw_o = re.sub(r"\s+", " ", mo.group(1).replace("\xa0", " ")).strip(" .;,")
+            if raw_o:
+                raw_o = re.split(r"\s+Free\s+miễn\s+phí", raw_o, maxsplit=1, flags=re.IGNORECASE)[0].strip(" .;,")
+                origin_region = unicodedata.normalize("NFC", raw_o)[:160]
+                origin_iso = resolve_manufacturing_origin_iso2(raw_o)
+        if origin_iso is None:
+            origin_iso = vendor_origin_iso or resolve_manufacturing_origin_iso2(prod_title)
         handle = str(raw_record.get("handle") or "").strip()
         fetched_iso = self.fetched_at.astimezone(UTC).isoformat().replace("+00:00", "Z")
 
@@ -384,6 +504,8 @@ class VinbarAdapter(BaseSourceAdapter):
             v_title = _clean_ws(v.get("title"))
             display_name = prod_title if not v_title or v_title.lower() == "default title" else f"{prod_title} — {v_title}"
             unit, net_val, net_unit = _extract_unit_and_size(prod_title, v_title)
+            if unit == "bag" and re.search(r"túi\s+lọc", prod_title, re.IGNORECASE) and re.search(r"túi\s+lọc\s*/\s*hộp", body_txt, re.IGNORECASE):
+                unit = "box"
 
             raw_p_val = v.get("price")
             raw_price: int | str | None = None
@@ -410,7 +532,7 @@ class VinbarAdapter(BaseSourceAdapter):
                     "vat_status": None,
                     "vat_rate": None,
                     "origin_country": origin_iso,
-                    "origin_region": None,
+                    "origin_region": origin_region,
                     "source": {
                         "platform": "vinbar_hcm",
                         "source_type": str(self.source_type),

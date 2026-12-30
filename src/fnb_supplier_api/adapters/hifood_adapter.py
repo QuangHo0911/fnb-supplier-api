@@ -48,6 +48,12 @@ HIFOOD_CATEGORY_MAP: dict[str, str] = {
     "Quả oliu": "pickled_preserved",
     "Xúc xích": "processed_meat",
     "Trứng gà": "fresh_egg",
+    "Rượu Vang": "alcohol_spirits",
+    "Vodka": "alcohol_spirits",
+    "Whisky": "alcohol_spirits",
+    "Chảo": "kitchen_equipment",
+    "Nồi": "kitchen_equipment",
+    "Máy xay sinh tố": "kitchen_equipment",
     # Keep frozen vs fresh ambiguous meat/seafood on conservative REQUIRED (frozen) or pending_review:
     "Thịt bò": "frozen_meat",
     "Thịt cừu": "frozen_meat",
@@ -95,7 +101,6 @@ _IGNORED_VENDORS_EXACT: set[str] = {
     "đùi cừu highford",
     "sữa chua uống yakult",
     "nước mắm khải hoàn",
-    "thủy sản minh phú",
     "hifood",
 }
 _TITLE_BRAND_FALLBACKS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
@@ -119,6 +124,7 @@ _TITLE_BRAND_FALLBACKS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
         (r"\bminh\s+phú\b", "Minh Phú"),
         (r"\byakult\b", "Yakult"),
         (r"\bobe\s*-\s*cuberoll\b", "OBE Organic"),
+        (r"\bkhải\s+hoàn\b", "Khải Hoàn"),
     )
 )
 
@@ -162,6 +168,9 @@ _ORIGIN_TO_ISO2: dict[str, str] = {
     "trung quốc": "CN",
     "đài loan": "TW",
     "ireland": "IE",
+    "singapore": "SG",
+    "hàn quốc": "KR",
+    "na u": "NO",
 }
 
 _INGREDIENT_PAREN_RE = re.compile(r"\((?:socola|bột\s+trà\s+xanh|trà\s+xanh|phô\s+mai|bơ|sữa)\)", re.IGNORECASE)
@@ -240,6 +249,8 @@ def _extract_origin(txt: str) -> tuple[str | None, str | None]:
         return None, raw_o[:120]
     if low == "fonterra limited":
         return None, raw_o[:120]
+    if "đà lạt" in low and "khác" in low:
+        return "VN", raw_o[:120]
     matched_codes: set[str] = set()
     for k, code in _ORIGIN_TO_ISO2.items():
         if re.search(rf"(?<!\w){re.escape(k)}(?!\w)", low):
@@ -261,7 +272,8 @@ def _norm_net_unit(u_raw: str) -> str:
 
 
 def _extract_unit_token(text: str) -> str | None:
-    low = text.lower()
+    # Strip oak-barrel / non-packaging phrases so "(Thùng Gỗ Sồi Mỹ)" NEVER triggers carton!
+    low = re.sub(r"thùng\s+gỗ\s+sồi", " ", text.lower())
     for phrase, code in (
         ("hộp giấy", "box"),
         ("hộp quà", "box"),
@@ -273,6 +285,7 @@ def _extract_unit_token(text: str) -> str | None:
         ("lọ", "jar"),
         ("hũ", "jar"),
         ("hộp", "box"),
+        ("vỉ", "tray"),
         ("chai", "bottle"),
         ("lon", "can"),
         ("khay", "tray"),
@@ -317,7 +330,16 @@ def _extract_unit_and_size(product_title: str, variant_title: str | None, full_t
     if "|" in size_txt and len(_SIZE_RE.findall(size_txt)) > 1:
         return unit, None, None
 
-    ms = _SIZE_RE.search(size_txt)
+    # Strip oak-barrel phrase & check explicit "(vỉ 70g)" / "vỉ 10 viên 7g" multipack butter packs!
+    cleaned_size_txt = re.sub(r"thùng\s+gỗ\s+sồi", " ", size_txt, flags=re.IGNORECASE)
+    m_vi = re.search(r"\(\s*vỉ\s*(\d+(?:[.,]\d+)?)\s*(kg|gr|gam|g)\s*\)", cleaned_size_txt, re.IGNORECASE)
+    if m_vi:
+        return "tray", float(m_vi.group(1).replace(",", ".")), _norm_net_unit(m_vi.group(2))
+    m_vien = re.search(r"vỉ\s+(\d+)\s*viên\s+(\d+(?:[.,]\d+)?)\s*(g|gr|gam)\b", cleaned_size_txt, re.IGNORECASE)
+    if m_vien:
+        return "tray", round(int(m_vien.group(1)) * float(m_vien.group(2).replace(",", ".")), 4), _norm_net_unit(m_vien.group(3))
+
+    ms = _SIZE_RE.search(cleaned_size_txt)
     if not ms:
         return unit, None, None
     val = float(ms.group(1).replace(",", "."))
@@ -340,8 +362,34 @@ class HiFoodAdapter(BaseSourceAdapter):
         prod_name = html.unescape(str(raw_record.get("name") or "")).strip()
         raw_type = html.unescape(str(raw_record.get("product_type") or "")).strip() or None
         mapped_cat = HIFOOD_CATEGORY_MAP.get(raw_type) if raw_type else None
+        if re.search(r"sấy\s+khô.*rosemary|hương\s+thảo\s+sấy\s+khô", prod_name, re.IGNORECASE):
+            mapped_cat = "spice_dry"
+        elif raw_type == "Rau củ" and re.search(r"\b(?:húng\s+quế|kinh\s+giới|rau\s+dăm|rau\s+mùi|tía\s+tô|lá\s+hương\s+thảo)\b", prod_name, re.IGNORECASE):
+            mapped_cat = "fresh_herb"
+        elif raw_type == "Hoa quả" and re.search(r"\bcà\s+chua\b", prod_name, re.IGNORECASE):
+            mapped_cat = "fresh_vegetable"
+        elif re.search(r"\bnước\s+mắm\b", prod_name, re.IGNORECASE):
+            mapped_cat = "sauce_condiment"
+        elif re.search(r"\bbột\s+tiêu\b", prod_name, re.IGNORECASE):
+            mapped_cat = "pepper"
+        elif re.search(r"\b(?:rượu\s+vang|vodka|whisky)\b", prod_name, re.IGNORECASE):
+            mapped_cat = "alcohol_spirits"
+        elif re.search(r"^(?:chảo|nồi|bộ\s+\d+\s+nồi|máy\s+xay)\b", prod_name, re.IGNORECASE):
+            mapped_cat = "kitchen_equipment"
         full_txt = _strip_html(raw_record.get("summary")) + "\n" + _strip_html(raw_record.get("content"))
         origin_iso, origin_region = _extract_origin(full_txt)
+        if origin_iso is None and origin_region and origin_region.lower() == "na u":
+            origin_iso, origin_region = "NO", "Na Uy"
+        elif origin_region and origin_region.lower() == "na u":
+            origin_region = "Na Uy"
+        if origin_iso is None and origin_region and origin_region.lower() == "fonterra limited" and re.search(r"\banchor\b", prod_name, re.IGNORECASE):
+            origin_iso = "NZ"
+        if origin_iso is None and origin_region is None and re.search(r"\bsingapore\b", prod_name, re.IGNORECASE):
+            origin_iso = "SG"
+        elif origin_iso is None and origin_region is None and re.search(r"\bhàn\s+quốc\b", prod_name, re.IGNORECASE):
+            origin_iso = "KR"
+        elif origin_iso is None and re.search(r"\bviệt\s+nam\b", prod_name, re.IGNORECASE) and (not origin_region or "đà lạt" in origin_region.lower()):
+            origin_iso = "VN"
         alias = str(raw_record.get("alias") or "").strip()
         fetched_iso = self.fetched_at.astimezone(UTC).isoformat().replace("+00:00", "Z")
 
@@ -354,9 +402,20 @@ class HiFoodAdapter(BaseSourceAdapter):
             v_title = html.unescape(str(v.get("title") or "")).strip()
             brand_name = _extract_brand(full_txt, raw_record.get("vendor"), prod_name, v_title)
             brand_status = "branded" if brand_name else "unbranded"
-            variant_cat = resolve_frozen_protein_category(mapped_cat, prod_name, brand_name)
             display_name = prod_name if not v_title or v_title.lower() == "default title" else f"{prod_name} — {v_title}"
+            # Check variant-level herb names (e.g., "Rau thơm các loại — Tía tô / Rau mùi / Kinh giới / Rau dăm / Húng quế")!
+            var_cat = mapped_cat
+            if raw_type == "Rau củ" and re.search(r"\b(?:húng\s+quế|kinh\s+giới|rau\s+dăm|rau\s+mùi|tía\s+tô|lá\s+hương\s+thảo)\b", display_name, re.IGNORECASE):
+                var_cat = "fresh_herb"
+            variant_cat = resolve_frozen_protein_category(var_cat, prod_name, brand_name)
             unit, net_val, net_unit = _extract_unit_and_size(prod_name, v_title, full_txt)
+            if unit == "pcs":
+                if re.search(r"\b(?:bộ\s+\d+\s+nồi|bộ\s+nồi)\b", prod_name, re.IGNORECASE):
+                    unit = "set"
+                elif raw_type in ("Rượu Vang", "Vodka", "Whisky") or (
+                    re.search(r"\b(?:rượu\s+vang|vodka|whisky|rượu)\b", prod_name, re.IGNORECASE) and net_unit in ("ml", "l")
+                ):
+                    unit = "bottle"
 
             raw_p_val = v.get("price")
             raw_price: Decimal | None = None

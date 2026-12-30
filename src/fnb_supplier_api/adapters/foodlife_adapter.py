@@ -8,7 +8,11 @@ from typing import Any
 
 from ..enums import SourceType
 from ..schemas import IngestOfferItem
-from .base import BaseSourceAdapter, resolve_frozen_protein_category
+from .base import (
+    BaseSourceAdapter,
+    resolve_frozen_protein_category,
+    resolve_manufacturing_origin_iso2,
+)
 
 # Verified public distributor contact details from https://foodlife.com.vn/lien-he/
 FOODLIFE_DISTRIBUTOR: dict[str, Any] = {
@@ -85,17 +89,32 @@ FOODLIFE_CATEGORY_MAP: dict[str, str] = {
     "RONG BIỂN": "dried_seaweed",
 }
 
-# Unambiguous title-level category overrides fixing upstream WordPress misclassifications.
+# Unambiguous title-level category overrides fixing upstream WordPress misclassifications & ABC precedence traps.
 _FOODLIFE_TITLE_CATEGORY_OVERRIDES: tuple[tuple[re.Pattern[str], str], ...] = tuple(
     (re.compile(pat, re.IGNORECASE), cat_code)
     for pat, cat_code in (
+        # Check dairy/cream & cheese BEFORE meat/ANCHOR defaults
+        (r"(?:whipping\s+cream|cooking\s+cream|whipped\s+cream|cream\s+alternative|fresh\s+milk|lite\s+milk|kem\s+sữa\s+nấu\s+ăn)", "milk_cream"),
+        (r"\bmozzarella\b", "butter_cheese"),
+        # Processed seafood / fish in oil BEFORE raw "CÁ"
+        (r"(?:cá\s+cơm\s+ngâm\s+dầu|tôm\s+tẩm\s+bột|cá\s+hồi\s+xông\s+khói|smoked\s+pastrami\s+salmon|thanh\s+cua|surimi|ghẹ\s+farci|sò\s+điệp\s+áp\s+chảo)", "processed_seafood"),
+        # Sausages & deli BEFORE "HÀNG CHẾ BIẾN SẴN"
+        (r"(?:xúc\s+xích|dồi\s+sụn|chả\s+lụa)", "processed_meat"),
+        # Oils, vinegar, sugar/syrup, tomato paste, spices, seasoning powders
         (r"\bdầu\s+(?:ô\s*liu|oliu)\b", "specialty_oil"),
         (r"\b(?:rong\s+biển|lá\s+nori|tảo\s+bẹ)\b", "dried_seaweed"),
-        (r"\b(?:gia\s+vị\s+rắc|gia\s+vị\s+lẩu|bột\s+gia\s+vị)\b", "seasoning_powder"),
+        (r"\b(?:gia\s+vị\s+rắc|gia\s+vị\s+lẩu|bột\s+gia\s+vị|bột\s+xốt|white\s+sauce\s+mix)\b", "seasoning_powder"),
+        (r"\b(?:ớt\s+bột|mù\s+tạc\s+bột)\b", "spice_dry"),
         (r"\bbánh\s+g[aạ]o\b", "frozen_prepared_food"),
-        (r"\bcà\s+chua\s+l[oọ]t\s+vỏ\b", "canned_tomato"),
-        (r"\b(?:giấm\s+balsamic|mirin|ryourishu|rượu\s+nấu\s+ăn)\b", "vinegar_cooking_wine"),
-        (r"\bsun\s*quick\b", "beverage_rtd"),
+        (r"\b(?:cà\s+chua\s+l[oọ]t\s+vỏ|cà\s+dạng\s+sệt|tomato\s+paste)\b", "canned_tomato"),
+        (r"\b(?:giấm|mirin|ryourishu|rượu\s+nấu\s+ăn)\b", "vinegar_cooking_wine"),
+        (r"\bmạch\s+nha\b", "sugar_sweetener"),
+        (r"\b(?:gừng\s+hồng|kim\s+chi|củ\s+cải\s+vàng)\b", "pickled_preserved"),
+        (r"\bđậu\s+nành\s+lông\b", "frozen_produce"),
+        (r"\bsun\s*quick\b", "syrup_puree"),
+        # Pasta sauces BEFORE "MỲ Ý"
+        (r"\bsốt\s+(?:kem|thịt|cà\s+chua|bolognese|carbonara|napoletana)\b", "sauce_condiment"),
+        (r"\bmiến\b", "noodle_pasta"),
         (r"\bđậu\s+(?:bơ|thận\s+đỏ|gà|lăng|trắng\s+sốt\s+cà)\b", "canned_veg_fruit"),
     )
 )
@@ -124,7 +143,6 @@ _IGNORED_BRAND_SUBSTRINGS: tuple[str, ...] = (
     "bách phúc phương",
     "bach phuc phuong",
     "food life",
-    "bách phước sang",
     "cập nhật",
     "không áp dụng",
     "rau củ",
@@ -184,8 +202,28 @@ _TITLE_BRAND_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
         (r"\btasany\b", "TASANY"),
         (r"\bshinshu\b", "Shinshu"),
         (r"\bsun\s*quick\b", "Sunquick"),
+        (r"\bchesdale\b", "Chesdale"),
+        (r"\bnissi\b", "Nissi"),
+        (r"\bnissin\b|\bnisin\b", "Nissin"),
+        (r"\bmino\b", "MINO"),
+        (r"\bpalo\b", "Palo"),
+        (r"\bgreen\s+stock\b", "Green Stock"),
+        (r"\bmidf(?:ie|ei|il)e?d\b", "Midfield"),
+        (r"\bfuji\b", "Fuji"),
+        (r"\baukobe\b", "Aukobe"),
+        (r"\bhukobe\b", "Hukobe"),
+        (r"\bamg\b", "AMG"),
+        (r"\bdanifoods\b", "DaniFoods"),
+        (r"\bbách\s+phước\s+sang\b", "Bách Phước Sang"),
+        (r"\brantoul\b", "Rantoul Food"),
     )
 )
+_SUSHI_GRADE_RE = re.compile(r"(?:tôm|sushi|size).*\b[1-6]l\b", re.IGNORECASE)
+_WEIGHT_RANGE_RE = re.compile(
+    r"\d+(?:[.,]\d+)?\s*(?:kg|gr|gam|g|ml|lít|l)?\s*[-–~]\s*\d+(?:[.,]\d+)?\s*(?:kg|gr|gam|g|ml|lít|l)\b",
+    re.IGNORECASE,
+)
+_ORIGIN_PROSE_RE = re.compile(r"(?:nhập\s+khẩu\s+từ|sản\s+xuất\s+tại)\s+([^\n<|•,;.)]+)", re.IGNORECASE)
 
 _CATEGORY_ORIGIN_ISO2: dict[str, str] = {
     "THỊT BÒ BRASIL": "BR",
@@ -308,22 +346,40 @@ def _match_single_country_iso2(raw_text: str) -> str | None:
 
 
 def _extract_origin(text: str, *, title: str = "", cat_names: list[str] | None = None) -> tuple[str | None, str | None]:
+    # HG-ORIGIN-01: explicit text origin in title/description ALWAYS beats category taxonomy!
+    origin_region_fallback: str | None = None
     m = _ORIGIN_LINE_RE.search(text)
     if m:
         origin_raw = re.sub(r"\s+", " ", m.group(1)).strip(" .;,")
         if origin_raw:
-            iso2 = _match_single_country_iso2(origin_raw)
-            return iso2, origin_raw[:160]
-    # Fallback only when text has no origin line: unambiguous category or trailing parenthetical country in title.
+            origin_region_fallback = origin_raw[:160]
+            iso2 = resolve_manufacturing_origin_iso2(origin_raw) or _match_single_country_iso2(origin_raw)
+            if iso2 is not None:
+                return iso2, origin_raw[:160]
+    mp = _ORIGIN_PROSE_RE.search(text)
+    if mp:
+        prose_raw = re.sub(r"\s+", " ", mp.group(1)).strip(" .;,")
+        iso2 = resolve_manufacturing_origin_iso2(prose_raw) or _match_single_country_iso2(prose_raw)
+        if iso2:
+            return iso2, origin_region_fallback or prose_raw[:160]
+    pm = _TITLE_PAREN_COUNTRY_RE.search(title)
+    if pm:
+        inner = pm.group(1).strip()
+        iso2 = _match_single_country_iso2(inner)
+        if iso2:
+            return iso2, origin_region_fallback
+    # Scan title tokens unambiguously (e.g., "Mozzarella Ý", "Solarec Bỉ", "Cá hồi Na Uy")
+    title_low = re.sub(r"\s+", " ", title).strip()
+    if title_low and not re.search(r"cắt\s+kiểu|kiểu\s+pháp|hàn\s+quốc\s*\(", title_low, re.IGNORECASE):
+        t_iso = resolve_manufacturing_origin_iso2(title_low)
+        if t_iso:
+            return t_iso, origin_region_fallback
+    if origin_region_fallback is not None:
+        return None, origin_region_fallback
     if cat_names:
         cat_isos = {_CATEGORY_ORIGIN_ISO2[c.upper()] for c in cat_names if c.upper() in _CATEGORY_ORIGIN_ISO2}
         if len(cat_isos) == 1:
             return next(iter(cat_isos)), None
-    pm = _TITLE_PAREN_COUNTRY_RE.search(title)
-    if pm:
-        inner = pm.group(1).strip()
-        if inner.lower() in _ORIGIN_TO_ISO2:
-            return _ORIGIN_TO_ISO2[inner.lower()], None
     return None, None
 
 
@@ -395,7 +451,7 @@ class FoodLifeAdapter(BaseSourceAdapter):
 
     def to_raw_payload(self, raw_record: dict[str, Any]) -> dict[str, Any]:
         pid = str(raw_record["id"])
-        name = html.unescape(str(raw_record.get("name") or "")).strip()
+        name = re.sub(r"\s+", " ", html.unescape(str(raw_record.get("name") or "")).replace("\xa0", " ")).strip()
         short_txt = _strip_html(raw_record.get("short_description"))
         full_txt = short_txt + "\n" + _strip_html(raw_record.get("description"))
 
@@ -407,6 +463,9 @@ class FoodLifeAdapter(BaseSourceAdapter):
         for cname in cat_names:
             cu = cname.upper()
             if brand_name is None and cu in _BRAND_FROM_CATEGORY:
+                # Never overwrite unrelated brand (e.g., Chesdale / unlabeled Parmesan inside WP 'ANCHOR' category!)
+                if cu == "ANCHOR" and not re.search(r"\banchor\b", name, re.IGNORECASE):
+                    continue
                 brand_name = _BRAND_FROM_CATEGORY[cu]
             if mapped_cat is None and cu in FOODLIFE_CATEGORY_MAP:
                 mapped_cat = FOODLIFE_CATEGORY_MAP[cu]
@@ -444,7 +503,7 @@ class FoodLifeAdapter(BaseSourceAdapter):
                 else:
                     name_low = name.lower()
                     for vn_u, code in (
-                        ("can ", "pail"), ("thùng ", "carton"), ("hộp ", "box"),
+                        ("can ", "pail"), ("thùng ", "carton"), ("hộp ", "box"), ("/ hộp", "box"), ("/hộp", "box"),
                         ("gói ", "pack"), ("pack ", "pack"), ("hũ ", "jar"), ("chai ", "bottle"),
                         ("khối ", "block"), ("túi ", "bag"), ("bịch ", "bag"),
                         ("khay ", "tray"), ("lon ", "can"), ("/kg", "kg"),
@@ -452,19 +511,43 @@ class FoodLifeAdapter(BaseSourceAdapter):
                         if vn_u in name_low:
                             unit = code
                             break
+        # Anchor/Chesdale multi-pack & bulk formats (never leave bare unit="pcs" when title clearly gives pack format)
+        if unit == "pcs" and re.search(r"(?:\banchor\b|\bchesdale\b|parmesan)", name, re.IGNORECASE):
+            if re.search(r"\(\s*\d+\s*x\s*\d+(?:[.,]\d+)?\s*(?:kg|g|l|ml)\s*\)", name, re.IGNORECASE):
+                unit = "carton"
+            elif re.search(r"cream|milk", name, re.IGNORECASE):
+                unit = "box"
+            elif re.search(r"butter|phô\s*mai|mozzarella", name, re.IGNORECASE):
+                unit = "block"
 
         if unit in ("kg", "l") and net_val is None:
             net_val = 1.0
             net_unit = unit
+        elif net_val is None and unit == "carton":
+            mc_carton = re.search(r"\(\s*(\d+)\s*x\s*(\d+(?:[.,]\d+)?)\s*(kg|gr|gam|g|ml|lít|l)\s*\)", name, re.IGNORECASE)
+            if mc_carton:
+                net_val = round(float(mc_carton.group(1)) * float(mc_carton.group(2).replace(",", ".")), 4)
+                net_unit = _norm_net_unit(mc_carton.group(3))
         elif net_val is None and unit != "carton":
-            # Extract explicit single-unit content from Đóng gói/Khối lượng line or product title.
+            # Guard sushi shrimp size grades ("4L", "3L") and variable weight ranges ("700gr-1.5kg", "200-400gr")!
             m_wl = _WEIGHT_LINE_RE.search(short_txt)
-            if m_wl:
+            m_cf = re.search(
+                r"\(\s*(\d+)\s*(?:gói|túi|hộp)\s*[x×*]\s*(\d+(?:[.,]\d+)?)\s*(kg|gr|gam|g|ml|lít|l)\s*\)(?:\s*[x×*]\s*(\d+)\s*(?:th|thùng|hộp|gói)?)?",
+                name,
+                re.IGNORECASE,
+            )
+            if m_cf:
+                outer_cnt = int(m_cf.group(4)) if m_cf.group(4) else 1
+                if outer_cnt > 1:
+                    unit = "carton"
+                net_val = round(outer_cnt * int(m_cf.group(1)) * float(m_cf.group(2).replace(",", ".")), 4)
+                net_unit = _norm_net_unit(m_cf.group(3))
+            elif m_wl:
                 net_val = float(m_wl.group(1).replace(",", "."))
                 net_unit = _norm_net_unit(m_wl.group(2))
-            else:
+            elif not _WEIGHT_RANGE_RE.search(name):
                 m_nc = _PACK_CONTENT_RE.search(name)
-                if m_nc:
+                if m_nc and not (m_nc.group(2).lower() == "l" and _SUSHI_GRADE_RE.search(name)):
                     net_val = float(m_nc.group(1).replace(",", "."))
                     net_unit = _norm_net_unit(m_nc.group(2))
 
