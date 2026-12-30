@@ -102,6 +102,10 @@ uv run fnb-refresh-bactom --regions HAN --db-url "sqlite:///$HOME/Artifacts/fnb-
 # La Bàn Food (Đà Nẵng, Hà Nội & TP.HCM — WooCommerce Store API, wholesaler thịt/hải sản đông lạnh/Merci; 0 công bố VAT -> price_includes_vat=None):
 uv run fnb-refresh-labanfood --regions DAD,HAN,HCM --limit 10 --dry-run
 uv run fnb-refresh-labanfood --regions DAD,HAN,HCM --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/labanfood/labanfood_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/labanfood/labanfood_latest_raw.json"
+
+# Queen Pack (Hà Nội & TP.HCM — WooCommerce Store API, manufacturer bao bì/hộp/tô/ly/túi F&B; 0 công bố VAT -> price_includes_vat=None):
+uv run fnb-refresh-queenpack --regions HAN,HCM --limit 10 --dry-run
+uv run fnb-refresh-queenpack --regions HAN,HCM --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/queenpack/queenpack_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/queenpack/queenpack_latest_raw.json"
 ```
 
 ## Thiết kế dữ liệu cốt lõi

@@ -35,9 +35,9 @@
 | 8 | `anbinhphat` | `HCM` | `5_beverage_dairy` | `woo_store_v1` | 115 | `done` | 109 / 6 / 0 | `6451ae4` |
 | 9 | `biogreen` | `HCM,DAD` | `7_supplies_packaging` | `woo_store_v1` | 128 parents / 242 × 2 = 484 | `done` | 470 / 0 / 14 | `6f24bba` |
 | 10 | `bactom` | `HAN` | `1_fresh_produce,2_meat_seafood,3_dry_goods` | `woo_store_v1` | 162 | `done` | 138 / 24 / 0 | `9d47454` |
-| 11 | `labanfood` | `DAD,HAN,HCM` | `2_meat_seafood` | `woo_store_v1` | 184 parents / 185 × 3 = 555 | `done` | 411 / 144 / 0 | pending_commit |
+| 11 | `labanfood` | `DAD,HAN,HCM` | `2_meat_seafood` | `woo_store_v1` | 184 parents / 185 × 3 = 555 | `done` | 411 / 144 / 0 | `7c0e140` |
 | 12 | `ptphucthinh` | `HAN,HCM` | `7_supplies_packaging` | `woo_store_v1` | 418 | `chua_toi_luot` | - | - |
-| 13 | `queenpack` | `HAN` | `7_supplies_packaging` | `woo_store_v1` | 471 | `chua_toi_luot` | - | - |
+| 13 | `queenpack` | `HAN,HCM` | `7_supplies_packaging` | `woo_store_v1` | 471 × 2 = 942 | `done` | 942 / 0 / 0 | pending_commit |
 | 14 | `kotavn` | `HCM` | `6_barista_baking,7_supplies_packaging` | `woo_store_v1` | 520 | `chua_toi_luot` | - | - |
 | 15 | `mrrocoffee` | `DAD` | `5_beverage_dairy` | `haravan_collections_json` | ? | `chua_toi_luot` | - | - |
 | 16 | `zinfood` | `HAN,DAD,HCM` | `2_meat_seafood` | `haravan_collections_json` | ? | `chua_toi_luot` | - | - |
