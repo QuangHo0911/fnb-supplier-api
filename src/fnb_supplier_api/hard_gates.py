@@ -149,6 +149,15 @@ BRAND_CANONICAL_ALIASES: dict[str, str] = {
     "whip-it": "Whip-it",
     "yelanshan": "YeLanShan",
     "nissin": "Nissin",
+    # Wave 3 wine/champagne house aliases (approved by Quang, 2026-12-30).
+    "bouchard-pere-fils": "Bouchard Père & Fils",
+    "bouchard-pere-et-fils": "Bouchard Père & Fils",
+    "chateau-camensac": "Château De Camensac",
+    "chateau-de-camensac": "Château De Camensac",
+    "champagne-charles-heidsieck": "Charles Heidsieck",
+    "charles-heidsieck": "Charles Heidsieck",
+    "champagne-dom-perignon": "Dom Perignon",
+    "dom-perignon": "Dom Perignon",
 }
 
 

@@ -264,3 +264,30 @@ def test_brand_status_consistency(brand_status: BrandStatus, brand: str | None) 
         brand=brand,
     )
     assert "HG-BRAND-04" in _ids(v)
+
+
+@pytest.mark.parametrize(
+    "raw_brand,expected_brand,expected_slug",
+    [
+        ("Bouchard Père et Fils", "Bouchard Père & Fils", "bouchard-pere-fils"),
+        ("Bouchard Père & Fils", "Bouchard Père & Fils", "bouchard-pere-fils"),
+        ("Château Camensac", "Château De Camensac", "chateau-de-camensac"),
+        ("Château De Camensac", "Château De Camensac", "chateau-de-camensac"),
+        ("Champagne Charles Heidsieck", "Charles Heidsieck", "charles-heidsieck"),
+        ("Charles Heidsieck", "Charles Heidsieck", "charles-heidsieck"),
+        ("Champagne Dom Perignon", "Dom Perignon", "dom-perignon"),
+        ("Dom Pérignon", "Dom Perignon", "dom-perignon"),
+    ],
+)
+def test_wave3_canonical_brand_aliases(raw_brand: str, expected_brand: str, expected_slug: str) -> None:
+    cleaned, slug, v = evaluate_brand_gate(
+        category_code="alcohol_spirits",
+        category_policy=BrandPolicy.REQUIRED,
+        category_review_status=ReviewStatus.APPROVED,
+        is_packaged=True,
+        brand_status=BrandStatus.BRANDED,
+        brand=raw_brand,
+    )
+    assert v == []
+    assert cleaned == expected_brand
+    assert slug == expected_slug
