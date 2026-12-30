@@ -7,6 +7,7 @@
 - **Tổng 27 DB (hoàn tất Wave 3):** `46,414` raw (`40,297` + `6,117`) = `35,993` offers (`34,118` + `1,875`) + `8,726` pending (`4,484` + `4,242`) + `1,695` discarded (`1,695` + `0`), `0` lỗi FK, `0` xung đột `brand_slug`.
 - **Báo cáo Wave 1:** `plans/reports/handoff-batch2-report.md`
 - **Báo cáo Wave 2:** `plans/reports/handoff-batch2-wave2-report.md`
+- **Báo cáo Wave 3:** `plans/reports/handoff-batch2-wave3-report.md`
 - **Ghi chú sửa lỗi đo Crawl-delay từ Batch 1:** Đã đọc verbatim `robots.txt` theo từng block `User-agent`. `Crawl-delay: 10` tại `thucphamplaza`, `farmersmarket`, `homefarm`, `phacheviet`, `beemart` nằm ở block `AhrefsBot`/`SemrushBot`/`PerplexityBot`/`meta-externalagent`, **không** áp dụng cho `User-agent: *`. Các rule `Disallow: /collections/*+*` / `*sort_by*` cũng không cấm `/collections/all/products.json` hay `/products.json`. Ngược lại `mmpro`, `gopimart`, `nguyenlieuantoan`, `mylanmart`, `thanhtieneco`, `gyomujapan`, `khonguyenlieu` có `Disallow` thật và đã bị loại (`skipped`).
 
 ## Ma trận độ phủ 7 ngành × 3 thành phố
@@ -76,4 +77,4 @@
 | W3-3 | `lsplace` | `HAN` | `3_dry_goods,5_beverage_dairy` (Euro/whisky/vang/pizza/pasta) | `haravan_collections_json` | 8,716 | `done` | 5,195 / 1,998 / 1,523 | R3 `PASS_WITH_FLAGS` / `PASS_WITH_FLAGS` / `PASS_WITH_FLAGS` · `lsplace_api_table.png` | `d7ed1ae` |
 | W3-4 | `qkawine` | `HAN` | `5_beverage_dairy` (Whisky/Tequila/Vodka) | `woo_store_v1` | 2,757 | `done` | 2,737 / 20 / 0 | R2 `PASS_WITH_FLAGS` / `PASS_WITH_FLAGS` / `PASS_WITH_FLAGS` · `qkawine_api_table.png` | `618fe35` |
 | W3-5 | `winecellar` | `HCM,HAN,DAD` | `5_beverage_dairy` (Wine & Spirits + Riedel) | `woo_store_v1` | 1,852 × 3 | `done` | 4,794 / 762 / 0 | R2 `PASS_WITH_FLAGS` / `PASS_WITH_FLAGS` / `PASS_WITH_FLAGS` · `winecellar_api_table.png` | `8eb2cae` |
-| W3-6 | `ruouvn` | `HCM,HAN,DAD` | `5_beverage_dairy` (Wine & Spirits, SP-04 130 low-price guard) | `woo_store_v1` | 2,039 × 3 | `done` | 1,875 / 4,242 / 0 | R2 `PASS_WITH_FLAGS` / `PASS_WITH_FLAGS` / `PASS_WITH_FLAGS` · `ruouvn_api_table.png` | `pending_hash` |
+| W3-6 | `ruouvn` | `HCM,HAN,DAD` | `5_beverage_dairy` (Wine & Spirits, SP-04 130 low-price guard) | `woo_store_v1` | 2,039 × 3 | `done` | 1,875 / 4,242 / 0 | R2 `PASS_WITH_FLAGS` / `PASS_WITH_FLAGS` / `PASS_WITH_FLAGS` · `ruouvn_api_table.png` | `d94ea3d` |
