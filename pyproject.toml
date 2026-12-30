@@ -39,6 +39,7 @@ fnb-refresh-labanfood = "fnb_supplier_api.scripts.refresh_labanfood:main"
 fnb-refresh-queenpack = "fnb_supplier_api.scripts.refresh_queenpack:main"
 fnb-refresh-kotavn = "fnb_supplier_api.scripts.refresh_kotavn:main"
 fnb-refresh-mrrocoffee = "fnb_supplier_api.scripts.refresh_mrrocoffee:main"
+fnb-refresh-zinfood = "fnb_supplier_api.scripts.refresh_zinfood:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]

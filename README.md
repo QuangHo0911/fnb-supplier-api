@@ -114,6 +114,10 @@ uv run fnb-refresh-kotavn --regions HCM --db-url "sqlite:///$HOME/Artifacts/fnb-
 # Mr.Ro Coffee / Vitali (Đà Nẵng — Haravan /collections/all/products.json, producer cà phê rang mộc; 0 công bố VAT -> price_includes_vat=None):
 uv run fnb-refresh-mrrocoffee --regions DAD --limit 10 --dry-run
 uv run fnb-refresh-mrrocoffee --regions DAD --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/mrrocoffee/mrrocoffee_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/mrrocoffee/mrrocoffee_latest_raw.json"
+
+# Zin Food (HCM, Hà Nội & Đà Nẵng — Haravan /collections/all/products.json, wholesaler thịt/hải sản đông lạnh; 0 công bố VAT -> price_includes_vat=None, SP-01 không gắn vendor làm brand):
+uv run fnb-refresh-zinfood --regions HCM,HAN,DAD --limit 10 --dry-run
+uv run fnb-refresh-zinfood --regions HCM,HAN,DAD --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/zinfood/zinfood_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/zinfood/zinfood_latest_raw.json"
 ```
 
 ## Thiết kế dữ liệu cốt lõi
