@@ -107,9 +107,13 @@ uv run fnb-refresh-labanfood --regions DAD,HAN,HCM --db-url "sqlite:///$HOME/Art
 uv run fnb-refresh-queenpack --regions HAN,HCM --limit 10 --dry-run
 uv run fnb-refresh-queenpack --regions HAN,HCM --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/queenpack/queenpack_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/queenpack/queenpack_latest_raw.json"
 
-# KOTA / ANN (TP.HCM — WooCommerce Store API, distributor nguyên liệu & dụng cụ pha chế/làm bánh; 0 công bố VAT -> price_includes_vat=None):
+# KOTA / ANN (TP.HCM — WooCommerce Store API, distributor nguyên liệu & dụng cụ pha chế/làm bánh; /quy-dinh-gia-ban-va-hinh-thuc-thanh-toan/ ghi "chưa bao gồm VAT" không rõ % -> price_includes_vat=False, vat_rate=None):
 uv run fnb-refresh-kotavn --regions HCM --limit 10 --dry-run
 uv run fnb-refresh-kotavn --regions HCM --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/kotavn/kotavn_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/kotavn/kotavn_latest_raw.json"
+
+# Mr.Ro Coffee / Vitali (Đà Nẵng — Haravan /collections/all/products.json, producer cà phê rang mộc; 0 công bố VAT -> price_includes_vat=None):
+uv run fnb-refresh-mrrocoffee --regions DAD --limit 10 --dry-run
+uv run fnb-refresh-mrrocoffee --regions DAD --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/mrrocoffee/mrrocoffee_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/mrrocoffee/mrrocoffee_latest_raw.json"
 ```
 
 ## Thiết kế dữ liệu cốt lõi
