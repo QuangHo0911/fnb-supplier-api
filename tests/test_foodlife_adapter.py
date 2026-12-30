@@ -150,19 +150,30 @@ def test_foodlife_adapter_zero_fabrication_and_idempotent(tmp_path: Path) -> Non
     assert p_no_vat_branded["source"]["price_includes_vat"] is None
     assert p_no_vat_branded["brand"] == "Vinabeef"
 
+    # Smoked/breaded seafood stays on REQUIRED processed_seafood (must NOT slip into frozen_seafood_bulk!)
+    p_smoked = adapter.to_raw_payload(
+        _fl_record(pid=103, name="Cá hồi xông khói 200gr", price="150000", short_desc="", categories=[{"id": 10, "name": "CÁ"}])
+    )
+    assert p_smoked["category_code"] == "processed_seafood" and p_smoked["brand"] is None
+
     db_file = tmp_path / "fl.db"
     engine = create_db_engine(f"sqlite:///{db_file}")
     Base.metadata.create_all(bind=engine)
     with create_session_factory(engine)() as session:
         seed_starter_categories(session)
         r1 = ingest_batch(session, [p_no_brand, p_anchor, p_no_vat, p_no_vat_branded])
-        assert r1.accepted_count == 2 and r1.quarantined_count == 2
+        assert r1.accepted_count == 3 and r1.quarantined_count == 1
         assert r1.results[0].reason_code == "BRAND_REQUIRED"
-        assert r1.results[2].reason_code == "BRAND_REQUIRED"
-        assert session.scalar(select(func.count(Offer.offer_id))) == 2
-        assert session.scalar(select(func.count(OfferPriceHistory.id))) == 2
+        assert session.scalar(select(func.count(Offer.offer_id))) == 3
+        assert session.scalar(select(func.count(OfferPriceHistory.id))) == 3
+        bulk_offer = session.scalar(select(Offer).where(Offer.source_sku == "FL-101"))
+        assert bulk_offer is not None
+        assert bulk_offer.category_code == "frozen_meat_bulk"
+        assert bulk_offer.brand_status == "unbranded"
+        assert bulk_offer.unit_price is None and bulk_offer.total_price is None
         no_vat_offer = session.scalar(select(Offer).where(Offer.source_sku == "FL-102"))
         assert no_vat_offer is not None
+        assert no_vat_offer.category_code == "frozen_meat"
         assert no_vat_offer.unit_price is None
         assert no_vat_offer.total_price is None
         assert no_vat_offer.source_raw_price == Decimal("265000")
@@ -170,7 +181,7 @@ def test_foodlife_adapter_zero_fabrication_and_idempotent(tmp_path: Path) -> Non
         # Re-ingest same zero-price item -> updated, no extra history
         r2 = ingest_batch(session, [p_anchor])
         assert r2.updated_count == 1
-        assert session.scalar(select(func.count(OfferPriceHistory.id))) == 2
+        assert session.scalar(select(func.count(OfferPriceHistory.id))) == 3
     engine.dispose()
 
 

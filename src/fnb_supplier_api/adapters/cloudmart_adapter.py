@@ -78,9 +78,9 @@ _CLOUDMART_TITLE_CATEGORY_RULES: tuple[tuple[re.Pattern[str], str], ...] = tuple
     for pat, cat_code in (
         (r"\btrân\s+châu\b", "topping_bubble_tea"),
         (r"\b(?:syrup|puree|fruitmix|sinh\s+tố|mứt|bột\s+sữa)\b", "syrup_puree"),
-        (r"\b(?:hồng\s+trà|lục\s+trà|trà\s+đen|trà\s+thái|trà\s+túi\s+lọc|trà\s+cozy|matcha|bột\s+ca[o]?cao)\b", "coffee_tea"),
-        (r"\bkem\s+làm\s+bánh\b", "milk_cream"),
-        (r"\bnước\s+ép\b", "beverage_rtd"),
+        (r"\b(?:hồng\s+trà|lục\s+trà|trà\s+đen|trà\s+thái|trà\s+túi\s+lọc|trà\s+cozy|trà\s+tam\s+mã|matcha|bột\s+ca[o]?cao)\b", "coffee_tea"),
+        (r"\b(?:kem\s+làm\s+bánh|sữa\s+chua)\b", "milk_cream"),
+        (r"\b(?:nước\s+ép|nước\s+suối|nước\s+uống\s+tăng\s+lực)\b", "beverage_rtd"),
         (r"\bchanh\s+muối\b", "pickled_preserved"),
         (r"\b(?:chocolate|bơ\s+đậu\s+phộng)\b", "other_packaged"),
     )

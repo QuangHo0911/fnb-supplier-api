@@ -7,7 +7,7 @@ from typing import Any
 
 from ..enums import SourceType
 from ..schemas import IngestOfferItem
-from .base import BaseSourceAdapter
+from .base import BaseSourceAdapter, resolve_frozen_protein_category
 
 # Verified public contact details from https://topvietfood.com/lien-he/
 TOPVIETFOOD_SUPPLIER: dict[str, Any] = {
@@ -226,6 +226,7 @@ class TopVietFoodAdapter(BaseSourceAdapter):
 
         brand_name = _extract_brand(name, short_txt, full_txt)
         brand_status = "branded" if brand_name else "unbranded"
+        mapped_cat = resolve_frozen_protein_category(mapped_cat, name, brand_name)
 
         unit, net_val, net_unit = _extract_size(name)
 

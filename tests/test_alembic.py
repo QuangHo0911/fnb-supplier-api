@@ -32,7 +32,7 @@ def test_alembic_upgrade_downgrade_roundtrip_and_seed(tmp_path: Path) -> None:
 
     session_factory = create_session_factory(engine)
     with session_factory() as session:
-        assert seed_starter_categories(session) == 45
+        assert seed_starter_categories(session) == 47
         assert seed_starter_categories(session) == 0
     engine.dispose()
 

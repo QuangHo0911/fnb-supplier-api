@@ -33,7 +33,7 @@ def _sample_supplier(
 
 def test_exact_decimal_distributor_and_strict_gates(tmp_path: Path) -> None:
     with _make_client(tmp_path) as client:
-        assert len(client.get("/v1/categories").json()) == 45
+        assert len(client.get("/v1/categories").json()) == 47
 
         # Distributor role + nullable original supplier contact (zero fabrication!)
         dist = client.post(

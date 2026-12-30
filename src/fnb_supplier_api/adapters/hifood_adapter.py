@@ -8,7 +8,7 @@ from typing import Any
 
 from ..enums import SourceType
 from ..schemas import IngestOfferItem
-from .base import BaseSourceAdapter
+from .base import BaseSourceAdapter, resolve_frozen_protein_category
 
 # Verified public contact details from https://hifood.com.vn/lien-he
 HIFOOD_SUPPLIER: dict[str, Any] = {
@@ -354,6 +354,7 @@ class HiFoodAdapter(BaseSourceAdapter):
             v_title = html.unescape(str(v.get("title") or "")).strip()
             brand_name = _extract_brand(full_txt, raw_record.get("vendor"), prod_name, v_title)
             brand_status = "branded" if brand_name else "unbranded"
+            variant_cat = resolve_frozen_protein_category(mapped_cat, prod_name, brand_name)
             display_name = prod_name if not v_title or v_title.lower() == "default title" else f"{prod_name} — {v_title}"
             unit, net_val, net_unit = _extract_unit_and_size(prod_name, v_title, full_txt)
 
@@ -376,7 +377,7 @@ class HiFoodAdapter(BaseSourceAdapter):
                 {
                     "supplier": HIFOOD_SUPPLIER,
                     "distributor": HIFOOD_SUPPLIER,
-                    "category_code": mapped_cat,
+                    "category_code": variant_cat,
                     "product_name": display_name,
                     "is_packaged": None,
                     "brand_status": brand_status,

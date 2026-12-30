@@ -173,7 +173,7 @@ def test_kamereo_adapter_units_decimal_brands_and_idempotent_refresh(tmp_path: P
     Base.metadata.create_all(bind=engine)
     sf = create_session_factory(engine)
     with sf() as session:
-        assert seed_starter_categories(session) == 45
+        assert seed_starter_categories(session) == 47
         r1 = ingest_batch(session, items)
         assert r1.accepted_count == 8 and r1.quarantined_count == 0
 

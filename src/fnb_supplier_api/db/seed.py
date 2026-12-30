@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from ..enums import BrandPolicy, ReviewStatus
 from .models import Category
 
-# 45 starter categories (extensible via POST /v1/categories — NOT a closed enum in code).
+# 47 starter categories (extensible via POST /v1/categories — NOT a closed enum in code).
 STARTER_CATEGORIES: tuple[dict[str, str], ...] = (
     # fresh_produce (5)
     {"category_code": "fresh_vegetable", "category_group": "fresh_produce", "display_name_vi": "Rau củ tươi", "brand_policy": BrandPolicy.OPTIONAL},
@@ -13,14 +13,16 @@ STARTER_CATEGORIES: tuple[dict[str, str], ...] = (
     {"category_code": "fresh_mushroom", "category_group": "fresh_produce", "display_name_vi": "Nấm tươi", "brand_policy": BrandPolicy.OPTIONAL},
     {"category_code": "fresh_fruit", "category_group": "fresh_produce", "display_name_vi": "Trái cây tươi", "brand_policy": BrandPolicy.OPTIONAL},
     {"category_code": "frozen_produce", "category_group": "fresh_produce", "display_name_vi": "Rau củ/trái cây cấp đông", "brand_policy": BrandPolicy.REQUIRED},
-    # protein_meat (4)
+    # protein_meat (5)
     {"category_code": "fresh_meat", "category_group": "protein_meat", "display_name_vi": "Thịt tươi chưa đóng nhãn", "brand_policy": BrandPolicy.OPTIONAL},
     {"category_code": "fresh_poultry", "category_group": "protein_meat", "display_name_vi": "Gia cầm tươi chưa đóng nhãn", "brand_policy": BrandPolicy.OPTIONAL},
     {"category_code": "frozen_meat", "category_group": "protein_meat", "display_name_vi": "Thịt/gia cầm cấp đông", "brand_policy": BrandPolicy.REQUIRED},
+    {"category_code": "frozen_meat_bulk", "category_group": "protein_meat", "display_name_vi": "Thịt/gia cầm cấp đông cắt lẻ/nguyên cây không nhãn hãng", "brand_policy": BrandPolicy.OPTIONAL},
     {"category_code": "processed_meat", "category_group": "protein_meat", "display_name_vi": "Thịt chế biến", "brand_policy": BrandPolicy.REQUIRED},
-    # protein_seafood (3)
+    # protein_seafood (4)
     {"category_code": "fresh_seafood", "category_group": "protein_seafood", "display_name_vi": "Cá & hải sản tươi sống", "brand_policy": BrandPolicy.OPTIONAL},
     {"category_code": "frozen_seafood", "category_group": "protein_seafood", "display_name_vi": "Cá & hải sản cấp đông", "brand_policy": BrandPolicy.REQUIRED},
+    {"category_code": "frozen_seafood_bulk", "category_group": "protein_seafood", "display_name_vi": "Cá & hải sản cấp đông cắt lẻ/nguyên con không nhãn hãng", "brand_policy": BrandPolicy.OPTIONAL},
     {"category_code": "processed_seafood", "category_group": "protein_seafood", "display_name_vi": "Hải sản đóng hộp/chế biến", "brand_policy": BrandPolicy.REQUIRED},
     # eggs_dairy (3)
     {"category_code": "fresh_egg", "category_group": "eggs_dairy", "display_name_vi": "Trứng tươi", "brand_policy": BrandPolicy.CONDITIONAL},

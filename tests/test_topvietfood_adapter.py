@@ -133,12 +133,18 @@ def test_topvietfood_adapter_zero_fabrication_and_idempotent(tmp_path: Path) -> 
     with create_session_factory(engine)() as session:
         seed_starter_categories(session)
         r1 = ingest_batch(session, [p_vat, p_brand, p_lang])
-        assert r1.accepted_count == 1 and r1.quarantined_count == 2
-        assert session.scalar(select(func.count(Offer.offer_id))) == 1
-        assert session.scalar(select(func.count(OfferPriceHistory.id))) == 1
+        assert r1.accepted_count == 3 and r1.quarantined_count == 0
+        assert session.scalar(select(func.count(Offer.offer_id))) == 3
+        assert session.scalar(select(func.count(OfferPriceHistory.id))) == 3
+        vat_bulk = session.scalar(select(Offer).where(Offer.source_sku == "01030102-1"))
+        assert vat_bulk is not None and vat_bulk.category_code == "frozen_meat_bulk" and vat_bulk.brand_status == "unbranded"
+        brand_req = session.scalar(select(Offer).where(Offer.source_sku == "MIR-1"))
+        assert brand_req is not None and brand_req.category_code == "frozen_meat" and brand_req.brand == "Miratorg"
+        lang_bulk = session.scalar(select(Offer).where(Offer.source_sku == "1105001"))
+        assert lang_bulk is not None and lang_bulk.category_code == "frozen_seafood_bulk"
         r2 = ingest_batch(session, [p_brand])
         assert r2.updated_count == 1
-        assert session.scalar(select(func.count(OfferPriceHistory.id))) == 1
+        assert session.scalar(select(func.count(OfferPriceHistory.id))) == 3
     engine.dispose()
 
 

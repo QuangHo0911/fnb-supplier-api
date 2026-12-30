@@ -8,7 +8,7 @@ from typing import Any
 
 from ..enums import SourceType
 from ..schemas import IngestOfferItem
-from .base import BaseSourceAdapter
+from .base import BaseSourceAdapter, resolve_frozen_protein_category
 
 # Verified public distributor contact details from https://foodlife.com.vn/lien-he/
 FOODLIFE_DISTRIBUTOR: dict[str, Any] = {
@@ -419,6 +419,7 @@ class FoodLifeAdapter(BaseSourceAdapter):
         if brand_name is None:
             brand_name = _extract_brand_from_text_or_title(full_txt, name)
         brand_status = "branded" if brand_name else "unbranded"
+        mapped_cat = resolve_frozen_protein_category(mapped_cat, name, brand_name)
 
         # Parse unit & net content from explicit "Giá .../<unit> [size]", "ĐVT:", "500gr/pack", or product-name cues.
         unit = "pcs"
