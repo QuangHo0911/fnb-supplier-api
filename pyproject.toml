@@ -44,6 +44,7 @@ fnb-refresh-organica = "fnb_supplier_api.scripts.refresh_organica:main"
 fnb-refresh-thucphamvietnam = "fnb_supplier_api.scripts.refresh_thucphamvietnam:main"
 fnb-refresh-redapron = "fnb_supplier_api.scripts.refresh_redapron:main"
 fnb-refresh-lsplace = "fnb_supplier_api.scripts.refresh_lsplace:main"
+fnb-refresh-qkawine = "fnb_supplier_api.scripts.refresh_qkawine:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]

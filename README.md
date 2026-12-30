@@ -134,6 +134,10 @@ uv run fnb-refresh-redapron --regions HAN,HCM,DAD --db-url "sqlite:///$HOME/Arti
 # L's Place Foodmart (Hà Nội — Haravan /collections/all/products.json, retailer siêu thị thực phẩm nhập khẩu/rượu mạnh/pizza/pasta/phô mai; tách hóa mỹ phẩm/TPCN/pet NON_FNB_DISCARDED, 0 công bố VAT -> price_includes_vat=None):
 uv run fnb-refresh-lsplace --regions HAN --limit 10 --dry-run
 uv run fnb-refresh-lsplace --regions HAN --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/lsplace/lsplace_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/lsplace/lsplace_latest_raw.json"
+
+# QKAWine (Hà Nội — WooCommerce Store API, distributor whisky/tequila/vodka/gin/rum/cognac/liqueur/vang; /dieu-khoan-dieu-kien/ ghi "chưa bao gồm thuế GTGT (VAT)" không rõ % -> price_includes_vat=False, vat_rate=None):
+uv run fnb-refresh-qkawine --regions HAN --limit 10 --dry-run
+uv run fnb-refresh-qkawine --regions HAN --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/qkawine/qkawine_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/qkawine/qkawine_latest_raw.json"
 ```
 
 ## Thiết kế dữ liệu cốt lõi
