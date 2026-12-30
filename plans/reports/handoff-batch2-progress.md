@@ -2,10 +2,9 @@
 
 - **Baseline commit:** `9861be7` (`origin/main`)
 - **Master funnel:** `/Users/apple/Artifacts/fnb-supplier-api/discovery_funnel_master.json`
-- **Tổng domain duy nhất đã kiểm tra:** **118** (Batch 1: 24 + mới: 94; trùng loại: 0)
-- **Phân loại funnel gốc:** `completed_baseline=6`, `eligible_fast=41`, `slow_crawl_queued=0`, `needs_api_discovery=49`, `skipped=22`
-- **Trạng thái sau Wave 2 (`5495fe1`):** `completed_baseline=6` + `batch2_wave1_done=6` + `batch2_wave2_done=9` (`anbinhphat`, `biogreen`, `bactom`, `labanfood`, `queenpack`, `kotavn`, `mrrocoffee`, `zinfood`, `organica`) = **`21` NCC hoàn tất** | `skipped=23` (`22` funnel + `hikarifoods`) | **`74` NCC chưa xong** (`25` `eligible_fast` + `49` `needs_api_discovery`). Tổng: `118` domain (`21 + 23 + 74 = 118`).
-- **Tổng 21 DB sau Wave 2:** `12,386` raw = `10,846` offers + `1,466` pending (`ingestion_quarantine`) + `74` discarded (`NON_FNB_DISCARDED`), `0` lỗi FK, `810` `brand_slug` duy nhất, `0` xung đột.
+- **Tổng domain duy nhất đã kiểm tra:** **144** (Batch 1: 24 + Batch 2: 94 + Wave 3 Niche Spirits/Euro HoReCa: 26; trùng loại: 0)
+- **Phân loại sau Wave 3 niche discovery:** `completed_baseline=6` + `batch2_wave1_done=6` + `batch2_wave2_done=9` + `wave3_done=1` (`thucphamvietnam`) = **`22` NCC hoàn tất** | `skipped=30` (`22` funnel gốc + `hikarifoods` demo + `4` no-price [`trusthoreca`, `ruoungocthanh`, `thucphamchauau`, `ndafood`] + `3` `robots.txt` blocked [`winevn`, `newviet`, `ruoungoaihaigiacat`]) | **`92` NCC chưa xong** (`30` `eligible_fast` + `62` `needs_api_discovery`). Tổng: `144` domain (`22 + 30 + 30 + 62 = 144`).
+- **Tổng 22 DB (đang cập nhật Wave 3):** `12,804` raw (`12,386` + `418`) = `11,228` offers (`10,846` + `382`) + `1,497` pending (`1,466` + `31`) + `79` discarded (`74` + `5`), `0` lỗi FK, `0` xung đột `brand_slug`.
 - **Báo cáo Wave 1:** `plans/reports/handoff-batch2-report.md`
 - **Báo cáo Wave 2:** `plans/reports/handoff-batch2-wave2-report.md`
 - **Ghi chú sửa lỗi đo Crawl-delay từ Batch 1:** Đã đọc verbatim `robots.txt` theo từng block `User-agent`. `Crawl-delay: 10` tại `thucphamplaza`, `farmersmarket`, `homefarm`, `phacheviet`, `beemart` nằm ở block `AhrefsBot`/`SemrushBot`/`PerplexityBot`/`meta-externalagent`, **không** áp dụng cho `User-agent: *`. Các rule `Disallow: /collections/*+*` / `*sort_by*` cũng không cấm `/collections/all/products.json` hay `/products.json`. Ngược lại `mmpro`, `gopimart`, `nguyenlieuantoan`, `mylanmart`, `thanhtieneco`, `gyomujapan`, `khonguyenlieu` có `Disallow` thật và đã bị loại (`skipped`).
@@ -67,3 +66,14 @@
 | 39 | `dungculambanh` | `HCM,HAN` | `6_barista_baking,7_supplies_packaging` | `woo_store_v1` | 2734 | `chua_toi_luot` | - | - |
 | 40 | `abby` | `HAN,HCM` | `5_beverage_dairy,6_barista_baking,7_supplies_packaging` | `woo_store_v1` | 4711 | `chua_toi_luot` | - | - |
 | 41 | `thtruemart` | `HAN,HCM,DAD` | `5_beverage_dairy` | `haravan_collections_json` | ? | `chua_toi_luot` | - | - |
+
+## Tiến độ Wave 3 (Rượu chai & Đồ Âu HoReCa — commit local, KHÔNG push)
+
+| # | Slug | Vùng | Ngành | API | Est SP | Trạng thái | Offers / Pend / Disc | Checkers (1/2/3) & A2 PNG | Commit |
+|---|---|---|---|---|---:|---|---|---|---|
+| W3-1 | `thucphamvietnam` | `HAN` | `2_meat_seafood,3_dry_goods,4_seasonings_oil,5_beverage_dairy` | `sapo_collections_json` | 418 | `done` | 382 / 31 / 5 | R2 `PASS_WITH_FLAGS` / `PASS_WITH_FLAGS` / `PASS_WITH_FLAGS` · `thucphamvietnam_api_table.png` | `pending_commit` |
+| W3-2 | `redapron` | `HCM,HAN,DAD` | `5_beverage_dairy` (Fine Wines & Spirits) | `haravan_collections_json` | 3,488 | `chua_toi_luot` | - | - | - |
+| W3-3 | `lsplace` | `HAN` | `3_dry_goods,5_beverage_dairy` (Euro/whisky/vang) | `haravan_collections_json` | >4,000 | `chua_toi_luot` | - | - | - |
+| W3-4 | `qkawine` | `HAN` | `5_beverage_dairy` (Whisky/Tequila/Vodka) | `woo_store_v1` | 2,757 | `chua_toi_luot` | - | - | - |
+| W3-5 | `winecellar` | `HCM,HAN,DAD` | `5_beverage_dairy` (Wine & Spirits) | `woo_store_v1` | 1,852 | `chua_toi_luot` | - | - | - |
+| W3-6 | `ruouvn` | `HCM,HAN,DAD` | `5_beverage_dairy` (Wine & Spirits) | `woo_store_v1` | 2,039 | `chua_toi_luot` | - | - | - |

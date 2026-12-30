@@ -122,6 +122,10 @@ uv run fnb-refresh-zinfood --regions HCM,HAN,DAD --db-url "sqlite:///$HOME/Artif
 # Organica (TP.HCM — Haravan /collections/all/products.json, retailer rau củ hữu cơ/thịt/hải sản/đồ khô; tách 12 SP chăm sóc cá nhân NON_FNB_DISCARDED, 0 công bố VAT -> price_includes_vat=None):
 uv run fnb-refresh-organica --regions HCM --limit 10 --dry-run
 uv run fnb-refresh-organica --regions HCM --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/organica/organica_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/organica/organica_latest_raw.json"
+
+# Thực Phẩm Sạch Việt Nam (Hà Nội — Sapo /collections/all/products.json, distributor đồ Âu/phô mai/bơ/pasta/gnocchi; tách TPCN NON_FNB_DISCARDED, 0 công bố VAT -> price_includes_vat=None):
+uv run fnb-refresh-thucphamvietnam --regions HAN --limit 10 --dry-run
+uv run fnb-refresh-thucphamvietnam --regions HAN --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/thucphamvietnam/thucphamvietnam_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/thucphamvietnam/thucphamvietnam_latest_raw.json"
 ```
 
 ## Thiết kế dữ liệu cốt lõi

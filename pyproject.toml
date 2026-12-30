@@ -41,6 +41,7 @@ fnb-refresh-kotavn = "fnb_supplier_api.scripts.refresh_kotavn:main"
 fnb-refresh-mrrocoffee = "fnb_supplier_api.scripts.refresh_mrrocoffee:main"
 fnb-refresh-zinfood = "fnb_supplier_api.scripts.refresh_zinfood:main"
 fnb-refresh-organica = "fnb_supplier_api.scripts.refresh_organica:main"
+fnb-refresh-thucphamvietnam = "fnb_supplier_api.scripts.refresh_thucphamvietnam:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
