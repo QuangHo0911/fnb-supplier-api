@@ -280,6 +280,20 @@ _TITLE_BRAND_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
         (r"\baquala\b", "Aquala"),
         (r"\bniagara\s+farms?\b", "Niagara Farms"),
         (r"\bxiaka\b", "XIAKA"),
+        # Batch 1 tail verified verbatim brands from Cloud Mart powder/snack pending rows
+        (r"\bmintana\b", "MINTANA"),
+        (r"\btobee\b", "TOBEE"),
+        (r"\bverozyme\b", "Verozyme"),
+        (r"\brồng\s+vàng\s+hoàng\s+gia\b", "Rồng Vàng Hoàng Gia"),
+        (r"\bciel\b", "CIEL"),
+        (r"\bnam\s+phát\b", "Nam Phát"),
+        (r"\bneicha\b", "Neicha"),
+        (r"\btân\s+thanh\s+ngọc\b", "Tân Thanh Ngọc"),
+        (r"\bsóc\s+vàng\b", "Sóc Vàng"),
+        (r"\bthới\s+vương\b", "Thới Vương"),
+        (r"\bchung\s+phát\b", "Chung Phát"),
+        (r"\bking\s+sun\b", "King Sun"),
+        (r"\bdenfood\b", "Denfood"),
     )
 )
 _CASE_SENSITIVE_BRAND_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
@@ -524,6 +538,21 @@ class CloudMartAdapter(BaseSourceAdapter):
                     break
         elif mapped_cat is None and "Gia vị các loại" in cat_names and re.search(r"\bmuối\b", name, re.IGNORECASE):
             mapped_cat = "salt"
+        elif mapped_cat is None and any(c in ("Bột Các Loại", "Nguyên liệu pha chế", "Ăn vặt CloudMart") for c in cat_names):
+            if re.search(r"\b(?:trà\s+(?:xanh|sâm|túi\s+lọc|sữa|houjicha)|matcha)\b", name, re.IGNORECASE):
+                mapped_cat = "coffee_tea"
+            elif re.search(r"\bbột\s+phô\s+mai\b", name, re.IGNORECASE):
+                mapped_cat = "seasoning_powder"
+            elif re.search(r"\b(?:puree|bột\s+(?:cacao|chocolate|sữa|kem|milk\s*foam|frappe|whipping|cốt\s+dừa|chanh|lúa\s+mạch|tạo\s+màng|latte|hương\s+khoai|vị\s+))\b", name, re.IGNORECASE):
+                mapped_cat = "syrup_puree"
+            elif re.search(r"\bbột\s+(?:gelatine|rau\s+câu|pudding|thạch\s+jelly|đậu\s+xanh|làm\s+kem|làm\s+khúc\s+bạch|tàu\s+hũ|hạt\s+dẻ\s+cười)\b", name, re.IGNORECASE):
+                mapped_cat = "flour_starch"
+            elif re.search(r"\bthạch\s+agar\s+pha\s+lê\b", name, re.IGNORECASE):
+                mapped_cat = "topping_bubble_tea"
+            elif re.search(r"\bcơm\s+dừa\s+sấy\s+mịn\b", name, re.IGNORECASE):
+                mapped_cat = "other_packaged"
+            elif re.search(r"\bmuối\s+xí\s+muội\b", name, re.IGNORECASE):
+                mapped_cat = "salt"
         # Title-level overrides fixing upstream Cloud Mart mis-categorizations (concentrates/jams, hibiscus, paper, consumables)
         if re.search(r"\b(?:gas\s+soda|gas\s+kem|ống\s+hút|màng\s+ép\s+ly|ghim\s+kẹo|khăn\s+lau\s+quầy)\b", name, re.IGNORECASE):
             mapped_cat = "kitchen_consumable"

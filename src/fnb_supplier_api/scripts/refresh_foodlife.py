@@ -15,9 +15,15 @@ from ..config import get_settings
 from ..connectors.foodlife_client import FoodLifeAPIError, FoodLifeClient, SUPPORTED_REGIONS
 from ..db import Base, create_db_engine, create_session_factory, seed_starter_categories
 from ..services import ingest_batch
+from ._scope_guard import record_non_fnb_discards, split_non_fnb_payloads
 
 
-def _ingest_via_db(db_url: str, items: list[dict[str, Any]], batch_size: int) -> tuple[int, int, int, int, Counter[str]]:
+def _ingest_via_db(
+    db_url: str,
+    items: list[dict[str, Any]],
+    batch_size: int,
+    discards: list[dict[str, Any]] | None = None,
+) -> tuple[int, int, int, int, Counter[str]]:
     engine = create_db_engine(db_url)
     Base.metadata.create_all(bind=engine)
     acc = upd = stale = qrn = 0
@@ -34,6 +40,8 @@ def _ingest_via_db(db_url: str, items: list[dict[str, Any]], batch_size: int) ->
                 for r in res.results:
                     if r.outcome == "quarantined" and r.reason_code:
                         reasons[r.reason_code] += 1
+            if discards:
+                record_non_fnb_discards(session, discards)
     finally:
         engine.dispose()
     return acc, upd, stale, qrn, reasons
@@ -128,16 +136,18 @@ def main(argv: list[str] | None = None) -> int:
         print("[foodlife] no items fetched; nothing to ingest.", flush=True)
         return 0
 
+    keep_payloads, discard_payloads = split_non_fnb_payloads(payloads)
+
     try:
         if args.dry_run:
-            acc, upd, stale, qrn, reasons = _ingest_via_db("sqlite:///:memory:", payloads, args.batch_size)
+            acc, upd, stale, qrn, reasons = _ingest_via_db("sqlite:///:memory:", keep_payloads, args.batch_size, discard_payloads)
             mode = "dry-run (in-memory sqlite)"
         elif args.api_url:
-            acc, upd, stale, qrn, reasons = _ingest_via_http(args.api_url, payloads, args.batch_size)
+            acc, upd, stale, qrn, reasons = _ingest_via_http(args.api_url, keep_payloads, args.batch_size)
             mode = f"http ({args.api_url})"
         else:
             db_url = args.db_url or get_settings().database_url
-            acc, upd, stale, qrn, reasons = _ingest_via_db(db_url, payloads, args.batch_size)
+            acc, upd, stale, qrn, reasons = _ingest_via_db(db_url, keep_payloads, args.batch_size, discard_payloads)
             mode = f"db ({db_url})"
     except Exception as exc:
         print(f"ERROR: ingest failed: {exc}", file=sys.stderr)
@@ -145,7 +155,7 @@ def main(argv: list[str] | None = None) -> int:
 
     print(
         f"[foodlife] DONE mode={mode} total={len(payloads)} accepted={acc} updated={upd} "
-        f"ignored_stale={stale} quarantined={qrn} reasons={dict(reasons)}",
+        f"ignored_stale={stale} quarantined={qrn} discarded={len(discard_payloads)} reasons={dict(reasons)}",
         flush=True,
     )
     return 0

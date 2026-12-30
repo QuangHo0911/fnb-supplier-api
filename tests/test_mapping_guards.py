@@ -12,8 +12,12 @@ from fnb_supplier_api.adapters.cloudmart_adapter import CloudMartAdapter
 from fnb_supplier_api.adapters.foodlife_adapter import FoodLifeAdapter
 from fnb_supplier_api.adapters.hifood_adapter import HiFoodAdapter
 from fnb_supplier_api.adapters.kamereo_adapter import KamereoAdapter
+from fnb_supplier_api.adapters.topvietfood_adapter import TopVietFoodAdapter
 from fnb_supplier_api.adapters.vinbar_adapter import VinbarAdapter
+from fnb_supplier_api.db import Base, create_db_engine, create_session_factory, seed_starter_categories
+from fnb_supplier_api.db.models import IngestionQuarantine
 from fnb_supplier_api.hard_gates import clean_display_brand
+from fnb_supplier_api.scripts._scope_guard import record_non_fnb_discards, split_non_fnb_payloads
 
 NOW = datetime(2026, 12, 30, 3, 0, tzinfo=UTC)
 
@@ -229,3 +233,45 @@ def test_kamereo_and_hifood_regressions_pkg2() -> None:
 
     p_fl4006 = fad.to_raw_payload({"id": 4006, "name": "Bơ Lạt TH TrueButter (10gói x 10g) x 40 TH", "sku": "FL-4006", "permalink": "https://foodlife.com.vn/p4006/", "prices": {"price": "1188000"}, "short_description": "", "categories": [{"name": "BƠ"}]})
     assert p_fl4006["unit"] == "carton" and p_fl4006["net_content_value"] == 4000.0 and p_fl4006["net_content_unit"] == "g"
+
+
+def test_batch1_tail_tvf_cloudmart_and_scope_guard_idempotent() -> None:
+    tvf = TopVietFoodAdapter(fetched_at=NOW)
+    p_buff = tvf.to_raw_payload({"id": 8602, "sku": "TVF-8602", "name": "Bắp cá lóc 64 Allana", "permalink": "https://topvietfood.com/bap", "prices": {"price": "180000"}, "categories": [{"name": "KHO SỈ THỰC PHẨM"}]})
+    assert p_buff["category_code"] == "frozen_meat" and p_buff["brand"] == "Allana"
+    p_tuna = tvf.to_raw_payload({"id": 8663, "sku": "TVF-8663", "name": "Cá ngừ bò Malaysia", "permalink": "https://topvietfood.com/ca", "prices": {"price": "120000"}, "categories": [{"name": "KHO SỈ THỰC PHẨM"}]})
+    assert p_tuna["category_code"] == "frozen_seafood_bulk"
+    p_oct = tvf.to_raw_payload({"id": 8766, "sku": "TVF-8766", "name": "Râu bạch tuộc", "permalink": "https://topvietfood.com/rau", "prices": {"price": "150000"}, "categories": [{"name": "KHO SỈ THỰC PHẨM"}]})
+    assert p_oct["category_code"] == "frozen_seafood_bulk"
+    p_drum = tvf.to_raw_payload({"id": 8715, "sku": "TVF-8715", "name": "Đủi tỏi Mountaire 667", "permalink": "https://topvietfood.com/dui", "prices": {"price": "80000"}, "categories": [{"name": "KHO SỈ THỰC PHẨM"}]})
+    assert p_drum["category_code"] == "frozen_meat" and p_drum["brand"] == "Mountaire"
+
+    cm = CloudMartAdapter(region_code="DAD", fetched_at=NOW)
+    p_matcha = cm.to_raw_payload({"id": 13311, "name": "Bột Trà Xanh Neicha 100G – Gói", "permalink": "https://cloudmart.vn/san-pham/n", "prices": {"price": "65000"}, "categories": [{"name": "Bột Các Loại"}]})
+    assert p_matcha["category_code"] == "coffee_tea" and p_matcha["brand"] == "Neicha"
+    p_bone = cm.to_raw_payload({"id": 10671, "name": "Bột Sữa B-One Công ty MINTANA 1kg (12 gói/thùng) – Gói", "permalink": "https://cloudmart.vn/san-pham/b", "prices": {"price": "95000"}, "categories": [{"name": "Bột Các Loại"}]})
+    assert p_bone["category_code"] == "syrup_puree" and p_bone["brand"] == "MINTANA"
+    p_chz = cm.to_raw_payload({"id": 11294, "name": "Bột Phô Mai Verozyme 315g (50g/t)", "permalink": "https://cloudmart.vn/san-pham/c", "prices": {"price": "75000"}, "categories": [{"name": "Bột Các Loại"}]})
+    assert p_chz["category_code"] == "seasoning_powder" and p_chz["brand"] == "Verozyme"
+    p_pud = cm.to_raw_payload({"id": 11049, "name": "Bột Pudding TOBEE TRỨNG 500g – Gói", "permalink": "https://cloudmart.vn/san-pham/p", "prices": {"price": "85000"}, "categories": [{"name": "Bột Các Loại"}]})
+    assert p_pud["category_code"] == "flour_starch" and p_pud["brand"] == "TOBEE"
+    p_den = cm.to_raw_payload({"id": 15599, "name": "Muối xí muội Denfood 500g – Gói", "permalink": "https://cloudmart.vn/san-pham/d", "prices": {"price": "45000"}, "categories": [{"name": "Ăn vặt CloudMart"}]})
+    assert p_den["category_code"] == "salt" and p_den["brand"] == "Denfood"
+    p_ag = cm.to_raw_payload({"id": 5019, "name": "Thạch Agar Pha Lê Đài Loan", "permalink": "https://cloudmart.vn/san-pham/a", "prices": {"price": "55000"}, "categories": [{"name": "Nguyên liệu pha chế"}]})
+    assert p_ag["category_code"] == "topping_bubble_tea" and p_ag["brand"] is None
+    p_coc = cm.to_raw_payload({"id": 15927, "name": "Cơm dừa sấy mịn Youcoco 1kg (10 gói/ thùng) – Gói", "permalink": "https://cloudmart.vn/san-pham/co", "prices": {"price": "120000"}, "categories": [{"name": "Bột Các Loại"}]})
+    assert p_coc["category_code"] == "other_packaged" and p_coc["brand"] == "Youcoco"
+
+    # HG-SCOPE-01 shared CLI helper: real source_key + idempotent on repeat refresh
+    v_item = cm.to_raw_payload({"id": 99999, "name": "Voucher Giảm 10% khi mua sữa dừa Youcoco – Cái", "permalink": "https://cloudmart.vn/san-pham/v", "prices": {"price": "1000"}, "categories": []})
+    keep, disc = split_non_fnb_payloads([p_matcha, v_item])
+    assert len(keep) == 1 and len(disc) == 1
+    engine = create_db_engine("sqlite:///:memory:")
+    Base.metadata.create_all(bind=engine)
+    with create_session_factory(engine)() as session:
+        seed_starter_categories(session)
+        assert record_non_fnb_discards(session, disc) == 1
+        assert record_non_fnb_discards(session, disc) == 0
+        row = session.query(IngestionQuarantine).filter_by(status="discarded").one()
+        assert row.source_key == "sku:CM-99999"
+    engine.dispose()

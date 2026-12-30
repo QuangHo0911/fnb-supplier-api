@@ -13,6 +13,7 @@ from ..adapters.vinbar_adapter import VinbarAdapter
 from ..connectors.vinbar_client import VinbarClient
 from ..db import Base, create_db_engine, create_session_factory, seed_starter_categories
 from ..services import ingest_batch
+from ._scope_guard import record_non_fnb_discards, split_non_fnb_payloads
 
 
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -72,15 +73,17 @@ def main(argv: list[str] | None = None) -> int:
     for row in all_raw:
         payloads.extend(adapter.to_raw_payloads_for_product(row))
 
+    keep_payloads, discard_payloads = split_non_fnb_payloads(payloads)
+
     if args.api_url and not args.dry_run:
         resp = httpx.post(
             f"{args.api_url.rstrip('/')}/v1/ingest/offers",
-            json={"items": payloads},
+            json={"items": keep_payloads},
             timeout=120.0,
         )
         resp.raise_for_status()
         body = resp.json()
-        print(f"[vinbar] DONE mode=api ({args.api_url}) total={len(payloads)} summary={body}")
+        print(f"[vinbar] DONE mode=api ({args.api_url}) total={len(payloads)} discarded={len(discard_payloads)} summary={body}")
         return 0
 
     db_url = "sqlite:///:memory:" if args.dry_run else args.db_url
@@ -88,13 +91,14 @@ def main(argv: list[str] | None = None) -> int:
     Base.metadata.create_all(bind=engine)
     with create_session_factory(engine)() as session:
         seed_starter_categories(session)
-        res = ingest_batch(session, payloads)
+        res = ingest_batch(session, keep_payloads)
+        record_non_fnb_discards(session, discard_payloads)
         reasons = Counter(r.reason_code for r in res.results if r.reason_code)
         mode = "dry-run (in-memory sqlite)" if args.dry_run else f"db ({db_url})"
         print(
             f"[vinbar] DONE mode={mode} total={len(payloads)} accepted={res.accepted_count} "
             f"updated={res.updated_count} ignored_stale={res.ignored_stale_count} "
-            f"quarantined={res.quarantined_count} reasons={dict(reasons)}"
+            f"quarantined={res.quarantined_count} discarded={len(discard_payloads)} reasons={dict(reasons)}"
         )
     engine.dispose()
     return 0

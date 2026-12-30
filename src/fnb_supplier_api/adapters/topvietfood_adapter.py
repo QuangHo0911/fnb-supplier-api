@@ -224,9 +224,9 @@ class TopVietFoodAdapter(BaseSourceAdapter):
                 mapped_cat = TOPVIETFOOD_CATEGORY_MAP[cu]
                 break
         if mapped_cat is None:
-            if re.search(r"\b(?:ba\s+chỉ|lõi\s+vai|bắp\s+bò|bắp\s+hoa|thăn|lưỡi|nạm|gầu|gân|xương\s+ống|tim\s+heo|cổ\s+heo|sườn|dẻ\s+sườn|nạc\s+vai|đùi|má\s+đùi|cánh\s+gà|chân\s+gà|móng\s+giò|khoanh\s+giò|mỡ|thịt\s+bò|thịt\s+heo|thịt\s+gà|ức\s+gà|tỏi\s+gà|bò\s+úc|heo\s+nga)\b", name, re.IGNORECASE):
+            if re.search(r"\b(?:ba\s+chỉ|lõi\s+vai|bắp\s+(?:bò|hoa|giò|cá\s+lóc)|búp\s+giò|thăn|lưỡi|nạm|gầu|gân|xương\s+ống|tim\s+heo|cổ\s+heo|sườn|dẻ\s+sườn|nạc\s+(?:vai|mông)|đùi|đủi\s+tỏi|má\s+đùi|cánh\s+gà|chân\s+gà|gà\s+nguyên\s+con|móng\s+giò|khoanh\s+giò|đuôi(?:\s+(?:heo|trâu|\d+))?|tai\s+heo|cốt\s+lết|diềm\s+heo|sụn\s+non|vụn\s+thịt|mỡ|thịt\s+bò|thịt\s+heo|thịt\s+gà|ức\s+gà|tỏi\s+gà|bò\s+úc|heo\s+nga)\b", name, re.IGNORECASE):
                 mapped_cat = "frozen_meat"
-            elif re.search(r"\b(?:cá\s+basa|cá\s+hồi|cá\s+cam|cá\s+saba|mực|tôm\s+)\b", name, re.IGNORECASE):
+            elif re.search(r"\b(?:cá\s+(?:basa|hồi|cam|saba|ngừ)|mực|bạch\s+tuộc|tôm\s+)\b", name, re.IGNORECASE):
                 mapped_cat = "frozen_seafood"
             elif re.search(r"\b(?:cá\s+viên|bò\s+viên|tôm\s+viên|khoai\s+môn\s+viên|khoai\s+lang\s+kén|viên\s+thả\s+lẩu|thanh\s+cua)\b", name, re.IGNORECASE):
                 mapped_cat = "frozen_prepared_food"
