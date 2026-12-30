@@ -118,6 +118,10 @@ uv run fnb-refresh-mrrocoffee --regions DAD --db-url "sqlite:///$HOME/Artifacts/
 # Zin Food (HCM, Hà Nội & Đà Nẵng — Haravan /collections/all/products.json, wholesaler thịt/hải sản đông lạnh; 0 công bố VAT -> price_includes_vat=None, SP-01 không gắn vendor làm brand):
 uv run fnb-refresh-zinfood --regions HCM,HAN,DAD --limit 10 --dry-run
 uv run fnb-refresh-zinfood --regions HCM,HAN,DAD --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/zinfood/zinfood_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/zinfood/zinfood_latest_raw.json"
+
+# Organica (TP.HCM — Haravan /collections/all/products.json, retailer rau củ hữu cơ/thịt/hải sản/đồ khô; tách 12 SP chăm sóc cá nhân NON_FNB_DISCARDED, 0 công bố VAT -> price_includes_vat=None):
+uv run fnb-refresh-organica --regions HCM --limit 10 --dry-run
+uv run fnb-refresh-organica --regions HCM --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/organica/organica_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/organica/organica_latest_raw.json"
 ```
 
 ## Thiết kế dữ liệu cốt lõi
