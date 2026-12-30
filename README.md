@@ -86,6 +86,10 @@ uv run fnb-refresh-tongkhonuockhoang --regions HAN --db-url "sqlite:///$HOME/Art
 # Hutrapack (TP.HCM, Hà Nội & Đà Nẵng — WooCommerce Store API, manufacturer ly/tô giấy-nhựa/ống hút/khăn lạnh; chỉ ghi "hỗ trợ xuất hóa đơn VAT" -> price_includes_vat=None):
 uv run fnb-refresh-hutrapack --regions HCM,HAN,DAD --limit 10 --dry-run
 uv run fnb-refresh-hutrapack --regions HCM,HAN,DAD --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/hutrapack/hutrapack_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/hutrapack/hutrapack_latest_raw.json"
+
+# An Bình Phát (TP.HCM — WooCommerce Store API, distributor gạo & nước uống; trang SP ghi "Giá đã bao gồm thuế GTGT theo quy định" nhưng không ghi % -> price_includes_vat=True, vat_rate=None):
+uv run fnb-refresh-anbinhphat --regions HCM --limit 10 --dry-run
+uv run fnb-refresh-anbinhphat --regions HCM --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/anbinhphat/anbinhphat_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/anbinhphat/anbinhphat_latest_raw.json"
 ```
 
 ## Thiết kế dữ liệu cốt lõi
