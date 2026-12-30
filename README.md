@@ -70,6 +70,10 @@ uv run fnb-refresh-phuocvihoian --regions DAD --db-url "sqlite:///$HOME/Artifact
 # Tâm Việt Supply (TP.HCM — WooCommerce Store API, simple + variations; chỉ ghi "đầy đủ hóa đơn VAT", không rõ đã/chưa gồm VAT -> price_includes_vat=None):
 uv run fnb-refresh-tamvietsupply --regions HCM --limit 10 --dry-run
 uv run fnb-refresh-tamvietsupply --regions HCM --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/tamvietsupply/tamvietsupply_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/tamvietsupply/tamvietsupply_latest_raw.json"
+
+# Hoàng Linh Foods / HLFoods (Đà Nẵng — WooCommerce Store API, retailer trái cây nhập khẩu/đông lạnh; 0 công bố VAT -> price_includes_vat=None):
+uv run fnb-refresh-hlfoods --regions DAD --limit 10 --dry-run
+uv run fnb-refresh-hlfoods --regions DAD --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/hlfoods/hlfoods_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/hlfoods/hlfoods_latest_raw.json"
 ```
 
 ## Thiết kế dữ liệu cốt lõi
