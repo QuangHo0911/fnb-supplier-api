@@ -33,6 +33,7 @@ fnb-refresh-haisan24h = "fnb_supplier_api.scripts.refresh_haisan24h:main"
 fnb-refresh-tongkhonuockhoang = "fnb_supplier_api.scripts.refresh_tongkhonuockhoang:main"
 fnb-refresh-hutrapack = "fnb_supplier_api.scripts.refresh_hutrapack:main"
 fnb-refresh-anbinhphat = "fnb_supplier_api.scripts.refresh_anbinhphat:main"
+fnb-refresh-biogreen = "fnb_supplier_api.scripts.refresh_biogreen:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]

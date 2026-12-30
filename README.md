@@ -90,6 +90,10 @@ uv run fnb-refresh-hutrapack --regions HCM,HAN,DAD --db-url "sqlite:///$HOME/Art
 # An Bình Phát (TP.HCM — WooCommerce Store API, distributor gạo & nước uống; trang SP ghi "Giá đã bao gồm thuế GTGT theo quy định" nhưng không ghi % -> price_includes_vat=True, vat_rate=None):
 uv run fnb-refresh-anbinhphat --regions HCM --limit 10 --dry-run
 uv run fnb-refresh-anbinhphat --regions HCM --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/anbinhphat/anbinhphat_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/anbinhphat/anbinhphat_latest_raw.json"
+
+# Biogreen (TP.HCM & Đà Nẵng — WooCommerce Store API, manufacturer ly/tô/hộp/ống hút sinh học; simple + variations, tách HG-SCOPE-01 in logo):
+uv run fnb-refresh-biogreen --regions HCM,DAD --limit 10 --dry-run
+uv run fnb-refresh-biogreen --regions HCM,DAD --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/biogreen/biogreen_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/biogreen/biogreen_latest_raw.json"
 ```
 
 ## Thiết kế dữ liệu cốt lõi
