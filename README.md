@@ -142,6 +142,10 @@ uv run fnb-refresh-qkawine --regions HAN --db-url "sqlite:///$HOME/Artifacts/fnb
 # WINECELLAR.vn (Hà Nội, TP.HCM & Đà Nẵng — WooCommerce Store API, distributor rượu vang/whisky/cognac/ly pha lê Riedel; trang SP ghi "Giá sản phẩm đã bao gồm VAT" không rõ % -> price_includes_vat=True, vat_rate=None):
 uv run fnb-refresh-winecellar --regions HAN,HCM,DAD --limit 10 --dry-run
 uv run fnb-refresh-winecellar --regions HAN,HCM,DAD --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/winecellar/winecellar_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/winecellar/winecellar_latest_raw.json"
+
+# Rượu VN (Hà Nội, TP.HCM & Đà Nẵng — WooCommerce Store API, retailer rượu vang/Champagne/whisky/cognac/vang không cồn; không công bố đã/chưa gồm VAT -> price_includes_vat=None; lọc giá cắt số lỗi nguồn 0 < p < 100,000 ₫ -> raw_price=None):
+uv run fnb-refresh-ruouvn --regions HAN,HCM,DAD --limit 10 --dry-run
+uv run fnb-refresh-ruouvn --regions HAN,HCM,DAD --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/ruouvn/ruouvn_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/ruouvn/ruouvn_latest_raw.json"
 ```
 
 ## Thiết kế dữ liệu cốt lõi
