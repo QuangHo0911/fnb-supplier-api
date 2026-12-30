@@ -78,6 +78,10 @@ uv run fnb-refresh-hlfoods --regions DAD --db-url "sqlite:///$HOME/Artifacts/fnb
 # Hải Sản 24H (Hà Nội — WooCommerce Store API, retailer hải sản tươi sống/đông lạnh; 0 công bố VAT -> price_includes_vat=None):
 uv run fnb-refresh-haisan24h --regions HAN --limit 10 --dry-run
 uv run fnb-refresh-haisan24h --regions HAN --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/haisan24h/haisan24h_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/haisan24h/haisan24h_latest_raw.json"
+
+# Tổng Kho Nước Khoáng Sơn Hùng Phát (Hà Nội — WooCommerce Store API, wholesaler nước khoáng/bia/cây nước; chỉ 2 SP Revive ghi đã gồm thuế, còn lại price_includes_vat=None):
+uv run fnb-refresh-tongkhonuockhoang --regions HAN --limit 10 --dry-run
+uv run fnb-refresh-tongkhonuockhoang --regions HAN --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/tongkhonuockhoang/tongkhonuockhoang_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/tongkhonuockhoang/tongkhonuockhoang_latest_raw.json"
 ```
 
 ## Thiết kế dữ liệu cốt lõi

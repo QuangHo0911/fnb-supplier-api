@@ -26,8 +26,8 @@
 | 2 | `hikarifoods` | `DAD` | `3_dry_goods,4_seasonings_oil` | `woo_store_v1` | 17 | `skipped` | - | demo/placeholder WooCommerce data (Vitamins/Bodycare/Honey demo) |
 | 3 | `tamvietsupply` | `HCM` | `7_supplies_packaging` | `woo_store_v1` | 27 parents / 35 SKUs | `done` | 25 / 10 / 0 | `eefeb3d` |
 | 4 | `hlfoods` | `DAD` | `1_fresh_produce` | `woo_store_v1` | 36 | `done` | 15 / 21 / 0 | `e804fcf` |
-| 5 | `haisan24h` | `HAN` | `2_meat_seafood` | `woo_store_v1` | 52 parents / 54 SKUs | `done` | 51 / 3 / 0 | pending_commit |
-| 6 | `tongkhonuockhoang` | `HAN` | `5_beverage_dairy` | `woo_store_v1` | 63 | `chua_toi_luot` | - | - |
+| 5 | `haisan24h` | `HAN` | `2_meat_seafood` | `woo_store_v1` | 52 parents / 54 SKUs | `done` | 51 / 3 / 0 | `99f83cf` |
+| 6 | `tongkhonuockhoang` | `HAN` | `5_beverage_dairy` | `woo_store_v1` | 63 | `done` | 59 / 4 / 0 | pending_commit |
 | 7 | `hutrapack` | `HCM,HAN,DAD` | `7_supplies_packaging` | `woo_store_v1` | 73 | `chua_toi_luot` | - | - |
 | 8 | `anbinhphat` | `HCM` | `5_beverage_dairy` | `woo_store_v1` | 115 | `chua_toi_luot` | - | - |
 | 9 | `biogreen` | `HCM,DAD` | `7_supplies_packaging` | `woo_store_v1` | 128 | `chua_toi_luot` | - | - |
