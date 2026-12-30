@@ -4,9 +4,10 @@
 - **Master funnel:** `/Users/apple/Artifacts/fnb-supplier-api/discovery_funnel_master.json`
 - **Tổng domain duy nhất đã kiểm tra:** **118** (Batch 1: 24 + mới: 94; trùng loại: 0)
 - **Phân loại funnel gốc:** `completed_baseline=6`, `eligible_fast=41`, `slow_crawl_queued=0`, `needs_api_discovery=49`, `skipped=22`
-- **Trạng thái sau Wave 1 (`9060a0b`):** `completed_baseline=6` + `batch2_wave1_done=6` (`phuocvihoian`, `tamvietsupply`, `hlfoods`, `haisan24h`, `tongkhonuockhoang`, `hutrapack`) + `batch2_skipped=1` (`hikarifoods`, tổng `skipped=23`) + `chua_toi_luot=34` (`eligible_fast` còn lại).
-- **Tổng 12 DB sau Wave 1:** `8,844` raw = `7,691` offers + `1,105` pending (`ingestion_quarantine`) + `48` discarded (`NON_FNB_DISCARDED`), `0` lỗi FK, `685` `brand_slug` duy nhất, `0` xung đột.
+- **Trạng thái sau Wave 2 (`5495fe1`):** `completed_baseline=6` + `batch2_wave1_done=6` + `batch2_wave2_done=9` (`anbinhphat`, `biogreen`, `bactom`, `labanfood`, `queenpack`, `kotavn`, `mrrocoffee`, `zinfood`, `organica`) = **`21` NCC hoàn tất** | `skipped=23` (`22` funnel + `hikarifoods`) | **`74` NCC chưa xong** (`25` `eligible_fast` + `49` `needs_api_discovery`). Tổng: `118` domain (`21 + 23 + 74 = 118`).
+- **Tổng 21 DB sau Wave 2:** `12,386` raw = `10,846` offers + `1,466` pending (`ingestion_quarantine`) + `74` discarded (`NON_FNB_DISCARDED`), `0` lỗi FK, `810` `brand_slug` duy nhất, `0` xung đột.
 - **Báo cáo Wave 1:** `plans/reports/handoff-batch2-report.md`
+- **Báo cáo Wave 2:** `plans/reports/handoff-batch2-wave2-report.md`
 - **Ghi chú sửa lỗi đo Crawl-delay từ Batch 1:** Đã đọc verbatim `robots.txt` theo từng block `User-agent`. `Crawl-delay: 10` tại `thucphamplaza`, `farmersmarket`, `homefarm`, `phacheviet`, `beemart` nằm ở block `AhrefsBot`/`SemrushBot`/`PerplexityBot`/`meta-externalagent`, **không** áp dụng cho `User-agent: *`. Các rule `Disallow: /collections/*+*` / `*sort_by*` cũng không cấm `/collections/all/products.json` hay `/products.json`. Ngược lại `mmpro`, `gopimart`, `nguyenlieuantoan`, `mylanmart`, `thanhtieneco`, `gyomujapan`, `khonguyenlieu` có `Disallow` thật và đã bị loại (`skipped`).
 
 ## Ma trận độ phủ 7 ngành × 3 thành phố
@@ -42,7 +43,7 @@
 | 15 | `mrrocoffee` | `DAD` | `5_beverage_dairy` | `haravan_collections_json` | 16 parents / 164 SKUs | `done` | 164 / 0 / 0 | `b838f59` |
 | 16 | `zinfood` | `HAN,DAD,HCM` | `2_meat_seafood` | `haravan_collections_json` | 118 parents / 119 × 3 = 357 | `done` | 318 / 39 / 0 | `94bfc29` |
 | 17 | `danavimart` | `DAD` | `1_fresh_produce,2_meat_seafood,3_dry_goods,4_seasonings_oil,5_beverage_dairy` | `haravan_collections_json` | ? | `chua_toi_luot` | - | - |
-| 18 | `organica` | `HCM` (chỉ còn HCM; không còn store HN/DAD) | `1_fresh_produce,3_dry_goods,4_seasonings_oil,5_beverage_dairy` | `haravan_collections_json` | 191 parents / 242 SKUs | `done` | 227 / 3 / 12 | (this commit) |
+| 18 | `organica` | `HCM` (chỉ còn HCM; không còn store HN/DAD) | `1_fresh_produce,3_dry_goods,4_seasonings_oil,5_beverage_dairy` | `haravan_collections_json` | 191 parents / 242 SKUs | `done` | 227 / 3 / 12 | `5495fe1` |
 | 19 | `khonguyenlieuhanoi` | `HAN` | `6_barista_baking,7_supplies_packaging` | `collections_products_json` | ? | `chua_toi_luot` | - | - |
 | 20 | `lambanhanny` | `DAD` | `6_barista_baking` | `woo_store_v1` | 813 | `chua_toi_luot` | - | - |
 | 21 | `kenbar` | `HCM` | `6_barista_baking,7_supplies_packaging` | `woo_store_v1` | 999 | `chua_toi_luot` | - | - |
