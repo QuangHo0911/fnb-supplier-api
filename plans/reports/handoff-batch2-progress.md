@@ -22,9 +22,9 @@
 
 | # | Slug | Vùng dự kiến | Ngành | API | Est SP | Trạng thái | Offers / Pend / Disc | Commit |
 |---|---|---|---|---|---:|---|---|---|
-| 1 | `phuocvihoian` | `DAD` | `4_seasonings_oil` | `woo_store_v1` | 12 | `done` | 12 / 0 / 0 | pending_commit |
-| 2 | `hikarifoods` | `DAD` | `3_dry_goods,4_seasonings_oil` | `woo_store_v1` | 17 | `chua_toi_luot` | - | - |
-| 3 | `tamvietsupply` | `HCM` | `7_supplies_packaging` | `woo_store_v1` | 27 | `chua_toi_luot` | - | - |
+| 1 | `phuocvihoian` | `DAD` | `4_seasonings_oil` | `woo_store_v1` | 12 | `done` | 12 / 0 / 0 | `033dcdc` |
+| 2 | `hikarifoods` | `DAD` | `3_dry_goods,4_seasonings_oil` | `woo_store_v1` | 17 | `skipped` | - | demo/placeholder WooCommerce data (Vitamins/Bodycare/Honey demo) |
+| 3 | `tamvietsupply` | `HCM` | `7_supplies_packaging` | `woo_store_v1` | 27 parents / 35 SKUs | `done` | 25 / 10 / 0 | pending_commit |
 | 4 | `hlfoods` | `DAD` | `1_fresh_produce` | `woo_store_v1` | 36 | `chua_toi_luot` | - | - |
 | 5 | `haisan24h` | `HAN` | `2_meat_seafood` | `woo_store_v1` | 52 | `chua_toi_luot` | - | - |
 | 6 | `tongkhonuockhoang` | `HAN` | `5_beverage_dairy` | `woo_store_v1` | 63 | `chua_toi_luot` | - | - |
