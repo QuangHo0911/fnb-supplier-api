@@ -8,12 +8,15 @@ import unicodedata
 
 from .enums import BrandPolicy, BrandStatus, ReviewStatus, SourceType, VatStatus
 from .normalize import (
+    NormalizationError,
     UrlValidationError,
     compute_source_key,
     derive_unit_price_excl_vat,
     fold_for_blocklist,
+    looks_like_vn_tax_code,
     normalize_brand_slug,
     normalize_vietnamese_search_text,
+    normalize_vn_phone,
     sanitize_and_validate_url,
     strip_invisible_chars,
 )
@@ -107,18 +110,68 @@ class GateViolation:
         }
 
 
+_CLOSING_TO_OPENING = {")": "(", "]": "[", "}": "{"}
+
+
 def clean_display_brand(brand: str) -> str:
-    """HG-BRAND-05: normalize display brand (NFC, strip invisibles, collapse spaces, trim outer noise)."""
+    """HG-BRAND-05: normalize display brand (NFC, strip invisibles, collapse spaces, trim outer noise).
+
+    Preserves trailing dot on abbreviations like "U.S." and preserves balanced closing brackets
+    like "Cá Ngựa (Morskoi Konek Vodka Osobaya)".
+    """
     nfc = strip_invisible_chars(unicodedata.normalize("NFC", brand))
     collapsed = _MULTI_SPACE_RE.sub(" ", nfc.strip())
-    # Preserve trailing dot on dotted abbreviations like "U.S." while trimming "CP." -> "CP".
-    if _INTERNAL_DOT_ABBR_RE.search(collapsed):
-        trimmed = collapsed.lstrip(" -_.!?,;:/\\|()[]{}<>\"'«»“”‘’*@#$%^&*~`+=–—…").rstrip(
-            " -_!?,;:/\\|()[]{}<>\"'«»“”‘’*@#$%^&*~`+=–—…"
-        )
-    else:
-        trimmed = _OUTER_PUNCT_RE.sub("", collapsed)
+    leading = " -_.!?,;:/\\|()[]{}<>\"'«»“”‘’*@#$%^&*~`+=–—…"
+    trailing = (
+        " -_!?,;:/\\|()[]{}<>\"'«»“”‘’*@#$%^&*~`+=–—…"
+        if _INTERNAL_DOT_ABBR_RE.search(collapsed)
+        else " -_.!?,;:/\\|()[]{}<>\"'«»“”‘’*@#$%^&*~`+=–—…"
+    )
+    trimmed = collapsed.lstrip(leading)
+    # Trim trailing noise char-by-char while keeping balanced closing bracket(s) that match an internal opener.
+    while trimmed and trimmed[-1] in trailing:
+        ch = trimmed[-1]
+        opener = _CLOSING_TO_OPENING.get(ch)
+        if opener is not None and trimmed.count(opener) >= trimmed.count(ch):
+            break
+        trimmed = trimmed[:-1]
     return trimmed
+
+
+def evaluate_contact_gate(
+    *,
+    phone: str | None,
+    secondary_phones: list[str] | tuple[str, ...] = (),
+) -> list[GateViolation]:
+    """HG-CONTACT-01: ensure any provided contact phone is a valid VN phone number (never a tax code/MST).
+
+    phone=None remains allowed when genuinely undisclosed publicly (zero-fabrication rule M-13 Option A).
+    """
+    violations: list[GateViolation] = []
+    checks: list[tuple[str, str]] = []
+    if phone is not None:
+        checks.append(("supplier.phone", phone))
+    for idx, sp in enumerate(secondary_phones):
+        checks.append((f"supplier.secondary_phones[{idx}]", sp))
+
+    for field, raw_val in checks:
+        try:
+            normalize_vn_phone(raw_val)
+        except NormalizationError as exc:
+            is_mst = looks_like_vn_tax_code(raw_val)
+            violations.append(
+                GateViolation(
+                    gate_id="HG-CONTACT-01",
+                    reason_code="TAX_CODE_NOT_PHONE" if is_mst else "INVALID_CONTACT_PHONE",
+                    field=field,
+                    message=(
+                        f"'{raw_val}' looks like a tax code (MST), not a contact phone number."
+                        if is_mst
+                        else str(exc)
+                    ),
+                )
+            )
+    return violations
 
 
 def _blocklist_variants(brand: str) -> set[str]:

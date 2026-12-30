@@ -6,7 +6,7 @@ from decimal import Decimal
 import pytest
 
 from fnb_supplier_api.enums import BrandPolicy, BrandStatus, ReviewStatus, SourceType, VatStatus
-from fnb_supplier_api.hard_gates import evaluate_brand_gate, evaluate_source_gate
+from fnb_supplier_api.hard_gates import evaluate_brand_gate, evaluate_contact_gate, evaluate_source_gate
 
 NOW = datetime(2026, 12, 30, 0, 30, tzinfo=UTC)
 
@@ -92,6 +92,32 @@ def test_hg_brand_05_cleans_display_brand_and_non_latin_slug() -> None:
     assert v_jp == []
     assert cleaned_jp == "味の素"
     assert slug_jp is not None and slug_jp.startswith("brand-")
+
+    # Balanced closing paren inside brand name must be preserved!
+    cleaned_paren, _, v_paren = evaluate_brand_gate(
+        category_code="other_packaged",
+        category_policy=BrandPolicy.REQUIRED,
+        category_review_status=ReviewStatus.APPROVED,
+        is_packaged=True,
+        brand_status=BrandStatus.BRANDED,
+        brand="Cá Ngựa (Morskoi Konek Vodka Osobaya)",
+    )
+    assert v_paren == []
+    assert cleaned_paren == "Cá Ngựa (Morskoi Konek Vodka Osobaya)"
+
+
+def test_hg_contact_01_rejects_mst_and_invalid_phone() -> None:
+    assert evaluate_contact_gate(phone=None) == []
+    assert evaluate_contact_gate(phone="0901 234 567", secondary_phones=["1900 1234", "028 3812 3456"]) == []
+
+    for mst in ("0106805607", "0402261227", "0106805607-001", "MST: 0314247199"):
+        v = evaluate_contact_gate(phone=mst)
+        assert _ids(v) == {"HG-CONTACT-01"}
+        assert _reasons(v) == {"TAX_CODE_NOT_PHONE"}
+
+    v_bad = evaluate_contact_gate(phone="0901234567", secondary_phones=["abc-invalid"])
+    assert _ids(v_bad) == {"HG-CONTACT-01"}
+    assert _reasons(v_bad) == {"INVALID_CONTACT_PHONE"}
 
 
 def test_optional_and_conditional_policies() -> None:

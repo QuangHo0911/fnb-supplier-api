@@ -172,3 +172,7 @@ def test_keyword_suggestion_word_boundaries() -> None:
     assert suggest_category_from_text("Rau củ đông lạnh") == ("frozen_produce", "REQUIRED")
     assert suggest_category_from_text("Rau ăn lá Đà Lạt") == ("fresh_vegetable", "OPTIONAL")
     assert suggest_category_from_text("Rau câu dẻo") == ("other_packaged", "REQUIRED")
+    # Tone-aware regression: "3 Năm Tuổi" / "3-nam-tuoi" must NOT collide with "nấm tươi"!
+    assert suggest_category_from_text("Whisky", "Whisky Craft 3 Năm Tuổi Thùng Gỗ Sồi") == (None, None)
+    assert suggest_category_from_text("Whisky", "whisky-craft-3-nam-tuoi") == (None, None)
+    assert suggest_category_from_text("Nấm tươi Đà Lạt") == ("fresh_mushroom", "OPTIONAL")

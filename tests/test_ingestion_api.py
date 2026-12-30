@@ -57,6 +57,13 @@ def test_exact_decimal_distributor_and_strict_gates(tmp_path: Path) -> None:
         assert sup["phone"] is None
         assert sup["address"] is None
 
+        # HG-CONTACT-01: reject MST / tax code mistakenly placed into supplier.phone
+        bad_mst = client.post(
+            "/v1/suppliers",
+            json=_sample_supplier(name="Cloud Mart Bad", phone="0106805607"),
+        )
+        assert bad_mst.status_code == 422
+
         # Exact decimal math (NO integer rounding): 10010 * 1.05 = 10510.5
         resp = client.post(
             "/v1/offers",

@@ -20,7 +20,7 @@ from ..db.models import (
     utc_now,
 )
 from ..enums import BrandPolicy, BrandStatus, QuarantineStatus, ReviewStatus, SupplierRole
-from ..hard_gates import GateViolation, evaluate_brand_gate, evaluate_source_gate
+from ..hard_gates import GateViolation, evaluate_brand_gate, evaluate_contact_gate, evaluate_source_gate
 from ..normalize import (
     NormalizationError,
     UrlValidationError,
@@ -153,6 +153,13 @@ def _build_offer_search_text(
 
 
 def upsert_supplier(session: Session, data: SupplierInput) -> tuple[Supplier, bool]:
+    contact_violations = evaluate_contact_gate(
+        phone=data.phone,
+        secondary_phones=data.secondary_phones,
+    )
+    if contact_violations:
+        raise HardGateError(contact_violations)
+
     website_url: str | None = None
     if data.website_url is not None:
         try:

@@ -294,6 +294,8 @@ _NET_UNIT_ALIASES: dict[str, NetContentUnit] = {
 _PHONE_MOBILE_OR_LANDLINE_RE = re.compile(r"^\+84(?:[35789]\d{8}|2\d{9})$")
 _PHONE_HOTLINE_RE = re.compile(r"^(?:1800|1900)(?:\d{4}|\d{6})$")
 _PHONE_EXT_RE = re.compile(r"\s*(?:ext\.?|x|#|nhanh|so le)\s*\d+$", re.IGNORECASE)
+_TAX_CODE_LABEL_RE = re.compile(r"\b(?:mst|mã\s*số\s*thuế|ma\s*so\s*thue|tax\s*(?:id|code))\b", re.IGNORECASE)
+_TAX_CODE_DIGITS_RE = re.compile(r"^\d{10}(?:-\d{3})?$|^\d{13}$")
 _CTRL_OR_SPACE_RE = re.compile(r"[\s\x00-\x1f\x7f\\]")
 _WHITESPACE_RE = re.compile(r"\s+")
 _SLUG_NON_ALNUM_RE = re.compile(r"[^a-z0-9]+")
@@ -383,10 +385,23 @@ def normalize_city_code(value: str) -> CityCode:
     return city
 
 
+def looks_like_vn_tax_code(value: str) -> bool:
+    """Detect Vietnamese tax codes (MST) accidentally supplied in a phone field."""
+    raw = strip_invisible_chars(unicodedata.normalize("NFC", value)).strip()
+    if not raw:
+        return False
+    if _TAX_CODE_LABEL_RE.search(raw):
+        return True
+    compact = re.sub(r"[\s.]", "", raw)
+    return bool(_TAX_CODE_DIGITS_RE.match(compact))
+
+
 def normalize_vn_phone(value: str) -> str:
-    raw = strip_invisible_chars(value).strip()
+    raw = strip_invisible_chars(unicodedata.normalize("NFC", value)).strip()
     if not raw:
         raise NormalizationError("Phone number is required.")
+    if _TAX_CODE_LABEL_RE.search(raw):
+        raise NormalizationError(f"Tax code (MST) is not a valid Vietnamese phone number '{value}'.")
     # Strip trailing extension markers (e.g. "ext 101", "#12").
     raw = _PHONE_EXT_RE.sub("", raw).strip()
     cleaned = re.sub(r"[\s.\-()]+", "", raw)
@@ -714,27 +729,28 @@ def escape_like(value: str) -> str:
     return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
 
 
-# Word-boundary suggestion rules (suggestion-only — NEVER auto-approves!).
+# Word-boundary tone-aware suggestion rules (suggestion-only — NEVER auto-approves!).
+# Keeps Vietnamese diacritics so "nấm tươi" != "năm tuổi" and "dầu cải" != "đậu cải".
 # Packaged/seasoning rules are checked FIRST to avoid traps like "dầu cải", "muối rau củ", "hạt nêm vị thịt".
 _SUGGESTION_RULES: tuple[tuple[str, str, str], ...] = (
-    (r"\b(?:dau an|dau dau nanh|dau cai|dau huong duong|dau chien|dau nanh|dau thuc vat|cooking oil)\b", "cooking_oil", "REQUIRED"),
-    (r"\b(?:dau o liu|dau oliu|olive oil|dau me|truffle oil)\b", "specialty_oil", "REQUIRED"),
-    (r"\b(?:ca chua hop|tomato paste|peeled tomato|diced tomato|crushed tomato)\b", "canned_tomato", "REQUIRED"),
-    (r"\b(?:muoi|salt)\b", "salt", "REQUIRED"),
-    (r"\b(?:tieu den|tieu trang|tieu xay|hat tieu|black pepper|white pepper)\b", "pepper", "REQUIRED"),
-    (r"\b(?:hat nem|bot ngot|bot canh|seasoning powder)\b", "seasoning_powder", "REQUIRED"),
-    (r"\b(?:nuoc mam|nuoc tuong|dau hao|tuong ot|tuong ca|mayonnaise|teriyaki|soy sauce|miso|sot)\b", "sauce_condiment", "REQUIRED"),
-    (r"\b(?:nuoc ngot|soda|nuoc khoang|nuoc suoi|espresso|ca phe|tra)\b", "beverage_rtd", "REQUIRED"),
-    (r"\b(?:socola|so co la|chocolate|biscuit|curry)\b", "other_packaged", "REQUIRED"),
-    (r"\b(?:rau cu dong lanh|rau dong lanh|trai cay dong lanh|frozen veg)\b", "frozen_produce", "REQUIRED"),
-    (r"\b(?:ca dong lanh|tom dong lanh|hai san dong lanh|frozen seafood)\b", "frozen_seafood", "REQUIRED"),
-    (r"\b(?:thit dong lanh|dong lanh|cap dong|frozen)\b", "frozen_meat", "REQUIRED"),
-    (r"\b(?:hoa qua|trai cay)\b", "fresh_fruit", "OPTIONAL"),
-    (r"\b(?:rau cau)\b", "other_packaged", "REQUIRED"),
-    (r"\b(?:nam tuoi|nam rom|nam kim cham|nam bao ngu|nam huong tuoi)\b", "fresh_mushroom", "OPTIONAL"),
-    (r"\b(?:thit heo|thit bo|thit de|thit cuu|thit tuoi)\b", "fresh_meat", "OPTIONAL"),
-    (r"\b(?:ca tuoi|tom tuoi|muc tuoi|hai san tuoi|cua bien|ngheu|so diep|so huyet)\b", "fresh_seafood", "OPTIONAL"),
-    (r"\b(?:rau an la|rau cu|rau tuoi|cai thia|xa lach|rau thom|rau muong|cai xanh)\b", "fresh_vegetable", "OPTIONAL"),
+    (r"(?<!\w)(?:dầu ăn|dầu đậu nành|dầu cải|dầu hướng dương|dầu chiên|dầu nành|dầu thực vật|cooking oil)(?!\w)", "cooking_oil", "REQUIRED"),
+    (r"(?<!\w)(?:dầu ô liu|dầu oliu|olive oil|dầu mè|truffle oil)(?!\w)", "specialty_oil", "REQUIRED"),
+    (r"(?<!\w)(?:cà chua hộp|tomato paste|peeled tomato|diced tomato|crushed tomato)(?!\w)", "canned_tomato", "REQUIRED"),
+    (r"(?<!\w)(?:muối|salt)(?!\w)", "salt", "REQUIRED"),
+    (r"(?<!\w)(?:tiêu đen|tiêu trắng|tiêu xay|hạt tiêu|black pepper|white pepper)(?!\w)", "pepper", "REQUIRED"),
+    (r"(?<!\w)(?:hạt nêm|bột ngọt|bột canh|seasoning powder)(?!\w)", "seasoning_powder", "REQUIRED"),
+    (r"(?<!\w)(?:nước mắm|nước tương|dầu hào|tương ớt|tương cà|mayonnaise|teriyaki|soy sauce|miso|sốt)(?!\w)", "sauce_condiment", "REQUIRED"),
+    (r"(?<!\w)(?:nước ngọt|soda|nước khoáng|nước suối|espresso|cà phê|trà)(?!\w)", "beverage_rtd", "REQUIRED"),
+    (r"(?<!\w)(?:socola|sô cô la|chocolate|biscuit|curry)(?!\w)", "other_packaged", "REQUIRED"),
+    (r"(?<!\w)(?:rau củ đông lạnh|rau đông lạnh|trái cây đông lạnh|frozen veg)(?!\w)", "frozen_produce", "REQUIRED"),
+    (r"(?<!\w)(?:cá đông lạnh|tôm đông lạnh|hải sản đông lạnh|frozen seafood)(?!\w)", "frozen_seafood", "REQUIRED"),
+    (r"(?<!\w)(?:thịt đông lạnh|đông lạnh|cấp đông|frozen)(?!\w)", "frozen_meat", "REQUIRED"),
+    (r"(?<!\w)(?:hoa quả|trái cây)(?!\w)", "fresh_fruit", "OPTIONAL"),
+    (r"(?<!\w)(?:rau câu)(?!\w)", "other_packaged", "REQUIRED"),
+    (r"(?<!\w)(?:nấm tươi|nấm rơm|nấm kim châm|nấm bào ngư|nấm hương tươi)(?!\w)", "fresh_mushroom", "OPTIONAL"),
+    (r"(?<!\w)(?:thịt heo|thịt bò|thịt dê|thịt cừu|thịt tươi)(?!\w)", "fresh_meat", "OPTIONAL"),
+    (r"(?<!\w)(?:cá tươi|tôm tươi|mực tươi|hải sản tươi|cua biển|nghêu|sò điệp|sò huyết)(?!\w)", "fresh_seafood", "OPTIONAL"),
+    (r"(?<!\w)(?:rau ăn lá|rau củ|rau tươi|cải thìa|xà lách|rau thơm|rau muống|cải xanh)(?!\w)", "fresh_vegetable", "OPTIONAL"),
 )
 
 _COMPILED_SUGGESTIONS = tuple((re.compile(pat), code, pol) for pat, code, pol in _SUGGESTION_RULES)
@@ -743,7 +759,9 @@ _COMPILED_SUGGESTIONS = tuple((re.compile(pat), code, pol) for pat, code, pol in
 def suggest_category_from_text(
     raw_category_path: str | None, product_name: str | None = None
 ) -> tuple[str | None, str | None]:
-    haystack = normalize_vietnamese_search_text(f"{raw_category_path or ''} {product_name or ''}")
+    # Preserve Vietnamese diacritics (NFC lowercase) to avoid tone collisions like "nấm tươi" vs "năm tuổi".
+    joined = strip_invisible_chars(unicodedata.normalize("NFC", f"{raw_category_path or ''} {product_name or ''}"))
+    haystack = _WHITESPACE_RE.sub(" ", joined.lower()).strip()
     if not haystack:
         return None, None
     for regex, category_code, brand_policy in _COMPILED_SUGGESTIONS:
