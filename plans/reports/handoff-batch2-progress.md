@@ -1,0 +1,65 @@
+# Batch 2 Discovery & Ingest Progress Ledger
+
+- **Baseline commit:** `9861be7` (`origin/main`)
+- **Master funnel:** `/Users/apple/Artifacts/fnb-supplier-api/discovery_funnel_master.json`
+- **Tổng domain duy nhất đã kiểm tra:** **118** (Batch 1: 24 + mới: 94; trùng loại: 0)
+- **Phân loại:** `completed_baseline=6`, `eligible_fast=41`, `slow_crawl_queued=0`, `needs_api_discovery=49`, `skipped=22`
+- **Ghi chú sửa lỗi đo Crawl-delay từ Batch 1:** Đã đọc verbatim `robots.txt` theo từng block `User-agent`. `Crawl-delay: 10` tại `thucphamplaza`, `farmersmarket`, `homefarm`, `phacheviet`, `beemart` nằm ở block `AhrefsBot`/`SemrushBot`/`PerplexityBot`/`meta-externalagent`, **không** áp dụng cho `User-agent: *`. Các rule `Disallow: /collections/*+*` / `*sort_by*` cũng không cấm `/collections/all/products.json` hay `/products.json`. Ngược lại `mmpro`, `gopimart`, `nguyenlieuantoan`, `mylanmart`, `thanhtieneco`, `gyomujapan`, `khonguyenlieu` có `Disallow` thật và đã bị loại (`skipped`).
+
+## Ma trận độ phủ 7 ngành × 3 thành phố
+
+| Ngành | HCM (base / fast / spa / skip) | HAN (base / fast / spa / skip) | DAD (base / fast / spa / skip) |
+|---|---|---|---|
+| Rau củ quả tươi, nấm, rau thơm | 15 (1 / 6 / 7 / 1) | 13 (1 / 3 / 7 / 2) | 11 (0 / 3 / 6 / 2) |
+| Thịt tươi/đông lạnh & hải sản | 24 (1 / 5 / 14 / 4) | 21 (2 / 4 / 12 / 3) | 14 (2 / 3 / 6 / 3) |
+| Đồ khô (gạo, mì/nui, đậu/hạt, bột, đồ hộp, rong biển) | 22 (1 / 7 / 12 / 2) | 18 (2 / 4 / 10 / 2) | 19 (1 / 3 / 10 / 5) |
+| Gia vị, sốt, dầu ăn, muối/đường/nước mắm | 24 (1 / 5 / 15 / 3) | 16 (2 / 3 / 9 / 2) | 16 (1 / 4 / 7 / 4) |
+| Đồ uống & sữa/bơ/phô mai | 33 (3 / 12 / 15 / 3) | 19 (2 / 7 / 8 / 2) | 20 (2 / 6 / 9 / 3) |
+| Nguyên liệu pha chế & làm bánh | 13 (2 / 9 / 1 / 1) | 9 (0 / 6 / 2 / 1) | 5 (1 / 2 / 1 / 1) |
+| Vật tư, dụng cụ & bao bì F&B | 27 (3 / 12 / 6 / 6) | 18 (1 / 8 / 3 / 6) | 12 (1 / 3 / 3 / 5) |
+
+## Tiến độ Pha 2 (`eligible_fast` theo thứ tự ưu tiên cân bằng 3 TP & ngành mỏng)
+
+| # | Slug | Vùng dự kiến | Ngành | API | Est SP | Trạng thái | Offers / Pend / Disc | Commit |
+|---|---|---|---|---|---:|---|---|---|
+| 1 | `phuocvihoian` | `DAD` | `4_seasonings_oil` | `woo_store_v1` | 12 | `done` | 12 / 0 / 0 | pending_commit |
+| 2 | `hikarifoods` | `DAD` | `3_dry_goods,4_seasonings_oil` | `woo_store_v1` | 17 | `chua_toi_luot` | - | - |
+| 3 | `tamvietsupply` | `HCM` | `7_supplies_packaging` | `woo_store_v1` | 27 | `chua_toi_luot` | - | - |
+| 4 | `hlfoods` | `DAD` | `1_fresh_produce` | `woo_store_v1` | 36 | `chua_toi_luot` | - | - |
+| 5 | `haisan24h` | `HAN` | `2_meat_seafood` | `woo_store_v1` | 52 | `chua_toi_luot` | - | - |
+| 6 | `tongkhonuockhoang` | `HAN` | `5_beverage_dairy` | `woo_store_v1` | 63 | `chua_toi_luot` | - | - |
+| 7 | `hutrapack` | `HCM,HAN,DAD` | `7_supplies_packaging` | `woo_store_v1` | 73 | `chua_toi_luot` | - | - |
+| 8 | `anbinhphat` | `HCM` | `5_beverage_dairy` | `woo_store_v1` | 115 | `chua_toi_luot` | - | - |
+| 9 | `biogreen` | `HCM,DAD` | `7_supplies_packaging` | `woo_store_v1` | 128 | `chua_toi_luot` | - | - |
+| 10 | `bactom` | `HAN` | `1_fresh_produce,2_meat_seafood,3_dry_goods` | `woo_store_v1` | 162 | `chua_toi_luot` | - | - |
+| 11 | `labanfood` | `DAD` | `2_meat_seafood` | `woo_store_v1` | 184 | `chua_toi_luot` | - | - |
+| 12 | `ptphucthinh` | `HAN,HCM` | `7_supplies_packaging` | `woo_store_v1` | 418 | `chua_toi_luot` | - | - |
+| 13 | `queenpack` | `HAN` | `7_supplies_packaging` | `woo_store_v1` | 471 | `chua_toi_luot` | - | - |
+| 14 | `kotavn` | `HCM` | `6_barista_baking,7_supplies_packaging` | `woo_store_v1` | 520 | `chua_toi_luot` | - | - |
+| 15 | `mrrocoffee` | `DAD` | `5_beverage_dairy` | `haravan_collections_json` | ? | `chua_toi_luot` | - | - |
+| 16 | `zinfood` | `HAN,DAD,HCM` | `2_meat_seafood` | `haravan_collections_json` | ? | `chua_toi_luot` | - | - |
+| 17 | `danavimart` | `DAD` | `1_fresh_produce,2_meat_seafood,3_dry_goods,4_seasonings_oil,5_beverage_dairy` | `haravan_collections_json` | ? | `chua_toi_luot` | - | - |
+| 18 | `organica` | `HCM,HAN,DAD` | `1_fresh_produce,3_dry_goods,4_seasonings_oil,5_beverage_dairy` | `haravan_collections_json` | ? | `chua_toi_luot` | - | - |
+| 19 | `khonguyenlieuhanoi` | `HAN` | `6_barista_baking,7_supplies_packaging` | `collections_products_json` | ? | `chua_toi_luot` | - | - |
+| 20 | `lambanhanny` | `DAD` | `6_barista_baking` | `woo_store_v1` | 813 | `chua_toi_luot` | - | - |
+| 21 | `kenbar` | `HCM` | `6_barista_baking,7_supplies_packaging` | `woo_store_v1` | 999 | `chua_toi_luot` | - | - |
+| 22 | `bianhapdanang` | `DAD` | `5_beverage_dairy` | `woo_store_v1` | 1058 | `chua_toi_luot` | - | - |
+| 23 | `topdrinks` | `HAN,DAD` | `5_beverage_dairy` | `woo_store_v1` | 1601 | `chua_toi_luot` | - | - |
+| 24 | `nongsandungha` | `HAN,HCM` | `1_fresh_produce,3_dry_goods,4_seasonings_oil` | `woo_store_v1` | 1791 | `chua_toi_luot` | - | - |
+| 25 | `thucphamplaza` | `HAN,HCM` | `3_dry_goods,4_seasonings_oil,5_beverage_dairy,6_barista_baking` | `woo_store_v1` | 2343 | `chua_toi_luot` | - | - |
+| 26 | `homefarm` | `HCM,HAN` | `2_meat_seafood` | `haravan_collections_json` | ? | `chua_toi_luot` | - | - |
+| 27 | `dalatgapstore` | `HCM` | `1_fresh_produce` | `collections_products_json` | ? | `chua_toi_luot` | - | - |
+| 28 | `daohaisan` | `HCM` | `2_meat_seafood` | `haravan_collections_json` | ? | `chua_toi_luot` | - | - |
+| 29 | `haisanhoanggia` | `HCM` | `2_meat_seafood` | `haravan_collections_json` | ? | `chua_toi_luot` | - | - |
+| 30 | `farmersmarket` | `HCM` | `1_fresh_produce,2_meat_seafood,3_dry_goods,5_beverage_dairy` | `haravan_collections_json` | ? | `chua_toi_luot` | - | - |
+| 31 | `namanmarket` | `HCM` | `1_fresh_produce,3_dry_goods,4_seasonings_oil,5_beverage_dairy` | `haravan_collections_json` | ? | `chua_toi_luot` | - | - |
+| 32 | `organicfood` | `HCM` | `1_fresh_produce,3_dry_goods,4_seasonings_oil,5_beverage_dairy` | `haravan_collections_json` | ? | `chua_toi_luot` | - | - |
+| 33 | `phacheviet` | `HCM` | `5_beverage_dairy,6_barista_baking,7_supplies_packaging` | `haravan_collections_json` | ? | `chua_toi_luot` | - | - |
+| 34 | `vitaminhouse` | `HCM` | `3_dry_goods,5_beverage_dairy` | `shopify_collections_json` | ? | `chua_toi_luot` | - | - |
+| 35 | `dvpmarket` | `HCM` | `5_beverage_dairy,6_barista_baking,7_supplies_packaging` | `collections_products_json` | ? | `chua_toi_luot` | - | - |
+| 36 | `beemart` | `HAN,HCM` | `5_beverage_dairy,6_barista_baking,7_supplies_packaging` | `collections_products_json` | ? | `chua_toi_luot` | - | - |
+| 37 | `dolambanhdanang` | `DAD` | `6_barista_baking,7_supplies_packaging` | `woo_store_v1` | 2415 | `chua_toi_luot` | - | - |
+| 38 | `dungcubarcafe` | `HCM,HAN` | `6_barista_baking,7_supplies_packaging` | `woo_store_v1` | 2433 | `chua_toi_luot` | - | - |
+| 39 | `dungculambanh` | `HCM,HAN` | `6_barista_baking,7_supplies_packaging` | `woo_store_v1` | 2734 | `chua_toi_luot` | - | - |
+| 40 | `abby` | `HAN,HCM` | `5_beverage_dairy,6_barista_baking,7_supplies_packaging` | `woo_store_v1` | 4711 | `chua_toi_luot` | - | - |
+| 41 | `thtruemart` | `HAN,HCM,DAD` | `5_beverage_dairy` | `haravan_collections_json` | ? | `chua_toi_luot` | - | - |

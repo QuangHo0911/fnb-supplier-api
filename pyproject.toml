@@ -26,6 +26,7 @@ fnb-refresh-topvietfood = "fnb_supplier_api.scripts.refresh_topvietfood:main"
 fnb-refresh-cloudmart = "fnb_supplier_api.scripts.refresh_cloudmart:main"
 fnb-refresh-hifood = "fnb_supplier_api.scripts.refresh_hifood:main"
 fnb-refresh-vinbar = "fnb_supplier_api.scripts.refresh_vinbar:main"
+fnb-refresh-phuocvihoian = "fnb_supplier_api.scripts.refresh_phuocvihoian:main"
 
 [build-system]
 requires = ["hatchling"]
