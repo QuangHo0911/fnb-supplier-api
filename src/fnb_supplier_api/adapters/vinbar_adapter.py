@@ -46,7 +46,57 @@ VINBAR_CATEGORY_MAP: dict[str, str] = {
     "đường cát": "sugar_sweetener",
     "mật ong": "sugar_sweetener",
     "kem béo dạng nước": "milk_cream",
+    "bột matcha": "coffee_tea",
+    "bột sương sáo": "topping_bubble_tea",
+    "trân châu": "topping_bubble_tea",
+    "trân châu wonderful": "topping_bubble_tea",
+    "trân châu 3q ok": "topping_bubble_tea",
+    "thạch": "topping_bubble_tea",
+    "topping nhà làm": "topping_bubble_tea",
+    "dụng cụ làm bánh": "kitchen_equipment",
+    "dụng cụ pha chế": "kitchen_equipment",
+    "trang thiết bị nhà hàng": "kitchen_equipment",
+    "dụng cụ hỗ trợ khác": "kitchen_consumable",
+    "túi zipper viền đỏ 1kg": "kitchen_consumable",
 }
+
+# Verified brands printed verbatim in Vinbar titles (fallback ONLY when Haravan vendor yields None).
+_TITLE_BRAND_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
+    (re.compile(pat, re.IGNORECASE), canonical)
+    for pat, canonical in (
+        (r"\blipton\b", "Lipton"),
+        (r"\bhoa\s+trân\b", "Hoa Trân"),
+        (r"\bchatarmua\b", "CHATARMUA"),
+        (r"\belephant\s+and\s+sun\b", "Elephant and Sun"),
+        (r"\bwonderful\b", "Wonderful"),
+        (r"\bđậu\s+đỏ\s+king\b", "King"),
+        (r"\bosterberg\b", "Osterberg"),
+        (r"\brich['’]s\b", "Rich's"),
+        (r"\bhershey'?s\b", "Hershey's"),
+        (r"\bfalu\b", "Falu"),
+        (r"\bduy\s+anh\b", "Duy Anh"),
+        (r"\beurodeli\b", "Eurodeli"),
+        (r"\bcozy\b", "Cozy"),
+        (r"\bcô\s+ba\s+biên\s+hòa\b", "Cô Ba Biên Hòa"),
+        (r"\blộc\s+phát\b", "Lộc Phát"),
+        (r"\bhùng\s+chương\b", "Hùng Chương"),
+        (r"\bsunfarm\b", "Sunfarm"),
+        (r"\btrendy\b", "Trendy"),
+        (r"\bcô\s+gái\b", "Cô Gái"),
+        (r"\bbibi\b", "BiBi"),
+        (r"\bthuận\s+phát\b", "Thuận Phát"),
+        (r"\byo\s+jelly\b", "Yo Jelly"),
+        (r"\bphúc\s+long\b", "Phúc Long"),
+        (r"\bgolden\s+farm\b", "Golden Farm"),
+        (r"\btorani\b", "Torani"),
+        (r"\bteisseire\b", "Teisseire"),
+        (r"\bdavinci\b", "DaVinci"),
+        (r"\bmonin\b", "Monin"),
+        (r"\bmaulin\b", "Maulin"),
+        (r"\byelanshan\b", "YELANSHAN"),
+        (r"\btrăng\s+vàng\b", "TRĂNG VÀNG"),
+    )
+)
 
 _VENDOR_COUNTRY_TO_ISO2: dict[str, str] = {
     "việt nam": "VN",
@@ -316,6 +366,11 @@ class VinbarAdapter(BaseSourceAdapter):
         raw_type = _clean_ws(raw_record.get("product_type")) or None
         mapped_cat = VINBAR_CATEGORY_MAP.get(raw_type.lower()) if raw_type else None
         brand_name, origin_iso = _extract_vendor_brand_origin(raw_record.get("vendor"))
+        if brand_name is None:
+            for pat, canonical in _TITLE_BRAND_PATTERNS:
+                if pat.search(prod_title):
+                    brand_name = canonical
+                    break
         brand_status = "branded" if brand_name else "unbranded"
         handle = str(raw_record.get("handle") or "").strip()
         fetched_iso = self.fetched_at.astimezone(UTC).isoformat().replace("+00:00", "Z")

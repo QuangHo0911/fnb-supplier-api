@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from ..enums import BrandPolicy, ReviewStatus
 from .models import Category
 
-# 40 starter categories (extensible via POST /v1/categories — NOT a closed enum in code).
+# 45 starter categories (extensible via POST /v1/categories — NOT a closed enum in code).
 STARTER_CATEGORIES: tuple[dict[str, str], ...] = (
     # fresh_produce (5)
     {"category_code": "fresh_vegetable", "category_group": "fresh_produce", "display_name_vi": "Rau củ tươi", "brand_policy": BrandPolicy.OPTIONAL},
@@ -42,19 +42,25 @@ STARTER_CATEGORIES: tuple[dict[str, str], ...] = (
     {"category_code": "canned_tomato", "category_group": "canned_preserved", "display_name_vi": "Cà chua hộp", "brand_policy": BrandPolicy.REQUIRED},
     {"category_code": "canned_veg_fruit", "category_group": "canned_preserved", "display_name_vi": "Rau củ/trái cây đóng hộp", "brand_policy": BrandPolicy.REQUIRED},
     {"category_code": "pickled_preserved", "category_group": "canned_preserved", "display_name_vi": "Thực phẩm ngâm/đóng hũ", "brand_policy": BrandPolicy.REQUIRED},
-    # dry_goods_staples (5)
+    # prepared_food (1)
+    {"category_code": "frozen_prepared_food", "category_group": "prepared_food", "display_name_vi": "Thực phẩm chế biến đông lạnh", "brand_policy": BrandPolicy.REQUIRED},
+    # dry_goods_staples (6)
     {"category_code": "rice_grain", "category_group": "dry_goods_staples", "display_name_vi": "Gạo & ngũ cốc", "brand_policy": BrandPolicy.CONDITIONAL},
     {"category_code": "noodle_pasta", "category_group": "dry_goods_staples", "display_name_vi": "Mì, pasta, bún/phở khô", "brand_policy": BrandPolicy.REQUIRED},
     {"category_code": "flour_starch", "category_group": "dry_goods_staples", "display_name_vi": "Bột mì, tinh bột & men", "brand_policy": BrandPolicy.REQUIRED},
     {"category_code": "dried_legume_nut", "category_group": "dry_goods_staples", "display_name_vi": "Đậu khô, hạt & nấm khô", "brand_policy": BrandPolicy.CONDITIONAL},
+    {"category_code": "dried_seaweed", "category_group": "dry_goods_staples", "display_name_vi": "Rong biển & tảo bẹ khô", "brand_policy": BrandPolicy.REQUIRED},
     {"category_code": "bread_bakery", "category_group": "dry_goods_staples", "display_name_vi": "Bánh mì & bakery", "brand_policy": BrandPolicy.CONDITIONAL},
-    # beverage (3)
+    # beverage (5)
     {"category_code": "coffee_tea", "category_group": "beverage", "display_name_vi": "Cà phê & trà", "brand_policy": BrandPolicy.REQUIRED},
     {"category_code": "beverage_rtd", "category_group": "beverage", "display_name_vi": "Đồ uống đóng chai/lon", "brand_policy": BrandPolicy.REQUIRED},
     {"category_code": "syrup_puree", "category_group": "beverage", "display_name_vi": "Siro, puree & bột pha chế", "brand_policy": BrandPolicy.REQUIRED},
-    # non_food (3) — F&B kitchen supplies, cleaning, office/household
+    {"category_code": "topping_bubble_tea", "category_group": "beverage", "display_name_vi": "Topping, trân châu & thạch pha chế", "brand_policy": BrandPolicy.REQUIRED},
+    {"category_code": "alcohol_spirits", "category_group": "beverage", "display_name_vi": "Rượu & đồ uống có cồn", "brand_policy": BrandPolicy.REQUIRED},
+    # non_food (4) — F&B kitchen supplies, equipment, cleaning, office/household
     {"category_code": "cleaning_supplies", "category_group": "non_food", "display_name_vi": "Sản phẩm tẩy rửa & giặt ủi", "brand_policy": BrandPolicy.REQUIRED},
     {"category_code": "kitchen_consumable", "category_group": "non_food", "display_name_vi": "Vật tư & đồ dùng bếp tiêu hao", "brand_policy": BrandPolicy.REQUIRED},
+    {"category_code": "kitchen_equipment", "category_group": "non_food", "display_name_vi": "Dụng cụ & thiết bị bếp/pha chế", "brand_policy": BrandPolicy.REQUIRED},
     {"category_code": "office_household", "category_group": "non_food", "display_name_vi": "Văn phòng phẩm & gia dụng", "brand_policy": BrandPolicy.REQUIRED},
     # fallback (1) — fail-closed default
     {"category_code": "other_packaged", "category_group": "fallback", "display_name_vi": "Hàng đóng gói khác", "brand_policy": BrandPolicy.REQUIRED},

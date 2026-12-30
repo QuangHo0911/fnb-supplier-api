@@ -70,6 +70,9 @@ FOODLIFE_CATEGORY_MAP: dict[str, str] = {
     "XÔNG KHÓI": "processed_meat",
     "XÚC XÍCH – LẠP XƯỞNG": "processed_meat",
     "BÁNH – VỎ BÁNH": "bread_bakery",
+    "CHẢ GIÒ – VIÊN": "frozen_prepared_food",
+    "HÀNG CHẾ BIẾN ĐÔNG LẠNH": "frozen_prepared_food",
+    "HÀNG CHẾ BIẾN SẴN": "frozen_prepared_food",
     "KHOAI TÂY ĐÔNG LẠNH": "frozen_produce",
     "RAU CỦ ĐÔNG LẠNH": "frozen_produce",
     "BỘT": "flour_starch",
@@ -79,7 +82,23 @@ FOODLIFE_CATEGORY_MAP: dict[str, str] = {
     "GIA VỊ HÀN QUỐC": "sauce_condiment",
     "GIA VỊ NHẬT BẢN": "sauce_condiment",
     "OLIU": "pickled_preserved",
+    "RONG BIỂN": "dried_seaweed",
 }
+
+# Unambiguous title-level category overrides fixing upstream WordPress misclassifications.
+_FOODLIFE_TITLE_CATEGORY_OVERRIDES: tuple[tuple[re.Pattern[str], str], ...] = tuple(
+    (re.compile(pat, re.IGNORECASE), cat_code)
+    for pat, cat_code in (
+        (r"\bdầu\s+(?:ô\s*liu|oliu)\b", "specialty_oil"),
+        (r"\b(?:rong\s+biển|lá\s+nori|tảo\s+bẹ)\b", "dried_seaweed"),
+        (r"\b(?:gia\s+vị\s+rắc|gia\s+vị\s+lẩu|bột\s+gia\s+vị)\b", "seasoning_powder"),
+        (r"\bbánh\s+g[aạ]o\b", "frozen_prepared_food"),
+        (r"\bcà\s+chua\s+l[oọ]t\s+vỏ\b", "canned_tomato"),
+        (r"\b(?:giấm\s+balsamic|mirin|ryourishu|rượu\s+nấu\s+ăn)\b", "vinegar_cooking_wine"),
+        (r"\bsun\s*quick\b", "beverage_rtd"),
+        (r"\bđậu\s+(?:bơ|thận\s+đỏ|gà|lăng|trắng\s+sốt\s+cà)\b", "canned_veg_fruit"),
+    )
+)
 
 _ORIGIN_LINE_RE = re.compile(r"xuất\s*xứ\s*:\s*([^\n<|•]+)", re.IGNORECASE)
 _BRAND_LINE_RE = re.compile(r"(?:thương\s*hiệu|nhãn\s*hiệu)\s*:\s*([^\n<|•]+)", re.IGNORECASE)
@@ -146,6 +165,25 @@ _TITLE_BRAND_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
         (r"\banchor\b", "Anchor"),
         (r"\bnissi\b", "Nissi"),
         (r"\bpgf\b", "PGF"),
+        # Group D additions (verified verbatim in Food Life product titles)
+        (r"\bromio\b", "Romio"),
+        (r"\bkaida\b", "Kaida"),
+        (r"\bdante\b", "Dante"),
+        (r"\bla\s+masia\b", "La Masia"),
+        (r"\bryushobo\b", "Ryushobo"),
+        (r"\bhifood\b", "HIFOOD"),
+        (r"\bkisana\b", "Kisana"),
+        (r"\blạc\s+hải\b", "Lạc Hải"),
+        (r"\bquốc\s+ngư\b", "Quốc Ngư"),
+        (r"\blodovici\b", "Lodovici"),
+        (r"\bbella\s+napoli\b", "Bella Napoli"),
+        (r"\bsolarec\b", "Solarec"),
+        (r"\bacm\b", "ACM"),
+        (r"\bfarm\s+best\b", "Farm Best"),
+        (r"\btiti['’]s\b", "TITI'S"),
+        (r"\btasany\b", "TASANY"),
+        (r"\bshinshu\b", "Shinshu"),
+        (r"\bsun\s*quick\b", "Sunquick"),
     )
 )
 
@@ -372,6 +410,10 @@ class FoodLifeAdapter(BaseSourceAdapter):
                 brand_name = _BRAND_FROM_CATEGORY[cu]
             if mapped_cat is None and cu in FOODLIFE_CATEGORY_MAP:
                 mapped_cat = FOODLIFE_CATEGORY_MAP[cu]
+        for pat, cat_override in _FOODLIFE_TITLE_CATEGORY_OVERRIDES:
+            if pat.search(name):
+                mapped_cat = cat_override
+                break
 
         # Do NOT copy distributor "BÁCH PHÚC PHƯƠNG" as manufacturer brand!
         if brand_name is None:

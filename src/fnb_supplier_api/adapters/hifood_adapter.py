@@ -116,6 +116,9 @@ _TITLE_BRAND_FALLBACKS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
         (r"\bralphs\b", "Ralphs"),
         (r"\bkilcoy\b", "Kilcoy"),
         (r"\baustralian\s+meat\s+group\b", "Australian Meat Group"),
+        (r"\bminh\s+phú\b", "Minh Phú"),
+        (r"\byakult\b", "Yakult"),
+        (r"\bobe\s*-\s*cuberoll\b", "OBE Organic"),
     )
 )
 

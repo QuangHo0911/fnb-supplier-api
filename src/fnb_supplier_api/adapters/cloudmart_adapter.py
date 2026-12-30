@@ -51,6 +51,7 @@ CLOUDMART_CATEGORY_MAP: dict[str, str] = {
     "Syrup Các Loại": "syrup_puree",
     "Puree/ Fruitmix Các Loại": "syrup_puree",
     "Sinh Tố – Mứt – Purre": "syrup_puree",
+    "Sinh Tố - Mứt - Purre": "syrup_puree",
     "Bột làm trà sữa": "syrup_puree",
     "Nước Ép Trái Cây Các Loại": "beverage_rtd",
     "Nước Suối/Nước Ngọt Các Loại": "beverage_rtd",
@@ -58,11 +59,32 @@ CLOUDMART_CATEGORY_MAP: dict[str, str] = {
     "Trái cây khô các loại": "dried_legume_nut",
     "Hạt các loại": "dried_legume_nut",
     "Trái cây tươi đông lạnh": "frozen_produce",
+    "Trân Châu Các Loại": "topping_bubble_tea",
+    "Popping các loại": "topping_bubble_tea",
+    "Thạch Nha Đam Các Loại": "topping_bubble_tea",
+    "Thạch Rau Câu Các Loại": "topping_bubble_tea",
+    "Rượu các loại": "alcohol_spirits",
     "Giấy Các Loại": "kitchen_consumable",
     "Ly, cốc các loại": "kitchen_consumable",
     "Vật tư tiêu hao (ống hút, túi …)": "kitchen_consumable",
+    "Vật tư tiêu hao (ống hút, túi ...)": "kitchen_consumable",
+    "Dụng Cụ Các Loại": "kitchen_equipment",
     "Hóa mỹ phẩm các loại": "cleaning_supplies",
 }
+
+# Strict title-based fallback ONLY when upstream product lacks category (Group B) or sits in "Gia vị các loại" with salt.
+_CLOUDMART_TITLE_CATEGORY_RULES: tuple[tuple[re.Pattern[str], str], ...] = tuple(
+    (re.compile(pat, re.IGNORECASE), cat_code)
+    for pat, cat_code in (
+        (r"\btrân\s+châu\b", "topping_bubble_tea"),
+        (r"\b(?:syrup|puree|fruitmix|sinh\s+tố|mứt|bột\s+sữa)\b", "syrup_puree"),
+        (r"\b(?:hồng\s+trà|lục\s+trà|trà\s+đen|trà\s+thái|trà\s+túi\s+lọc|trà\s+cozy|matcha|bột\s+ca[o]?cao)\b", "coffee_tea"),
+        (r"\bkem\s+làm\s+bánh\b", "milk_cream"),
+        (r"\bnước\s+ép\b", "beverage_rtd"),
+        (r"\bchanh\s+muối\b", "pickled_preserved"),
+        (r"\b(?:chocolate|bơ\s+đậu\s+phộng)\b", "other_packaged"),
+    )
+)
 
 # Verified brands appearing explicitly in Cloud Mart product titles.
 _TITLE_BRAND_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
@@ -147,7 +169,67 @@ _TITLE_BRAND_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
         (r"\bzeta\b", "Zeta"),
         (r"\bhantae\b", "Hantae"),
         (r"\btakafood\b|\btaka\b", "TakaFood"),
+        # Group D additions (verified verbatim in Cloud Mart product titles)
+        (r"\blavie\b", "Lavie"),
+        (r"\bred\s*bull\b", "Red Bull"),
+        (r"\boldenburger\b", "Oldenburger"),
+        (r"\bthe\s+alternative\b", "The Alternative"),
+        (r"\bprima\b", "Prima"),
+        (r"\bmimosa\b", "Mimosa"),
+        (r"\bfresko\b", "Fresko"),
+        (r"\bsenorita\b", "Senorita"),
+        (r"\bmaulin\b", "Maulin"),
+        (r"\beasylife\b", "Easylife"),
+        (r"\ban\s+khê\b", "An Khê"),
+        (r"\bseoul\b", "Seoul"),
+        (r"\btropycanada\b", "Tropycanada"),
+        (r"\byishengda\b", "Yishengda"),
+        (r"\btrường\s+đạt\b", "Trường Đạt"),
+        (r"\byo\s+jelly\b", "Yo Jelly"),
+        (r"\bgia\s+uy\b", "Gia Uy"),
+        (r"\bcreamywhip\b", "Creamywhip"),
+        (r"\boatside\b", "Oatside"),
+        (r"\bnestl[eé]\b|\bnesle\b", "Nestlé"),
+        (r"\bhappy\s+barn\b", "Happy Barn"),
+        (r"\bcarnation\b", "Carnation"),
+        (r"\bschweppes\b", "Schweppes"),
+        (r"\baquafina\b", "Aquafina"),
+        (r"\bwonderfarm\b", "Wonderfarm"),
+        (r"\bevervess\b", "Evervess"),
+        (r"\bcoca\s+lon\b|\bcoca-cola\b", "Coca-Cola"),
+        (r"\bboddob\b", "Boddob"),
+        (r"\brhodes\b", "Rhodes"),
+        (r"\btatua\b", "Tatua"),
+        (r"\bicehot\b", "Icehot"),
+        (r"\blarosee\b", "LaRosee"),
+        (r"\bmlekovita\b", "Mlekovita"),
+        (r"\blafresh\b", "Lafresh"),
+        (r"\blong\s+thành\b", "Long Thành"),
+        (r"\bthanh\s+hà\b", "Thanh Hà"),
+        (r"\bfalu\b", "Falu"),
+        (r"\bkievit\b", "Kievit"),
+        (r"\bfrima\b", "Frima"),
+        (r"\bsunny\b", "Sunny"),
+        (r"\b1-tea\b", "1-Tea"),
+        (r"\bhoa\s+trân\b", "Hoa Trân"),
+        (r"\bbảo\s+ngân\b", "Bảo Ngân"),
+        (r"\bsing\s+việt\b", "SING VIỆT"),
+        (r"\bcầu\s+tre\b", "Cầu Tre"),
+        (r"\bmạnh\s+dũng\b", "Mạnh Dũng"),
+        (r"\btam\s+mã\b", "Tam Mã"),
+        (r"\bth\s+sugar\b", "TH Sugar"),
+        (r"\bptaste\b", "Ptaste"),
+        (r"\bolam\b", "Olam"),
+        (r"\bánh\s+ngọc\b", "Ánh Ngọc"),
+        (r"\bcaptain\s+morgan\b", "Captain Morgan"),
+        (r"\bvodka\s+hà\s+nội\b", "Vodka Hà Nội"),
+        (r"\bduy\s+tân\b", "Duy Tân"),
+        (r"\bwondeful\b", "Wonderful"),
+        (r"\b(?:hiệu|đậu\s+đỏ|hồng\s+trà)\s+king\b", "King"),
     )
+)
+_CASE_SENSITIVE_BRAND_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\bTIM\b"), "TIM"),
 )
 
 _TRAILING_UNIT_RE = re.compile(
@@ -316,12 +398,24 @@ class CloudMartAdapter(BaseSourceAdapter):
             if cname in CLOUDMART_CATEGORY_MAP:
                 mapped_cat = CLOUDMART_CATEGORY_MAP[cname]
                 break
+        if mapped_cat is None and not cat_names:
+            for pat, cat_code in _CLOUDMART_TITLE_CATEGORY_RULES:
+                if pat.search(name):
+                    mapped_cat = cat_code
+                    break
+        elif mapped_cat is None and "Gia vị các loại" in cat_names and re.search(r"\bmuối\b", name, re.IGNORECASE):
+            mapped_cat = "salt"
 
         brand_name: str | None = None
         for pat, canonical in _TITLE_BRAND_PATTERNS:
             if pat.search(name):
                 brand_name = canonical
                 break
+        if brand_name is None:
+            for pat, canonical in _CASE_SENSITIVE_BRAND_PATTERNS:
+                if pat.search(name):
+                    brand_name = canonical
+                    break
         brand_status = "branded" if brand_name else "unbranded"
 
         unit, net_val, net_unit = _extract_unit_and_size(name)

@@ -71,7 +71,7 @@ uv run fnb-refresh-vinbar --regions HCM --db-url "sqlite:///$HOME/Artifacts/fnb-
   - `total_price`, `price_per_base_unit` (`₫/kg` hoặc `₫/l`): **server tự tính** khi đủ dữ liệu VAT/quy cách.
   - `source`: `platform`, `source_type`, `source_sku`, `raw_category`, `url`, `api_endpoint`, `price_includes_vat`, `raw_price`, `fetched_at` (UTC), `http_status`.
 - **`offer_price_history`**: tự động chụp lịch sử giá + quy cách (`unit`, `net_content`) + provenance khi tạo mới hoặc khi có thay đổi.
-- **`categories` + `source_category_mappings` + `ingestion_quarantine`**: danh mục động (**40 mã khởi đầu** gồm thực phẩm + `cleaning_supplies`, `kitchen_consumable`, `office_household`, **không khóa cứng enum**). `raw_category_norm` giữ nguyên dấu tiếng Việt (`Bơ ≠ Bò`, `Đậu ≠ Dầu`).
+- **`categories` + `source_category_mappings` + `ingestion_quarantine`**: danh mục động (**45 mã khởi đầu** gồm thực phẩm + `topping_bubble_tea`, `frozen_prepared_food`, `alcohol_spirits`, `dried_seaweed`, `cleaning_supplies`, `kitchen_consumable`, `kitchen_equipment`, `office_household`, **không khóa cứng enum**). `raw_category_norm` giữ nguyên dấu tiếng Việt (`Bơ ≠ Bò`, `Đậu ≠ Dầu`).
 
 ## Hard Gates (`HG-BRAND-01..05` & `HG-SRC-01..05`)
 
