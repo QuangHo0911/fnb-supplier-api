@@ -50,6 +50,27 @@ Tài liệu này là **hợp đồng bắt buộc** khi thêm bất kỳ nhà cu
 
 ## 3. Quy trình bắt buộc sau mỗi lần thêm/sửa nguồn
 1. Chạy `uv run pytest -v` (bao gồm [test_mapping_guards.py](file:///Users/apple/Products/fnb-supplier-api/tests/test_mapping_guards.py)).
-2. Chạy đối soát `raw == offers + pending + discarded`, `0` trùng `(source_platform, source_key)`, `0` lỗi `HG-CONTACT-01`, `0` `NBSP`/HTML entity.
-3. Dùng **3 checker độc lập (read-only)** kiểm tra chéo trước khi push: (1) Category/Bulk/Discard, (2) Unit/Net-Content/Origin, (3) Brand/VAT/Provenance/Quarantine.
+2. Chạy cổng kiểm chứng read-only duy nhất `uv run fnb-verify-gate --db <slug>_preview.db --peer-dbs <other_dbs> --raw-json <raw.json>`: tự đối soát `raw == offers + pending + discarded`, `0` trùng `(source_platform, source_key)`, `0` lỗi FK, `1:1` `offer_price_history`, `0` lỗi `HG-CONTACT-01`, `0` `NBSP`/HTML entity/non-NFC, toán `Decimal` `<= 4dp`, `0` lọt `HG-SCOPE-01`/`HG-PACK-01`/`HG-CAT-01`, `0` xung đột `brand_slug`, và `0` lộ secret.
+3. Dùng **3 checker độc lập** (API / DB / Browser) kiểm tra chéo nguồn trước khi commit; mọi phát hiện mâu thuẫn trên chính web nguồn xử lý theo **Standing Policy (Mục 4)** mà không đẩy lại từng SP cho chủ repo duyệt.
 4. Chạy `public_firewall.py` và `artifact_seal.py seal /Users/apple/Artifacts`.
+
+---
+
+## 4. Standing Policy — 5 Rule Mặc Định & Cơ Chế Escalation
+
+Đã được chủ repo chốt ngày **2026-12-30** để áp dụng tự động cho **mọi NCC (Batch 2 Wave 1 trở đi)** mà **không hỏi duyệt tay từng sản phẩm**:
+
+| Mã Rule | Tình huống lặp lại | Hành vi tự động bắt buộc (KHÔNG hỏi duyệt từng SP) |
+|---|---|---|
+| `SP-01` | Thuộc tính hãng mang tên **nhà bán lẻ / nhà phân phối** trên hàng nhập khẩu hoặc đa hãng | **Không** coi là `house_brand` → giữ `brand=None` (`BRAND_REQUIRED` ở `ingestion_quarantine`). Chỉ đặt `house_brand` khi `supplier_role` là `manufacturer` hoặc `producer`. |
+| `SP-02` | VAT hoặc cột bảng giá **không ghi nhãn rõ** (`1.08×` không nhãn, câu "đầy đủ hóa đơn VAT" không rõ gồm/chưa gồm hay `%`) | **Không** suy diễn `%` VAT hay `price_includes_vat` → giữ `vat_status=None`, `vat_rate=None`, `unit_price=None`, `source_price_includes_vat=None`, `price_vat_basis="unknown"`, lưu nguyên `source_raw_price`. Chỉ đặt `included_vat`/`excluded_vat` khi nguồn ghi chữ rõ ràng. |
+| `SP-03` | API trả `price=0` / `"Liên hệ"` nhưng mô tả văn bản có nhắc giá | Tin giá có cấu trúc của API (`no_price`); **không** regex móc giá từ prose làm giá chính. Bỏ qua luồng báo giá thủ công qua Zalo/điện thoại. |
+| `SP-04` | Web nguồn tự **copy-paste sai / slug lệch / trùng SKU / mâu thuẫn nội bộ** | Tin trường có cấu trúc của API (`price`/`SKU`/`title`), không sửa bịa ý chủ shop. Gắn cờ `SOURCE_DUPLICATE_TITLE_SP04` (nếu trùng) hoặc ghi note `source_conflict`. Thiếu cả `category` lẫn `brand` → giữ `pending` (`UNKNOWN_CATEGORY_MISSING_BRAND`). |
+| `SP-05` | Thiếu thương hiệu trong văn bản và ảnh ở nhóm `REQUIRED` | Giữ `BRAND_REQUIRED` (`pending`), không chặn pipeline và không hỏi duyệt tay. |
+
+### Hợp đồng phán quyết của `fnb-verify-gate`
+
+- **`PASS` (exit `0`):** 0 lỗi Hard Gate cứng, 0 cờ `SP-01..SP-05` → tự động commit, không cần Quang xem chi tiết.
+- **`PASS_WITH_FLAGS` (exit `0`):** 0 lỗi Hard Gate cứng; có dòng `pending` / `discarded` / `unknown` VAT / `no_price` / trùng tên nguồn đúng theo `SP-01..SP-05` → tự động commit + ghi 1 dòng thống kê cờ. **Không bắt Quang duyệt từng SP.**
+- **`FAIL` (exit `1`):** Vi phạm Hard Gate cứng (lỗi FK, lệch tổng `raw`, trùng `source_key`, `source_key IS NULL` ở `discarded`, lệch `1:1` `offer_price_history`, `HG-CONTACT-01`, `NBSP`/HTML entity/double-space/non-NFC, toán `Decimal` > 4dp hoặc sai lệch, lọt `HG-SCOPE-01`/`HG-PACK-01`/`HG-CAT-01`, xung đột `brand_slug` xuyên DB, lộ secret/token) → **chặn commit**, bắt buộc sửa hoặc gắn `BLOCKED`.
+- **Quang chỉ can thiệp khi:** `FAIL` (không tự sửa được trong 3 vòng) hoặc `BLOCKED_CORE_BUG`.
