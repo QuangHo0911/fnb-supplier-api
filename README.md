@@ -130,6 +130,10 @@ uv run fnb-refresh-thucphamvietnam --regions HAN --db-url "sqlite:///$HOME/Artif
 # Red Apron Fine Wines & Spirits (Hà Nội, TP.HCM & Đà Nẵng — Haravan /collections/all/products.json, distributor rượu vang/Champagne/whisky/cognac/liqueur; tách hộp quà/voucher NON_FNB_DISCARDED, trang SP ghi "đã bao gồm VAT" không rõ % -> price_includes_vat=True, vat_rate=None):
 uv run fnb-refresh-redapron --regions HAN,HCM,DAD --limit 10 --dry-run
 uv run fnb-refresh-redapron --regions HAN,HCM,DAD --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/redapron/redapron_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/redapron/redapron_latest_raw.json"
+
+# L's Place Foodmart (Hà Nội — Haravan /collections/all/products.json, retailer siêu thị thực phẩm nhập khẩu/rượu mạnh/pizza/pasta/phô mai; tách hóa mỹ phẩm/TPCN/pet NON_FNB_DISCARDED, 0 công bố VAT -> price_includes_vat=None):
+uv run fnb-refresh-lsplace --regions HAN --limit 10 --dry-run
+uv run fnb-refresh-lsplace --regions HAN --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/lsplace/lsplace_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/lsplace/lsplace_latest_raw.json"
 ```
 
 ## Thiết kế dữ liệu cốt lõi
