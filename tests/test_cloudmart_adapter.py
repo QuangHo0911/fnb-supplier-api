@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from decimal import Decimal
 from pathlib import Path
 
 import httpx
@@ -63,7 +64,7 @@ def test_cloudmart_adapter_zero_fabrication_unique_sku_and_idempotent(tmp_path: 
     adapter_dad = CloudMartAdapter(region_code="DAD", fetched_at=t1)
     adapter_hcm = CloudMartAdapter(region_code="HCM", fetched_at=t1)
 
-    # 1. Priced item with no VAT disclosure -> price_includes_vat stays None (quarantined)
+    # 1. Priced item with no VAT disclosure -> accepted as price_vat_basis="unknown" (zero fabrication!)
     p1 = adapter_dad.to_raw_payload(_cm_record())
     assert p1["brand"] == "Giffard"
     assert p1["unit"] == "bottle" and p1["net_content_value"] == 1.0 and p1["net_content_unit"] == "l"
@@ -112,12 +113,18 @@ def test_cloudmart_adapter_zero_fabrication_unique_sku_and_idempotent(tmp_path: 
     with create_session_factory(engine)() as session:
         seed_starter_categories(session)
         r1 = ingest_batch(session, [p1, p2])
-        assert r1.accepted_count == 1 and r1.quarantined_count == 1
-        assert session.scalar(select(func.count(Offer.offer_id))) == 1
-        assert session.scalar(select(func.count(OfferPriceHistory.id))) == 1
+        assert r1.accepted_count == 2 and r1.quarantined_count == 0
+        assert session.scalar(select(func.count(Offer.offer_id))) == 2
+        assert session.scalar(select(func.count(OfferPriceHistory.id))) == 2
+        p1_offer = session.scalar(select(Offer).where(Offer.source_sku == "CM-18434"))
+        assert p1_offer is not None
+        assert p1_offer.unit_price is None
+        assert p1_offer.total_price is None
+        assert p1_offer.source_raw_price == Decimal("265200")
+        assert p1_offer.source_price_includes_vat is None
         r2 = ingest_batch(session, [p2])
         assert r2.updated_count == 1
-        assert session.scalar(select(func.count(OfferPriceHistory.id))) == 1
+        assert session.scalar(select(func.count(OfferPriceHistory.id))) == 2
     engine.dispose()
 
 

@@ -61,6 +61,13 @@ class VatStatus(StrEnum):
     NO_DECLARATION = "no_declaration"
 
 
+class PriceVatBasis(StrEnum):
+    INCLUDED_VAT = "included_vat"  # Giá nguồn/giá cuối đã bao gồm VAT (vat_rate có thể null).
+    EXCLUDED_VAT = "excluded_vat"  # Giá nguồn chưa bao gồm VAT (vat_rate có thể null).
+    UNKNOWN = "unknown"            # Có giá niêm yết source.raw_price nhưng chưa rõ đã gồm VAT hay chưa.
+    NO_PRICE = "no_price"          # Chưa có giá công khai ("Liên hệ").
+
+
 class SourceType(StrEnum):
     PUBLIC_WEB_API = "public_web_api"
     PUBLIC_WEB_PAGE = "public_web_page"

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from decimal import Decimal
 from pathlib import Path
 
 import httpx
@@ -54,7 +55,7 @@ def test_vinbar_adapter_vat_vendor_hygiene_and_idempotent(tmp_path: Path) -> Non
     t1 = datetime(2026, 12, 30, 4, 30, tzinfo=UTC)
     adapter = VinbarAdapter(fetched_at=t1)
 
-    # 1. Priced item: site-wide VAT included, NO % rate -> VAT_RECONCILIATION_IMPOSSIBLE (zero fabrication!)
+    # 1. Priced item: site-wide VAT included, NO % rate -> accepted as included_vat (zero fabrication of vat_rate!)
     p1 = adapter.to_raw_payloads_for_product(_vb_record())[0]
     assert p1["brand"] == "Torani"
     assert p1["source"]["price_includes_vat"] is True
@@ -98,12 +99,18 @@ def test_vinbar_adapter_vat_vendor_hygiene_and_idempotent(tmp_path: Path) -> Non
     with create_session_factory(engine)() as session:
         seed_starter_categories(session)
         r1 = ingest_batch(session, [p1, p_zero])
-        assert r1.accepted_count == 1 and r1.quarantined_count == 1
-        assert session.scalar(select(func.count(Offer.offer_id))) == 1
-        assert session.scalar(select(func.count(OfferPriceHistory.id))) == 1
+        assert r1.accepted_count == 2 and r1.quarantined_count == 0
+        assert session.scalar(select(func.count(Offer.offer_id))) == 2
+        assert session.scalar(select(func.count(OfferPriceHistory.id))) == 2
+        p1_offer = session.scalar(select(Offer).where(Offer.source_sku == "VB-1078337053-1178375766"))
+        assert p1_offer is not None
+        assert p1_offer.unit_price is None
+        assert p1_offer.total_price == Decimal("185000")
+        assert p1_offer.vat_rate is None
+        assert p1_offer.source_price_includes_vat is True
         r2 = ingest_batch(session, [p_zero])
         assert r2.updated_count == 1
-        assert session.scalar(select(func.count(OfferPriceHistory.id))) == 1
+        assert session.scalar(select(func.count(OfferPriceHistory.id))) == 2
     engine.dispose()
 
 

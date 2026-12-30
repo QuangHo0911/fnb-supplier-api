@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from decimal import Decimal
 from pathlib import Path
 
 import httpx
@@ -123,7 +124,8 @@ def test_foodlife_adapter_zero_fabrication_and_idempotent(tmp_path: Path) -> Non
     assert p_anchor["source"]["raw_price"] is None
     assert p_anchor["source"]["price_includes_vat"] is None
 
-    # 3. Missing VAT flag with price -> quarantined MISSING_SOURCE_VAT_FLAG (zero fabrication!)
+    # 3. Missing VAT flag with price: unbranded frozen beef -> quarantined for BRAND_REQUIRED (NOT VAT!),
+    #    while branded frozen beef -> accepted as price_vat_basis="unknown" (zero fabrication!).
     p_no_vat = adapter.to_raw_payload(
         _fl_record(
             pid=101,
@@ -136,19 +138,39 @@ def test_foodlife_adapter_zero_fabrication_and_idempotent(tmp_path: Path) -> Non
     assert p_no_vat["source"]["price_includes_vat"] is None
     assert p_no_vat["origin_country"] == "US"
 
+    p_no_vat_branded = adapter.to_raw_payload(
+        _fl_record(
+            pid=102,
+            name="Đầu Gầu Bò Vinabeef 1kg",
+            price="265000",
+            short_desc="Thương hiệu: Vinabeef<br>Xuất xứ: Việt Nam",
+            categories=[{"id": 391, "name": "THỊT BÒ MỸ"}],
+        )
+    )
+    assert p_no_vat_branded["source"]["price_includes_vat"] is None
+    assert p_no_vat_branded["brand"] == "Vinabeef"
+
     db_file = tmp_path / "fl.db"
     engine = create_db_engine(f"sqlite:///{db_file}")
     Base.metadata.create_all(bind=engine)
     with create_session_factory(engine)() as session:
         seed_starter_categories(session)
-        r1 = ingest_batch(session, [p_no_brand, p_anchor, p_no_vat])
-        assert r1.accepted_count == 1 and r1.quarantined_count == 2
-        assert session.scalar(select(func.count(Offer.offer_id))) == 1
-        assert session.scalar(select(func.count(OfferPriceHistory.id))) == 1
+        r1 = ingest_batch(session, [p_no_brand, p_anchor, p_no_vat, p_no_vat_branded])
+        assert r1.accepted_count == 2 and r1.quarantined_count == 2
+        assert r1.results[0].reason_code == "BRAND_REQUIRED"
+        assert r1.results[2].reason_code == "BRAND_REQUIRED"
+        assert session.scalar(select(func.count(Offer.offer_id))) == 2
+        assert session.scalar(select(func.count(OfferPriceHistory.id))) == 2
+        no_vat_offer = session.scalar(select(Offer).where(Offer.source_sku == "FL-102"))
+        assert no_vat_offer is not None
+        assert no_vat_offer.unit_price is None
+        assert no_vat_offer.total_price is None
+        assert no_vat_offer.source_raw_price == Decimal("265000")
+        assert no_vat_offer.source_price_includes_vat is None
         # Re-ingest same zero-price item -> updated, no extra history
         r2 = ingest_batch(session, [p_anchor])
         assert r2.updated_count == 1
-        assert session.scalar(select(func.count(OfferPriceHistory.id))) == 1
+        assert session.scalar(select(func.count(OfferPriceHistory.id))) == 2
     engine.dispose()
 
 

@@ -65,9 +65,10 @@ uv run fnb-refresh-vinbar --regions HCM --db-url "sqlite:///$HOME/Artifacts/fnb-
 - **`suppliers`**: `supplier_id`, `name`, `supplier_role` (`distributor | manufacturer | wholesaler | retailer | producer`), `city_code` (`HCM | HAN | DAD`), `address` *(nullable khi nguồn công khai không cung cấp — không bịa)*, `phone` *(nullable)*, `secondary_phones[]`, `website_url`, `external_refs`, `dedupe_key`.
 - **`offers`**: mặt hàng báo giá gắn qua `supplier_id` (và `distributor_id` tùy chọn).
   - `unit`: `ml`, `l`, `g`, `kg`, `can`, `bottle`, `jar`, `pack`, `box`, `carton`, `bag`, `bunch`, `tray`, `pail`, `block`, `roll`, `set`, `pcs`.
-  - `unit_price`: **chưa VAT**, **`Decimal` chính xác (không làm tròn về số nguyên VND; giữ tối đa 4 chữ số thập phân với phép chia vô hạn)**, xuất JSON dạng chuỗi để tránh sai số float.
-  - `vat_status` (`taxable | exempt | no_declaration | null`) + `vat_rate` (`0 | 5 | 8 | 10 | null`).
-  - `total_price`, `price_per_base_unit` (`₫/kg` hoặc `₫/l`): **server tự tính**.
+  - `unit_price`: **chưa VAT** (nếu biết VAT % hoặc giá nguồn đã xác định chưa gồm VAT), **`Decimal` chính xác (không làm tròn về số nguyên VND; giữ tối đa 4 chữ số thập phân với phép chia vô hạn)**, xuất JSON dạng chuỗi để tránh sai số float.
+  - `vat_status` (`taxable | exempt | no_declaration | null`) + `vat_rate` (`0 | 5 | 8 | 10 | null`): **tùy chọn (good-to-have, không bắt buộc)**.
+  - `price_vat_basis`: **`included_vat`** (giá nguồn/giá cuối `total_price` đã gồm VAT, `vat_rate` có thể `null`), **`excluded_vat`** (giá nguồn/đơn giá `unit_price` chưa gồm VAT), **`unknown`** (có `source.raw_price` nhưng chưa biết đã gồm VAT hay chưa; giữ `unit_price` và `total_price` là `null`), **`no_price`** (chưa có giá công khai).
+  - `total_price`, `price_per_base_unit` (`₫/kg` hoặc `₫/l`): **server tự tính** khi đủ dữ liệu VAT/quy cách.
   - `source`: `platform`, `source_type`, `source_sku`, `raw_category`, `url`, `api_endpoint`, `price_includes_vat`, `raw_price`, `fetched_at` (UTC), `http_status`.
 - **`offer_price_history`**: tự động chụp lịch sử giá + quy cách (`unit`, `net_content`) + provenance khi tạo mới hoặc khi có thay đổi.
 - **`categories` + `source_category_mappings` + `ingestion_quarantine`**: danh mục động (**40 mã khởi đầu** gồm thực phẩm + `cleaning_supplies`, `kitchen_consumable`, `office_household`, **không khóa cứng enum**). `raw_category_norm` giữ nguyên dấu tiếng Việt (`Bơ ≠ Bò`, `Đậu ≠ Dầu`).
@@ -75,7 +76,7 @@ uv run fnb-refresh-vinbar --regions HCM --db-url "sqlite:///$HOME/Artifacts/fnb-
 ## Hard Gates (`HG-BRAND-01..05` & `HG-SRC-01..05`)
 
 - **`HG-BRAND-01..05`:** tôn trọng `Category.review_status` (fail-closed); cưỡng chế `brand_policy` (`REQUIRED` / `OPTIONAL` / `CONDITIONAL`); chống lách blocklist (Unicode `Cf`/`Cc`, `NFKC`, homoglyph Cyrillic, ngoặc/dấu phân tách, slang VN); nhất quán `brand_status × brand`; dọn sạch `brand` & tạo `brand_slug` không rỗng kể cả hãng phi Latinh.
-- **`HG-SRC-01..05`:** làm sạch URL (sort query, bỏ port mặc định, chống SSRF/host rỗng/token kép/matrix/fragment) + che secret trong `raw_payload` quarantine; bắt buộc `url` cho nguồn web/PDF; khóa upsert idempotent `(platform, sku:<sku>)` / `(platform, url:<sha256>)`; bắt buộc `price_includes_vat` & `raw_price` khi tách VAT; bắt buộc `fetched_at` có múi giờ (chuẩn UTC), chặn ghi đè ngược và chặn response lỗi `http_status >= 400`.
+- **`HG-SRC-01..05`:** làm sạch URL (sort query, bỏ port mặc định, chống SSRF/host rỗng/token kép/matrix/fragment) + che secret trong `raw_payload` quarantine; bắt buộc `url` cho nguồn web/PDF; khóa upsert idempotent `(platform, sku:<sku>)` / `(platform, url:<sha256>)`; `vat_status`/`vat_rate` tùy chọn (giữ audit `raw_price` & `SOURCE_PRICE_MISMATCH` khi caller chủ động truyền `unit_price` tách VAT); bắt buộc `fetched_at` có múi giờ (chuẩn UTC), chặn ghi đè ngược và chặn response lỗi `http_status >= 400`.
 
 ## Endpoints chính
 

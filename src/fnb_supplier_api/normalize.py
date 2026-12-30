@@ -9,7 +9,7 @@ import unicodedata
 from typing import Any
 from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
 
-from .enums import CityCode, NetContentUnit, UnitCode, VatStatus, ALLOWED_VAT_RATES
+from .enums import ALLOWED_VAT_RATES, CityCode, NetContentUnit, PriceVatBasis, UnitCode, VatStatus
 
 # Exact money precision: exact math with no integer rounding; cap non-terminating division at 4 decimal places.
 MONEY_QUANT = Decimal("0.0001")
@@ -626,6 +626,22 @@ def quantize_money(value: Decimal) -> Decimal:
     if isinstance(exp, int) and exp < -4:
         return value.quantize(MONEY_QUANT, rounding=ROUND_HALF_UP)
     return value
+
+
+def compute_price_vat_basis(
+    *,
+    unit_price: Decimal | None,
+    total_price: Decimal | None,
+    source_raw_price: Decimal | None,
+    source_price_includes_vat: bool | None,
+) -> PriceVatBasis:
+    if unit_price is None and total_price is None and source_raw_price is None:
+        return PriceVatBasis.NO_PRICE
+    if source_price_includes_vat is True:
+        return PriceVatBasis.INCLUDED_VAT
+    if source_price_includes_vat is False:
+        return PriceVatBasis.EXCLUDED_VAT
+    return PriceVatBasis.UNKNOWN
 
 
 def format_decimal(value: Decimal | None) -> str | None:

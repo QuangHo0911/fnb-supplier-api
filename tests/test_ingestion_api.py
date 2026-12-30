@@ -394,3 +394,112 @@ def test_monotonicity_shrinkflation_and_sql_like_escaping(tmp_path: Path) -> Non
         # M-22: LIKE escaping — "%" matches literal "%" only, not arbitrary text
         assert len(client.get("/v1/offers", params={"q": "100%"}).json()) == 1
         assert len(client.get("/v1/offers", params={"q": "99%"}).json()) == 0
+
+
+def test_optional_vat_and_price_vat_basis_states(tmp_path: Path) -> None:
+    with _make_client(tmp_path) as client:
+        sup = _sample_supplier("DAD", "NCC VAT Test", "0905123456")
+
+        def make_item(
+            sku: str,
+            raw_price: int | None,
+            price_includes_vat: bool | None,
+            vat_status: str | None = None,
+            vat_rate: int | None = None,
+        ) -> dict:
+            return {
+                "supplier": sup,
+                "category_code": "cooking_oil",
+                "product_name": f"Dầu đậu nành {sku}",
+                "is_packaged": True,
+                "brand_status": "branded",
+                "brand": "Simply",
+                "unit": "bottle",
+                "net_content_value": 1000,
+                "net_content_unit": "ml",
+                "vat_status": vat_status,
+                "vat_rate": vat_rate,
+                "source": {
+                    "platform": "vat_demo",
+                    "source_type": "public_web_api",
+                    "source_sku": sku,
+                    "url": f"https://vat-demo.vn/{sku}",
+                    "price_includes_vat": price_includes_vat,
+                    "raw_price": raw_price,
+                    "fetched_at": "2026-12-30T06:00:00Z",
+                    "http_status": 200,
+                },
+            }
+
+        batch = client.post(
+            "/v1/ingest/offers",
+            json={
+                "items": [
+                    make_item("INC-NO-RATE", 185000, True),
+                    make_item("INC-WITH-RATE", 108000, True, "taxable", 8),
+                    make_item("EXC-NO-RATE", 100000, False),
+                    make_item("EXC-WITH-RATE", 100000, False, "taxable", 8),
+                    make_item("UNKNOWN-FLAG", 265200, None),
+                    make_item("NO-PRICE", None, None),
+                ]
+            },
+        ).json()
+        assert batch["accepted_count"] == 6
+        assert batch["quarantined_count"] == 0
+
+        by_sku = {
+            o["source"]["source_sku"]: o
+            for o in client.get("/v1/offers", params={"source_platform": "vat_demo"}).json()
+        }
+
+        inc_no_rate = by_sku["INC-NO-RATE"]
+        assert inc_no_rate["price_vat_basis"] == "included_vat"
+        assert inc_no_rate["total_price"] == "185000"
+        assert inc_no_rate["unit_price"] is None
+        assert inc_no_rate["vat_rate"] is None
+        assert inc_no_rate["price_per_base_unit"] is None
+
+        inc_with_rate = by_sku["INC-WITH-RATE"]
+        assert inc_with_rate["price_vat_basis"] == "included_vat"
+        assert inc_with_rate["total_price"] == "108000"
+        assert inc_with_rate["unit_price"] == "100000"
+        assert inc_with_rate["vat_rate"] == 8
+
+        exc_no_rate = by_sku["EXC-NO-RATE"]
+        assert exc_no_rate["price_vat_basis"] == "excluded_vat"
+        assert exc_no_rate["unit_price"] == "100000"
+        assert exc_no_rate["total_price"] is None
+        assert exc_no_rate["vat_rate"] is None
+
+        exc_with_rate = by_sku["EXC-WITH-RATE"]
+        assert exc_with_rate["price_vat_basis"] == "excluded_vat"
+        assert exc_with_rate["unit_price"] == "100000"
+        assert exc_with_rate["total_price"] == "108000"
+
+        unk = by_sku["UNKNOWN-FLAG"]
+        assert unk["price_vat_basis"] == "unknown"
+        assert unk["unit_price"] is None
+        assert unk["total_price"] is None
+        assert unk["source"]["raw_price"] == "265200"
+        assert unk["price_updated_at"] is not None
+
+        no_p = by_sku["NO-PRICE"]
+        assert no_p["price_vat_basis"] == "no_price"
+        assert no_p["unit_price"] is None
+        assert no_p["total_price"] is None
+        assert no_p["price_updated_at"] is None
+
+        # Verify has_price filter includes included_vat (no rate) & unknown-VAT raw_price offers
+        assert len(client.get("/v1/offers", params={"source_platform": "vat_demo", "has_price": "true"}).json()) == 5
+        assert len(client.get("/v1/offers", params={"source_platform": "vat_demo", "has_price": "false"}).json()) == 1
+
+        # Verify GET /v1/offers/{id}/history serializes price_vat_basis cleanly via ORM property
+        for sku, expected_basis in (
+            ("INC-NO-RATE", "included_vat"),
+            ("EXC-NO-RATE", "excluded_vat"),
+            ("UNKNOWN-FLAG", "unknown"),
+            ("NO-PRICE", "no_price"),
+        ):
+            hist = client.get(f"/v1/offers/{by_sku[sku]['offer_id']}/history").json()
+            assert len(hist) == 1
+            assert hist[0]["price_vat_basis"] == expected_basis

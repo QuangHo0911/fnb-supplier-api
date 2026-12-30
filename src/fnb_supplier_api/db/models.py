@@ -21,7 +21,8 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from ..normalize import format_decimal
+from ..enums import PriceVatBasis
+from ..normalize import compute_price_vat_basis, format_decimal
 from .base import Base
 
 
@@ -289,6 +290,15 @@ class OfferPriceHistory(Base):
     recorded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utc_now)
 
     offer: Mapped[Offer] = relationship("Offer", back_populates="price_history")
+
+    @property
+    def price_vat_basis(self) -> PriceVatBasis:
+        return compute_price_vat_basis(
+            unit_price=self.unit_price,
+            total_price=self.total_price,
+            source_raw_price=self.source_raw_price,
+            source_price_includes_vat=self.source_price_includes_vat,
+        )
 
     __table_args__ = (
         CheckConstraint(

@@ -392,17 +392,9 @@ def evaluate_source_gate(
             )
         )
 
-    # HG-SRC-04: explicit VAT semantics & exact Decimal reconciliation (no integer rounding!).
-    if (unit_price is not None or source_raw_price is not None) and source_price_includes_vat is None:
-        violations.append(
-            GateViolation(
-                gate_id="HG-SRC-04",
-                reason_code="MISSING_SOURCE_VAT_FLAG",
-                field="source.price_includes_vat",
-                message="source.price_includes_vat must be true or false when a price is provided.",
-            )
-        )
-    elif unit_price is not None and source_price_includes_vat is True and source_raw_price is None:
+    # HG-SRC-04: VAT rate/status are good-to-have (optional). Keep audit checks when caller explicitly supplies
+    # an excl-VAT unit_price alongside a VAT-inclusive raw_price, and allow unknown VAT basis without blocking.
+    if unit_price is not None and source_price_includes_vat is True and source_raw_price is None:
         violations.append(
             GateViolation(
                 gate_id="HG-SRC-04",

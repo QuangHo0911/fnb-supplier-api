@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
-from sqlalchemy import select
+from sqlalchemy import and_, or_, select
 from sqlalchemy.orm import Session
 
 from ..db.models import Category, Offer, OfferPriceHistory, Supplier
@@ -58,9 +58,21 @@ def list_offers(
     if source_platform:
         stmt = stmt.where(Offer.source_platform == source_platform.lower())
     if has_price is True:
-        stmt = stmt.where(Offer.unit_price.is_not(None))
+        stmt = stmt.where(
+            or_(
+                Offer.unit_price.is_not(None),
+                Offer.total_price.is_not(None),
+                Offer.source_raw_price.is_not(None),
+            )
+        )
     elif has_price is False:
-        stmt = stmt.where(Offer.unit_price.is_(None))
+        stmt = stmt.where(
+            and_(
+                Offer.unit_price.is_(None),
+                Offer.total_price.is_(None),
+                Offer.source_raw_price.is_(None),
+            )
+        )
     if q and q.strip():
         norm_q = normalize_vietnamese_search_text(q)
         stmt = stmt.where(Offer.search_text.like(f"%{escape_like(norm_q)}%", escape="\\"))

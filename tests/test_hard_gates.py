@@ -173,7 +173,23 @@ def test_source_gate_rules_including_hg_src_05() -> None:
     assert res_ok.normalized_url == "https://example-supplier.vn/p/oil-1"
     assert res_ok.fetched_at_utc == NOW
 
-    # HG-SRC-04: cannot skip audit when price_includes_vat=True and raw_price=None
+    # HG-SRC-04: optional good-to-have VAT — missing price_includes_vat / vat_status when unit_price=None is ALLOWED!
+    res_unknown_vat = evaluate_source_gate(
+        source_type=SourceType.PUBLIC_WEB_API,
+        source_sku="OIL-2B",
+        url="https://example-supplier.vn/p/oil-2b",
+        api_endpoint=None,
+        unit_price=None,
+        vat_status=None,
+        vat_rate=None,
+        source_price_includes_vat=None,
+        source_raw_price=Decimal("59400"),
+        fetched_at=NOW,
+        http_status=200,
+    )
+    assert res_unknown_vat.violations == []
+
+    # HG-SRC-04: when caller explicitly supplies unit_price alongside VAT-inclusive raw_price, audit checks remain active.
     res_no_raw = evaluate_source_gate(
         source_type=SourceType.PUBLIC_WEB_API,
         source_sku="OIL-2",
@@ -188,6 +204,36 @@ def test_source_gate_rules_including_hg_src_05() -> None:
         http_status=200,
     )
     assert "MISSING_SOURCE_RAW_PRICE" in _reasons(res_no_raw.violations)
+
+    res_no_vat_rate = evaluate_source_gate(
+        source_type=SourceType.PUBLIC_WEB_API,
+        source_sku="OIL-2C",
+        url="https://example-supplier.vn/p/oil-2c",
+        api_endpoint=None,
+        unit_price=Decimal("55000"),
+        vat_status=None,
+        vat_rate=None,
+        source_price_includes_vat=True,
+        source_raw_price=Decimal("59400"),
+        fetched_at=NOW,
+        http_status=200,
+    )
+    assert "VAT_RECONCILIATION_IMPOSSIBLE" in _reasons(res_no_vat_rate.violations)
+
+    res_mismatch = evaluate_source_gate(
+        source_type=SourceType.PUBLIC_WEB_API,
+        source_sku="OIL-2D",
+        url="https://example-supplier.vn/p/oil-2d",
+        api_endpoint=None,
+        unit_price=Decimal("50000"),
+        vat_status=VatStatus.TAXABLE,
+        vat_rate=8,
+        source_price_includes_vat=True,
+        source_raw_price=Decimal("59400"),
+        fetched_at=NOW,
+        http_status=200,
+    )
+    assert "SOURCE_PRICE_MISMATCH" in _reasons(res_mismatch.violations)
 
     # HG-SRC-05: reject naive fetched_at & HTTP >= 400 error responses
     res_bad_src = evaluate_source_gate(

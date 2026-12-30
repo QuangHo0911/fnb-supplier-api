@@ -13,6 +13,7 @@ from .enums import (
     BrandStatus,
     CityCode,
     NetContentUnit,
+    PriceVatBasis,
     QuarantineStatus,
     ReviewStatus,
     SourceType,
@@ -443,9 +444,13 @@ class OfferOut(BaseModel):
     net_content_unit: NetContentUnit | None
     currency: str
     unit_price: MoneyOut
-    vat_status: VatStatus | None
-    vat_rate: int | None
+    vat_status: VatStatus | None = Field(default=None, description="Optional good-to-have VAT status.")
+    vat_rate: int | None = Field(default=None, description="Optional good-to-have VAT % rate (0, 5, 8, 10).")
     total_price: MoneyOut
+    price_vat_basis: PriceVatBasis = Field(
+        ...,
+        description="Whether price includes VAT ('included_vat'), excludes VAT ('excluded_vat'), is unknown ('unknown'), or has no price ('no_price').",
+    )
     price_per_base_unit: MoneyOut
     base_unit: str | None
     price_updated_at: datetime | None
@@ -465,9 +470,13 @@ class OfferPriceHistoryOut(BaseModel):
     net_content_value: float | None
     net_content_unit: NetContentUnit | None
     unit_price: MoneyOut
-    vat_status: VatStatus | None
-    vat_rate: int | None
+    vat_status: VatStatus | None = Field(default=None, description="Optional good-to-have VAT status.")
+    vat_rate: int | None = Field(default=None, description="Optional good-to-have VAT % rate (0, 5, 8, 10).")
     total_price: MoneyOut
+    price_vat_basis: PriceVatBasis = Field(
+        ...,
+        description="Whether price includes VAT ('included_vat'), excludes VAT ('excluded_vat'), is unknown ('unknown'), or has no price ('no_price').",
+    )
     price_per_base_unit: MoneyOut
     base_unit: str | None
     source_url: str | None

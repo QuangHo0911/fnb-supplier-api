@@ -25,6 +25,7 @@ from ..normalize import (
     NormalizationError,
     UrlValidationError,
     compute_price_per_base_unit,
+    compute_price_vat_basis,
     compute_source_key,
     compute_supplier_dedupe_key,
     compute_total_price,
@@ -93,6 +94,12 @@ def _ensure_utc(dt: datetime) -> datetime:
 
 
 def serialize_offer(offer: Offer) -> OfferOut:
+    price_vat_basis = compute_price_vat_basis(
+        unit_price=offer.unit_price,
+        total_price=offer.total_price,
+        source_raw_price=offer.source_raw_price,
+        source_price_includes_vat=offer.source_price_includes_vat,
+    )
     return OfferOut(
         offer_id=offer.offer_id,
         supplier_id=offer.supplier_id,
@@ -114,6 +121,7 @@ def serialize_offer(offer: Offer) -> OfferOut:
         vat_status=offer.vat_status,
         vat_rate=offer.vat_rate,
         total_price=offer.total_price,
+        price_vat_basis=price_vat_basis,
         price_per_base_unit=offer.price_per_base_unit,
         base_unit=offer.base_unit,
         price_updated_at=offer.price_updated_at,
@@ -386,41 +394,49 @@ def _evaluate_and_prepare(
     allow_create_mapping: bool,
 ) -> _PreparedOffer:
     effective_unit_price = item.unit_price
+    effective_total_price: Decimal | None = None
     extra_violations: list[GateViolation] = []
 
-    if (
-        effective_unit_price is None
-        and item.source.raw_price is not None
-        and item.source.price_includes_vat is not None
-    ):
-        try:
-            derived = derive_unit_price_excl_vat(
-                item.source.raw_price,
-                item.source.price_includes_vat,
-                item.vat_status,
-                item.vat_rate,
-            )
-        except NormalizationError as exc:
-            extra_violations.append(
-                GateViolation(
-                    gate_id="HG-SRC-04",
-                    reason_code="INVALID_PRICE_OR_VAT",
-                    field="source.raw_price",
-                    message=str(exc),
+    if effective_unit_price is None and item.source.raw_price is not None:
+        if item.source.price_includes_vat is True:
+            # Final VAT-inclusive price is KNOWN even when vat_rate is absent (good-to-have!).
+            effective_total_price = item.source.raw_price
+            if item.vat_status is not None:
+                try:
+                    effective_unit_price = derive_unit_price_excl_vat(
+                        item.source.raw_price,
+                        True,
+                        item.vat_status,
+                        item.vat_rate,
+                    )
+                except NormalizationError as exc:
+                    extra_violations.append(
+                        GateViolation(
+                            gate_id="HG-SRC-04",
+                            reason_code="INVALID_PRICE_OR_VAT",
+                            field="source.raw_price",
+                            message=str(exc),
+                        )
+                    )
+        elif item.source.price_includes_vat is False:
+            try:
+                effective_unit_price = derive_unit_price_excl_vat(
+                    item.source.raw_price,
+                    False,
+                    item.vat_status,
+                    item.vat_rate,
                 )
-            )
-            derived = None
-        if derived is None and not extra_violations:
-            extra_violations.append(
-                GateViolation(
-                    gate_id="HG-SRC-04",
-                    reason_code="VAT_RECONCILIATION_IMPOSSIBLE",
-                    field="vat_status",
-                    message="Cannot derive unit_price from VAT-inclusive source.raw_price without vat_status/vat_rate.",
+            except NormalizationError as exc:
+                extra_violations.append(
+                    GateViolation(
+                        gate_id="HG-SRC-04",
+                        reason_code="INVALID_PRICE_OR_VAT",
+                        field="source.raw_price",
+                        message=str(exc),
+                    )
                 )
-            )
-        else:
-            effective_unit_price = derived
+        # When price_includes_vat is None ("unknown"): leave both unit_price and total_price None,
+        # preserving source.raw_price so downstream consumers know VAT inclusion is unknown.
 
     src_result = evaluate_source_gate(
         source_type=item.source.source_type,
@@ -482,7 +498,11 @@ def _evaluate_and_prepare(
 
     assert src_result.source_key is not None
     assert src_result.fetched_at_utc is not None
-    total_price = compute_total_price(effective_unit_price, item.vat_status, item.vat_rate)
+    total_price = (
+        effective_total_price
+        if effective_total_price is not None
+        else compute_total_price(effective_unit_price, item.vat_status, item.vat_rate)
+    )
     price_per_base_unit, base_unit = compute_price_per_base_unit(
         effective_unit_price, item.unit, item.net_content_value, item.net_content_unit
     )
@@ -585,7 +605,11 @@ def _upsert_offer(
             total_price=prep.total_price,
             price_per_base_unit=prep.price_per_base_unit,
             base_unit=prep.base_unit,
-            price_updated_at=prep.fetched_at_utc if prep.unit_price is not None else None,
+            price_updated_at=(
+                prep.fetched_at_utc
+                if any(x is not None for x in (prep.unit_price, prep.total_price, item.source.raw_price))
+                else None
+            ),
             origin_country=item.origin_country,
             origin_region=item.origin_region,
             source_platform=item.source.platform,
@@ -695,7 +719,8 @@ def _upsert_offer(
     existing.price_per_base_unit = prep.price_per_base_unit
     existing.base_unit = prep.base_unit
     # M-16 FIX: clear price_updated_at on priced->null; do NOT bump on URL-only changes.
-    if prep.unit_price is None:
+    has_any_price = any(x is not None for x in (prep.unit_price, prep.total_price, item.source.raw_price))
+    if not has_any_price:
         existing.price_updated_at = None
     elif price_changed:
         existing.price_updated_at = prep.fetched_at_utc

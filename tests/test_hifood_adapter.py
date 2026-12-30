@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from decimal import Decimal
 from pathlib import Path
 
 import httpx
@@ -118,12 +119,18 @@ def test_hifood_adapter_variants_zero_fabrication_and_idempotent(tmp_path: Path)
     with create_session_factory(engine)() as session:
         seed_starter_categories(session)
         r1 = ingest_batch(session, [rows[0], p_zero])
-        assert r1.accepted_count == 1 and r1.quarantined_count == 1
-        assert session.scalar(select(func.count(Offer.offer_id))) == 1
-        assert session.scalar(select(func.count(OfferPriceHistory.id))) == 1
+        assert r1.accepted_count == 2 and r1.quarantined_count == 0
+        assert session.scalar(select(func.count(Offer.offer_id))) == 2
+        assert session.scalar(select(func.count(OfferPriceHistory.id))) == 2
+        r0_offer = session.scalar(select(Offer).where(Offer.source_sku == "HF-36722582-122743310"))
+        assert r0_offer is not None
+        assert r0_offer.unit_price is None
+        assert r0_offer.total_price is None
+        assert r0_offer.source_raw_price == Decimal("245000")
+        assert r0_offer.source_price_includes_vat is None
         r2 = ingest_batch(session, [p_zero])
         assert r2.updated_count == 1
-        assert session.scalar(select(func.count(OfferPriceHistory.id))) == 1
+        assert session.scalar(select(func.count(OfferPriceHistory.id))) == 2
     engine.dispose()
 
 
