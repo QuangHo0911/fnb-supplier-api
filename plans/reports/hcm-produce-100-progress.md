@@ -47,7 +47,7 @@
 | 38 | `roots.vn` | `roots` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `queued` | - | - | - |
 | 39 | `kieufarm.vn` | `kieufarm` | Nấm tươi & đặc sản chuyên biệt | Haravan/Sapo JSON API | `queued` | - | - | - |
 | 40 | `lysonfarm.com` | `lysonfarm` | Nấm tươi & đặc sản chuyên biệt | WooCommerce Store API (JSON) | `queued` | - | - | - |
-| 41 | `nambonmua.com` | `nambonmua` | Nấm tươi & đặc sản chuyên biệt | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 41 | `nambonmua.com` | `nambonmua` | Nấm tươi & đặc sản chuyên biệt | Haravan/Sapo JSON API | `done` | 135 / 100 / 10 / 25 | C1/C2/C3 `PASS_WITH_FLAGS` | committed (see `git log`) |
 | 42 | `namphugia.vn` | `namphugia` | Nấm tươi & đặc sản chuyên biệt | Haravan/Sapo JSON API | `queued` | - | - | - |
 | 43 | `namxanh.vn` | `namxanh` | Nấm tươi & đặc sản chuyên biệt | WooCommerce Store API (JSON) | `queued` | - | - | - |
 | 44 | `traicaydonglanh.com` | `traicaydonglanh` | Nấm tươi & đặc sản chuyên biệt | WooCommerce Store API (JSON) | `queued` | - | - | - |
@@ -63,7 +63,7 @@
 | 54 | `hoa88.com` | `hoa88` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
 | 55 | `jodi.vn` | `jodi` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `queued` | - | - | - |
 | 56 | `kleverfruits.com.vn` | `kleverfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `queued` | - | - | - |
-| 57 | `lafruit.com.vn` | `lafruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `done` | 131 / 123 / 8 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | committed (see `git log`) |
+| 57 | `lafruit.com.vn` | `lafruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `done` | 131 / 123 / 8 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | `92bad51` |
 | 58 | `lesfruitmart.vn` | `lesfruitmart` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
 | 59 | `likefruit.com.vn` | `likefruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `queued` | - | - | - |
 | 60 | `morningfruit.com.vn` | `morningfruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `queued` | - | - | - |

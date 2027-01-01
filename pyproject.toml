@@ -60,6 +60,7 @@ fnb-refresh-dalatgapstore = "fnb_supplier_api.scripts.refresh_dalatgapstore:main
 fnb-refresh-fsf = "fnb_supplier_api.scripts.refresh_fsf:main"
 fnb-refresh-yuthfarmandfoods = "fnb_supplier_api.scripts.refresh_yuthfarmandfoods:main"
 fnb-refresh-lafruit = "fnb_supplier_api.scripts.refresh_lafruit:main"
+fnb-refresh-nambonmua = "fnb_supplier_api.scripts.refresh_nambonmua:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
