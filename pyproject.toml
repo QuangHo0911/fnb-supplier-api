@@ -85,6 +85,7 @@ fnb-refresh-likefruit = "fnb_supplier_api.scripts.refresh_likefruit:main"
 fnb-refresh-traicaynhapkhausg = "fnb_supplier_api.scripts.refresh_traicaynhapkhausg:main"
 fnb-refresh-anfruits = "fnb_supplier_api.scripts.refresh_anfruits:main"
 fnb-refresh-jodi = "fnb_supplier_api.scripts.refresh_jodi:main"
+fnb-refresh-organicmart = "fnb_supplier_api.scripts.refresh_organicmart:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
