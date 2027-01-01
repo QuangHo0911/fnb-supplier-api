@@ -1,0 +1,109 @@
+# Handoff Progress Ledger — 100 HCM Produce Suppliers
+
+- **Baseline commit:** `3f4690f`
+- **Source list:** `/Users/apple/Artifacts/fnb-supplier-api/hcm_100_produce_suppliers.json`
+- **Total suppliers:** 100 (`2` already done: `kamereo`, `organica` · `98` queued)
+- **Disk free at start:** `9.2Gi`
+
+| # | Domain | Slug | Nhóm | Access | Status | Raw / Off / Pend / Disc | Checkers (C1/C2/C3) | Commit / Note |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `kamereo.vn` | `kamereo` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | GraphQL (đã nạp master.db) | `done_baseline` | master.db (HCM: 2444) | baseline | `9861be7` |
+| 2 | `thucphamtantai.com` | `thucphamtantai` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 3 | `hungthinhfood.com` | `hungthinhfood` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (web công khai) | `queued` | - | - | - |
+| 4 | `phanphoithucpham.com.vn` | `phanphoithucpham` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (web công khai) | `queued` | - | - | - |
+| 5 | `tdgmart.com` | `tdgmart` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (web công khai) | `queued` | - | - | - |
+| 6 | `thucphamnhanh.com` | `thucphamnhanh` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (web công khai) | `queued` | - | - | - |
+| 7 | `chomienque.com` | `chomienque` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 8 | `chosachaloha.vn` | `chosachaloha` | Rau củ & nông sản sạch / Đà Lạt | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 9 | `dacsandalat.com.vn` | `dacsandalat` | Rau củ & nông sản sạch / Đà Lạt | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 10 | `dalafood.vn` | `dalafood` | Rau củ & nông sản sạch / Đà Lạt | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 11 | `dalatgapstore.com` | `dalatgapstore` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 12 | `fsf.com.vn` | `fsf` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 13 | `langbiangfarm.com.vn` | `langbiangfarm` | Rau củ & nông sản sạch / Đà Lạt | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 14 | `nongsandungha.com` | `nongsandungha` | Rau củ & nông sản sạch / Đà Lạt | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 15 | `organica.vn` | `organica` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `done_baseline` | 242 / 227 / 3 / 12 | baseline | `5495fe1` |
+| 16 | `organicfood.vn` | `organicfood` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 17 | `organicmart.com.vn` | `organicmart` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 18 | `raucuqua24h.com` | `raucuqua24h` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 19 | `rautuoi247.vn` | `rautuoi247` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 20 | `thefarmhouse.vn` | `thefarmhouse` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 21 | `vuonnhatrinh.com` | `vuonnhatrinh` | Rau củ & nông sản sạch / Đà Lạt | WooCommerce Store API (JSON) | `done` | 7 / 3 / 4 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | pending commit |
+| 22 | `chohuuco.vn` | `chohuuco` | Rau củ & nông sản sạch / Đà Lạt | HTML (web công khai) | `queued` | - | - | - |
+| 23 | `dalatfarm.net` | `dalatfarm` | Rau củ & nông sản sạch / Đà Lạt | HTML (web công khai) | `queued` | - | - | - |
+| 24 | `docmofarm.com` | `docmofarm` | Rau củ & nông sản sạch / Đà Lạt | HTML (web công khai) | `queued` | - | - | - |
+| 25 | `nongsansachphuongnam.com` | `nongsansachphuongnam` | Rau củ & nông sản sạch / Đà Lạt | HTML (web công khai) | `queued` | - | - | - |
+| 26 | `orfarm.com.vn` | `orfarm` | Rau củ & nông sản sạch / Đà Lạt | HTML (web công khai) | `queued` | - | - | - |
+| 27 | `3sach.vn` | `3sach` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 28 | `farmersmarket.vn` | `farmersmarket` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 29 | `homefarm.vn` | `homefarm` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 30 | `mekonggourmet.com` | `mekonggourmet` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 31 | `namanmarket.com` | `namanmarket` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 32 | `sibamart.vn` | `sibamart` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 33 | `bachhoaxanh.com` | `bachhoaxanh` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `queued` | - | - | - |
+| 34 | `cooponline.vn` | `cooponline` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `queued` | - | - | - |
+| 35 | `emartmall.com.vn` | `emartmall` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `queued` | - | - | - |
+| 36 | `foodmap.asia` | `foodmap` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `queued` | - | - | - |
+| 37 | `kingfoodmart.com` | `kingfoodmart` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `queued` | - | - | - |
+| 38 | `roots.vn` | `roots` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `queued` | - | - | - |
+| 39 | `kieufarm.vn` | `kieufarm` | Nấm tươi & đặc sản chuyên biệt | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 40 | `lysonfarm.com` | `lysonfarm` | Nấm tươi & đặc sản chuyên biệt | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 41 | `nambonmua.com` | `nambonmua` | Nấm tươi & đặc sản chuyên biệt | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 42 | `namphugia.vn` | `namphugia` | Nấm tươi & đặc sản chuyên biệt | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 43 | `namxanh.vn` | `namxanh` | Nấm tươi & đặc sản chuyên biệt | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 44 | `traicaydonglanh.com` | `traicaydonglanh` | Nấm tươi & đặc sản chuyên biệt | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 45 | `yuthfarmandfoods.com` | `yuthfarmandfoods` | Nấm tươi & đặc sản chuyên biệt | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 46 | `lysonfoods.com` | `lysonfoods` | Nấm tươi & đặc sản chuyên biệt | HTML (web công khai) | `queued` | - | - | - |
+| 47 | `meronfarm.vn` | `meronfarm` | Nấm tươi & đặc sản chuyên biệt | HTML (web công khai) | `queued` | - | - | - |
+| 48 | `nongsanbaolam.vn` | `nongsanbaolam` | Nấm tươi & đặc sản chuyên biệt | HTML (web công khai) | `queued` | - | - | - |
+| 49 | `anfruits.vn` | `anfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 50 | `casana.vn` | `casana` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 51 | `giotraicayquatang.com` | `giotraicayquatang` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 52 | `giotraicaytphcm.com` | `giotraicaytphcm` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 53 | `gofresh.vn` | `gofresh` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 54 | `hoa88.com` | `hoa88` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 55 | `jodi.vn` | `jodi` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 56 | `kleverfruits.com.vn` | `kleverfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 57 | `lafruit.com.vn` | `lafruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 58 | `lesfruitmart.vn` | `lesfruitmart` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 59 | `likefruit.com.vn` | `likefruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 60 | `morningfruit.com.vn` | `morningfruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 61 | `phucfresh.vn` | `phucfresh` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 62 | `phuclocphatfruits.com` | `phuclocphatfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 63 | `sunrisefruits.vn` | `sunrisefruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 64 | `tamfruit.vn` | `tamfruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 65 | `tfruit.com.vn` | `tfruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 66 | `thegioitraicay.net` | `thegioitraicay` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 67 | `thflowers.vn` | `thflowers` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 68 | `traicay187.com` | `traicay187` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 69 | `traicayhaiminh.vn` | `traicayhaiminh` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 70 | `traicaynhapkhausg.com` | `traicaynhapkhausg` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 71 | `traicayxanh.vn` | `traicayxanh` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 72 | `veemart.vn` | `veemart` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 73 | `vinfruits.com` | `vinfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 74 | `vitaminhouse.vn` | `vitaminhouse` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 75 | `vuatraicaynhapkhau.com` | `vuatraicaynhapkhau` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 76 | `360fruit.vn` | `360fruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 77 | `chuyensitraicay.com` | `chuyensitraicay` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 78 | `dt-pro.vn` | `dtpro` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 79 | `efruit.vn` | `efruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 80 | `floli.vn` | `floli` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 81 | `fruitstt.vn` | `fruitstt` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 82 | `gioquatraicaygiatot.com` | `gioquatraicaygiatot` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 83 | `gioquatraicayhcm.com` | `gioquatraicayhcm` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 84 | `giotraicaynhapkhau.vn` | `giotraicaynhapkhau` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 85 | `grandmarket.vn` | `grandmarket` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 86 | `greenspacepht.com` | `greenspacepht` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 87 | `happyfruits.vn` | `happyfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 88 | `kingfruit.net` | `kingfruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 89 | `lovelyfruits.vn` | `lovelyfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 90 | `minhphuongfruit.com` | `minhphuongfruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 91 | `phuongnhifruit.vn` | `phuongnhifruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 92 | `traicay130.vn` | `traicay130` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 93 | `traicay4u.vn` | `traicay4u` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 94 | `traicayhoabien.com` | `traicayhoabien` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 95 | `traicayhuybao.com` | `traicayhuybao` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 96 | `traicaynhapkhauhcm.com` | `traicaynhapkhauhcm` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 97 | `traicaysach7fruit.com` | `traicaysach7fruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 98 | `traicaytonyteo.com` | `traicaytonyteo` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 99 | `tu-farm.com` | `tufarm` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 100 | `vuatraicaysi.com` | `vuatraicaysi` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
