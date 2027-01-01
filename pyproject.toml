@@ -80,6 +80,7 @@ fnb-refresh-traicayxanh = "fnb_supplier_api.scripts.refresh_traicayxanh:main"
 fnb-refresh-thegioitraicay = "fnb_supplier_api.scripts.refresh_thegioitraicay:main"
 fnb-refresh-chomienque = "fnb_supplier_api.scripts.refresh_chomienque:main"
 fnb-refresh-lesfruitmart = "fnb_supplier_api.scripts.refresh_lesfruitmart:main"
+fnb-refresh-gofresh = "fnb_supplier_api.scripts.refresh_gofresh:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
