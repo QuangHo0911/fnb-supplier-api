@@ -17,7 +17,7 @@
 | 8 | `chosachaloha.vn` | `chosachaloha` | Rau củ & nông sản sạch / Đà Lạt | WooCommerce Store API (JSON) | `queued` | - | - | - |
 | 9 | `dacsandalat.com.vn` | `dacsandalat` | Rau củ & nông sản sạch / Đà Lạt | WooCommerce Store API (JSON) | `queued` | - | - | - |
 | 10 | `dalafood.vn` | `dalafood` | Rau củ & nông sản sạch / Đà Lạt | WooCommerce Store API (JSON) | `done` | 142 / 140 / 1 / 1 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | `ad6134e` |
-| 11 | `dalatgapstore.com` | `dalatgapstore` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 11 | `dalatgapstore.com` | `dalatgapstore` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `done` | 150 / 139 / 11 / 0 | C1 FAIL->fixed R2 / C2/C3 `PASS_WITH_FLAGS` | committed (see `git log`) |
 | 12 | `fsf.com.vn` | `fsf` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `queued` | - | - | - |
 | 13 | `langbiangfarm.com.vn` | `langbiangfarm` | Rau củ & nông sản sạch / Đà Lạt | WooCommerce Store API (JSON) | `done` | 28 / 24 / 1 / 3 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | `bf42f26` |
 | 14 | `nongsandungha.com` | `nongsandungha` | Rau củ & nông sản sạch / Đà Lạt | WooCommerce Store API (JSON) | `queued` | - | - | - |
@@ -25,7 +25,7 @@
 | 16 | `organicfood.vn` | `organicfood` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `queued` | - | - | - |
 | 17 | `organicmart.com.vn` | `organicmart` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `queued` | - | - | - |
 | 18 | `raucuqua24h.com` | `raucuqua24h` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `queued` | - | - | - |
-| 19 | `rautuoi247.vn` | `rautuoi247` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `done` | 69 / 68 / 1 / 0 | C1 FAIL->fixed R2 / C2/C3 `PASS_WITH_FLAGS` | pending commit |
+| 19 | `rautuoi247.vn` | `rautuoi247` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `done` | 69 / 68 / 1 / 0 | C1 FAIL->fixed R2 / C2/C3 `PASS_WITH_FLAGS` | `f2ec399` |
 | 20 | `thefarmhouse.vn` | `thefarmhouse` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `queued` | - | - | - |
 | 21 | `vuonnhatrinh.com` | `vuonnhatrinh` | Rau củ & nông sản sạch / Đà Lạt | WooCommerce Store API (JSON) | `done` | 7 / 3 / 4 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | `5f72e91` |
 | 22 | `chohuuco.vn` | `chohuuco` | Rau củ & nông sản sạch / Đà Lạt | HTML (web công khai) | `queued` | - | - | - |
