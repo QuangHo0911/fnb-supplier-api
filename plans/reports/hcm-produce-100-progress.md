@@ -49,14 +49,14 @@
 | 40 | `lysonfarm.com` | `lysonfarm` | Nấm tươi & đặc sản chuyên biệt | WooCommerce Store API (JSON) | `queued` | - | - | - |
 | 41 | `nambonmua.com` | `nambonmua` | Nấm tươi & đặc sản chuyên biệt | Haravan/Sapo JSON API | `done` | 135 / 100 / 10 / 25 | C1/C2/C3 `PASS_WITH_FLAGS` | `943770a` |
 | 42 | `namphugia.vn` | `namphugia` | Nấm tươi & đặc sản chuyên biệt | Haravan/Sapo JSON API | `queued` | - | - | - |
-| 43 | `namxanh.vn` | `namxanh` | Nấm tươi & đặc sản chuyên biệt | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 43 | `namxanh.vn` | `namxanh` | Nấm tươi & đặc sản chuyên biệt | WooCommerce Store API (JSON) | `done` | 250 / 240 / 0 / 10 | C1 FAIL->fixed R2 / C2/C3 `PASS_WITH_FLAGS` | committed (see `git log`) |
 | 44 | `traicaydonglanh.com` | `traicaydonglanh` | Nấm tươi & đặc sản chuyên biệt | WooCommerce Store API (JSON) | `done` | 12 / 12 / 0 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | `79e4177` |
 | 45 | `yuthfarmandfoods.com` | `yuthfarmandfoods` | Nấm tươi & đặc sản chuyên biệt | Haravan/Sapo JSON API | `done` | 567 / 538 / 0 / 29 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | `e1e7838` |
 | 46 | `lysonfoods.com` | `lysonfoods` | Nấm tươi & đặc sản chuyên biệt | HTML (web công khai) | `queued` | - | - | - |
 | 47 | `meronfarm.vn` | `meronfarm` | Nấm tươi & đặc sản chuyên biệt | HTML (web công khai) | `queued` | - | - | - |
 | 48 | `nongsanbaolam.vn` | `nongsanbaolam` | Nấm tươi & đặc sản chuyên biệt | HTML (web công khai) | `queued` | - | - | - |
 | 49 | `anfruits.vn` | `anfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
-| 50 | `casana.vn` | `casana` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 12 / 12 / 0 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` | committed (see `git log`) |
+| 50 | `casana.vn` | `casana` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 12 / 12 / 0 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` | `4a50623` |
 | 51 | `giotraicayquatang.com` | `giotraicayquatang` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
 | 52 | `giotraicaytphcm.com` | `giotraicaytphcm` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
 | 53 | `gofresh.vn` | `gofresh` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
