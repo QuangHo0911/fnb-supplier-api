@@ -89,6 +89,7 @@ fnb-refresh-organicmart = "fnb_supplier_api.scripts.refresh_organicmart:main"
 fnb-refresh-veemart = "fnb_supplier_api.scripts.refresh_veemart:main"
 fnb-refresh-raucuqua24h = "fnb_supplier_api.scripts.refresh_raucuqua24h:main"
 fnb-refresh-tamfruit = "fnb_supplier_api.scripts.refresh_tamfruit:main"
+fnb-refresh-tfruit = "fnb_supplier_api.scripts.refresh_tfruit:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
