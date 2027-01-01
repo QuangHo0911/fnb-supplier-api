@@ -1,0 +1,86 @@
+/* Sổ Giá F&B — Design Tokens (Light Operate Ledger, vn-design-system-ux compliant) */
+
+:root {
+  /* Color palette — warm stone paper + crisp white sheets + market emerald */
+  --bg-canvas: #f6f5f1;
+  --bg-surface: #ffffff;
+  --bg-subtle: #efeee8;
+  --bg-hover: #f3f2ec;
+  --bg-selected: #eaf4ef;
+
+  --border: #e2e0d8;
+  --border-strong: #c8c5b9;
+
+  --ink-primary: #181a19;
+  --ink-secondary: #434845;
+  --ink-muted: #5e6560; /* WCAG AA >= 4.5:1 on #ffffff and #f6f5f1 */
+
+  --brand: #0f6e4e;
+  --brand-hover: #0a553c;
+  --brand-tint: #eaf4ef;
+  --brand-border: #b6d8c9;
+
+  /* Semantic VAT & verification status tokens */
+  --vat-excl-fg: #0b5a3f;
+  --vat-excl-bg: #e7f5ef;
+  --vat-excl-border: #b2dccb;
+
+  --vat-incl-fg: #1d4ed8;
+  --vat-incl-bg: #eff6ff;
+  --vat-incl-border: #bfdbfe;
+
+  --vat-unk-fg: #92400e;
+  --vat-unk-bg: #fef3c7;
+  --vat-unk-border: #f3cf80;
+
+  --vat-none-fg: #4b5563;
+  --vat-none-bg: #f1f2f0;
+  --vat-none-border: #d5d7d3;
+
+  --danger-fg: #b42318;
+  --danger-bg: #fef3f2;
+  --danger-border: #fecdca;
+
+  /* Typography — local bundled Be Vietnam Pro (latin + vietnamese, zero CDN) */
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Vietnamese mandatory leading floors (UX006) */
+  --lh-display: 1.22;
+  --lh-heading: 1.28;
+  --lh-body: 1.55;
+  --lh-control: 1.28;
+
+  /* Spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radii */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-pill: 999px;
+
+  /* Shadows (minimal — hairline borders carry hierarchy) */
+  --shadow-sm: 0 1px 2px rgba(24, 26, 25, 0.05);
+  --shadow-drawer: -8px 0 32px rgba(24, 26, 25, 0.12);
+  --shadow-sheet: 0 -8px 32px rgba(24, 26, 25, 0.14);
+
+  /* Layout metrics */
+  --header-h-mobile: 56px;
+  --header-h-desktop: 60px;
+  --bottom-nav-h: 64px;
+  --container-max: 1380px;
+  --drawer-w: 460px;
+  --z-sticky: 20;
+  --z-nav: 30;
+  --z-backdrop: 50;
+  --z-drawer: 60;
+  --z-toast: 80;
+}

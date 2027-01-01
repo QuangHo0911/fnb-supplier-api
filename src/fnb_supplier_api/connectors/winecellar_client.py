@@ -5,6 +5,8 @@ from typing import Any
 
 import httpx
 
+from .obscura_fallback import ObscuraFallbackError, ObscuraFetcher, should_trigger_obscura_fallback
+
 DEFAULT_BASE_URL = "https://winecellar.vn"
 DEFAULT_USER_AGENT = "Mozilla/5.0 (compatible; FnBSupplierBot/1.0)"
 
@@ -35,12 +37,16 @@ class WinecellarClient:
         timeout_sec: float = 30.0,
         max_retries: int = 3,
         transport: httpx.BaseTransport | None = None,
+        obscura_fetcher: ObscuraFetcher | None = None,
+        use_obscura: bool = False,
     ) -> None:
         if delay_sec < 0:
             raise ValueError("delay_sec must be >= 0")
         self.base_url = base_url.rstrip("/")
         self.delay_sec = delay_sec
         self.max_retries = max_retries
+        self.obscura_fetcher = obscura_fetcher
+        self.use_obscura = use_obscura
         self._last_request_at = 0.0
         self._client = httpx.Client(
             timeout=timeout_sec,
@@ -65,8 +71,43 @@ class WinecellarClient:
         if elapsed < self.delay_sec:
             time.sleep(self.delay_sec - elapsed)
 
+    def _parse_page_response(
+        self,
+        url: str,
+        page: int,
+        data: Any,
+        headers: dict[str, str] | httpx.Headers,
+    ) -> tuple[int, int, list[dict[str, Any]]]:
+        if not isinstance(data, list):
+            raise WinecellarAPIError(f"Unexpected payload shape from {url}?page={page}")
+        raw_tot = headers.get("X-WP-Total") or headers.get("x-wp-total")
+        raw_tp = headers.get("X-WP-TotalPages") or headers.get("x-wp-totalpages")
+        if raw_tot is None:
+            raise WinecellarAPIError(f"Missing X-WP-Total header from {url}?page={page}")
+        return int(raw_tot), int(raw_tp or 1), data
+
+    def _fetch_page_via_obscura(self, url: str, page: int, per_page: int) -> tuple[int, int, list[dict[str, Any]]]:
+        if self.obscura_fetcher is None:
+            raise WinecellarAPIError("obscura_fetcher is not configured")
+        try:
+            fb_resp = self.obscura_fetcher.fetch(url, params={"per_page": per_page, "page": page})
+        except ObscuraFallbackError as exc:
+            raise WinecellarAPIError(f"Obscura fallback failed for {url}?page={page}: {exc}") from exc
+        if fb_resp.status_code != 200:
+            raise WinecellarAPIError(f"HTTP {fb_resp.status_code} via Obscura fetching {url}?page={page}")
+        try:
+            data = fb_resp.json()
+        except ObscuraFallbackError as exc:
+            raise WinecellarAPIError(f"Invalid JSON via Obscura from {url}?page={page}: {exc}") from exc
+        return self._parse_page_response(url, page, data, fb_resp.headers)
+
     def _get_page(self, page: int, per_page: int = 100) -> tuple[int, int, list[dict[str, Any]]]:
         url = f"{self.base_url}/wp-json/wc/store/v1/products"
+        if self.use_obscura:
+            self._throttle()
+            result = self._fetch_page_via_obscura(url, page, per_page)
+            self._last_request_at = time.monotonic()
+            return result
         last_err: Exception | None = None
         for attempt in range(1, self.max_retries + 1):
             self._throttle()
@@ -77,6 +118,9 @@ class WinecellarClient:
                 last_err = exc
                 time.sleep(min(2.0 * attempt, 5.0))
                 continue
+            content_type = resp.headers.get("content-type", "")
+            if self.obscura_fetcher is not None and should_trigger_obscura_fallback(resp.status_code, content_type):
+                return self._fetch_page_via_obscura(url, page, per_page)
             if resp.status_code != 200:
                 if resp.status_code in (429, 500, 502, 503, 504) and attempt < self.max_retries:
                     time.sleep(min(2.0 * attempt, 5.0))
@@ -86,13 +130,7 @@ class WinecellarClient:
                 data = resp.json()
             except ValueError as exc:
                 raise WinecellarAPIError(f"Invalid JSON from {url}?page={page}: {exc}") from exc
-            if not isinstance(data, list):
-                raise WinecellarAPIError(f"Unexpected payload shape from {url}?page={page}")
-            raw_tot = resp.headers.get("X-WP-Total") or resp.headers.get("x-wp-total")
-            raw_tp = resp.headers.get("X-WP-TotalPages") or resp.headers.get("x-wp-totalpages")
-            if raw_tot is None:
-                raise WinecellarAPIError(f"Missing X-WP-Total header from {url}?page={page}")
-            return int(raw_tot), int(raw_tp or 1), data
+            return self._parse_page_response(url, page, data, resp.headers)
         raise WinecellarAPIError(f"Failed fetching {url}?page={page}: {last_err}")
 
     def fetch_all_products(self, *, limit: int | None = None) -> tuple[int, list[dict[str, Any]]]:

@@ -124,7 +124,7 @@ def serialize_offer(offer: Offer) -> OfferOut:
         price_vat_basis=price_vat_basis,
         price_per_base_unit=offer.price_per_base_unit,
         base_unit=offer.base_unit,
-        price_updated_at=offer.price_updated_at,
+        price_updated_at=_ensure_utc(offer.price_updated_at) if offer.price_updated_at is not None else None,
         origin_country=offer.origin_country,
         origin_region=offer.origin_region,
         source=OfferSourceOut(

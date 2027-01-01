@@ -10,6 +10,7 @@ from typing import Any
 import httpx
 
 from ..adapters.winecellar_adapter import WinecellarAdapter
+from ..connectors.obscura_fallback import DEFAULT_OBSCURA_CDP_URL, ObscuraFetcher
 from ..connectors.winecellar_client import WinecellarAPIError, WinecellarClient, normalize_region_code
 from ..db import Base, create_db_engine, create_session_factory, seed_starter_categories
 from ..services import ingest_batch
@@ -25,6 +26,12 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--limit", type=int, default=None, help="Max products to fetch per run (>= 1).")
     p.add_argument("--delay-sec", type=float, default=0.55, help="Minimum delay between HTTP requests (>= 0).")
     p.add_argument("--raw-out", default=None, help="Optional path to save raw JSON snapshot.")
+    p.add_argument("--use-obscura", action="store_true", help="Fetch pages directly via Obscura CDP.")
+    p.add_argument(
+        "--obscura-cdp-url",
+        default=DEFAULT_OBSCURA_CDP_URL,
+        help="Obscura CDP endpoint URL (default: OBSCURA_CDP_URL or http://127.0.0.1:9222).",
+    )
     return p.parse_args(argv)
 
 
@@ -51,8 +58,13 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     fetched_at = datetime.now(UTC)
+    obscura_fetcher = ObscuraFetcher(cdp_url=args.obscura_cdp_url) if args.use_obscura else None
     try:
-        with WinecellarClient(delay_sec=args.delay_sec) as client:
+        with WinecellarClient(
+            delay_sec=args.delay_sec,
+            obscura_fetcher=obscura_fetcher,
+            use_obscura=args.use_obscura,
+        ) as client:
             total, items = client.fetch_all_products(limit=args.limit)
             print(f"[winecellar] fetched={len(items)} / totalResults={total} for regions={regions}")
     except WinecellarAPIError as exc:

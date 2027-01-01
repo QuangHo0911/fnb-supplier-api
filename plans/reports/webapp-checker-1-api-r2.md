@@ -1,0 +1,12 @@
+# Checker 1 Report R2 — API & Data Integrity (`run_webapp_20261231`)
+- Subagent ID: `13ab7678-5189-4bc5-a3ed-469bd4440821`
+- Verdict: **`PASS (bounded)`**
+- All Round 1 defects `D1..D7` verified FIXED on live `:8010`, `master.db?mode=ro`, and Node `v24.14.0`:
+  - `D1` UTC `Z` + GMT+7 `30/12/2026 03:00` exact across 5 offers + history + summary
+  - `D2` Decimal `61000` exact (no `-0.0001` drift)
+  - `D3` `ambiguous_vat` ranks ahead of `no_price` (`status_rank=2` vs `5`)
+  - `D4` CSV separates `unit_price`, `total_price`, `raw_price`, `vat_rate`, `compared_basis`
+  - `D5` Derived `excluded_vat` branch explicit
+  - `D6` `>4dp` rounds half-up instead of truncating
+  - `D7` Hardcoded port `8000` removed from `api.ts`
+- Counts verified exact: `35,993` offers / `43` suppliers / `47` categories / `27` domains; KPI invariant `2+2+1+1 == 6`.

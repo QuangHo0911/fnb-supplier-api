@@ -52,7 +52,7 @@ Tài liệu này là **hợp đồng bắt buộc** khi thêm bất kỳ nhà cu
 1. Chạy `uv run pytest -v` (bao gồm [test_mapping_guards.py](file:///Users/apple/Products/fnb-supplier-api/tests/test_mapping_guards.py)).
 2. Chạy cổng kiểm chứng read-only duy nhất `uv run fnb-verify-gate --db <slug>_preview.db --peer-dbs <other_dbs> --raw-json <raw.json>`: tự đối soát `raw == offers + pending + discarded`, `0` trùng `(source_platform, source_key)`, `0` lỗi FK, `1:1` `offer_price_history`, `0` lỗi `HG-CONTACT-01`, `0` `NBSP`/HTML entity/non-NFC, toán `Decimal` `<= 4dp`, `0` lọt `HG-SCOPE-01`/`HG-PACK-01`/`HG-CAT-01`, `0` xung đột `brand_slug`, và `0` lộ secret.
 3. Dùng **3 checker độc lập** (API / DB / Browser) kiểm tra chéo nguồn trước khi commit; mọi phát hiện mâu thuẫn trên chính web nguồn xử lý theo **Standing Policy (Mục 4)** mà không đẩy lại từng SP cho chủ repo duyệt.
-4. Chạy `public_firewall.py` và `artifact_seal.py seal /Users/apple/Artifacts`.
+4. Chạy `uv run fnb-build-master` để gộp tự động toàn bộ DB active (kể cả NCC mới thêm) vào `~/Artifacts/fnb-supplier-api/master.db` (chạy `--check-stale` trả `0` để xác nhận không lệch), sau đó chạy `public_firewall.py` và `artifact_seal.py seal /Users/apple/Artifacts`.
 
 ---
 

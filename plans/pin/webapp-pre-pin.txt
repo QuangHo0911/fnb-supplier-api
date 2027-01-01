@@ -1,0 +1,23 @@
+PIN_AT=2026-12-31T14:51:15Z
+GIT_HEAD=0b244de692482e6fed514bdc1806daea06f072c4
+ M AGENTS.md
+ M README.md
+ M docs/mapping-and-hard-gates.md
+ M pyproject.toml
+?? plans/handoff-batch2-full-discovery-and-ingest.md
+?? plans/pin/webapp-pre-pin.txt
+?? plans/web-app-acceptance.md
+?? src/fnb_supplier_api/scripts/build_master_db.py
+?? tests/test_build_master_db.py
+ec02bd10eee36a0fab99af7c3e6d897d3f0a2509f3d2eeb3e8d8d7b28296dea6  AGENTS.md
+91a5e8018fb86e05822fbb722d66d17472eca184251bada430e6799256a8f108  README.md
+ac6342d4f102a27b022d3626e0561e919d1baff7f4bd83f749aefa9bd12a6159  pyproject.toml
+53a9afedd0a54a991d6bcd1bc47daab2fc476888c965142063909c7c67e25537  src/fnb_supplier_api/main.py
+a7d8e70f225cad440c6b9b721df2e9f6c75e3a83aa293ed18bd0b8417905f6c9  src/fnb_supplier_api/schemas.py
+89c6b26d95508c6c422c461f2294ca95d5f3f656e37ea413a5c086a9619b0ae5  src/fnb_supplier_api/routes/offers.py
+1da55e61bf88af5c61d7a8abdc05c625b84fc495d08fda51125348bd5b39d4ee  src/fnb_supplier_api/routes/suppliers.py
+5bb22b223cb360470722428548a08af67f29779dd84065038bc2be464803753a  src/fnb_supplier_api/routes/categories.py
+3fc5b961452627b1660845e2b666bc305a7c55149ccaa0667ea10e895b31063f  src/fnb_supplier_api/routes/ingestion.py
+aa8e71f08a3765fbee3122b756b03fec8db1453a79cdf002200eb542b519356a  src/fnb_supplier_api/db/models.py
+d36a384d306e4cdd102e074a8403abc9bc0fc56fb4ee639d73c6d30bfdba2115  src/fnb_supplier_api/normalize.py
+6d095b15cb4963abea72fce84be0792397f4238ef4b56a2d0579c00e6afa673e  /Users/apple/Artifacts/fnb-supplier-api/master.db

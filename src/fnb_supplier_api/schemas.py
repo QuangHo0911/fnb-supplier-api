@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import UTC, datetime
 from decimal import Decimal, InvalidOperation
 import re
 from typing import Annotated, Any
@@ -484,6 +484,13 @@ class OfferPriceHistoryOut(BaseModel):
     source_price_includes_vat: bool | None
     fetched_at: datetime
     recorded_at: datetime
+
+    @field_validator("fetched_at", "recorded_at", mode="after")
+    @classmethod
+    def _ensure_utc_ts(cls, value: datetime) -> datetime:
+        if value.tzinfo is None:
+            return value.replace(tzinfo=UTC)
+        return value.astimezone(UTC)
 
 
 class QuarantineOut(BaseModel):

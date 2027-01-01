@@ -148,6 +148,26 @@ uv run fnb-refresh-ruouvn --regions HAN,HCM,DAD --limit 10 --dry-run
 uv run fnb-refresh-ruouvn --regions HAN,HCM,DAD --db-url "sqlite:///$HOME/Artifacts/fnb-supplier-api/ruouvn/ruouvn_preview.db" --raw-out "$HOME/Artifacts/fnb-supplier-api/ruouvn/ruouvn_latest_raw.json"
 ```
 
+## Gộp `master.db` & mở API local cho tool khác
+
+> `fnb-build-master` tự quét toàn bộ DB active trong `~/Artifacts/fnb-supplier-api/` (bỏ qua file backup `*.r[0-9]*.db`, `*step2_preview*`, `master*.db`), áp dụng `BRAND_CANONICAL_ALIASES`, kiểm tra FK/trùng khóa/xung đột `brand_slug`, rồi ghi nguyên tử sang `master.db` + `master_manifest.json`. Mỗi khi thêm hoặc refresh xong NCC mới, chạy lại lệnh này để `master.db` luôn cập nhật theo.
+
+```bash
+# Gộp toàn bộ NCC active vào ~/Artifacts/fnb-supplier-api/master.db:
+uv run fnb-build-master
+
+# Kiểm tra master.db có đang lệch so với các *_preview.db không (exit 2 nếu thiếu/lệch):
+uv run fnb-build-master --check-stale
+
+# Kiểm tra toàn vẹn master.db (read-only):
+uv run fnb-build-master --verify-only
+
+# Mở HTTP API local (chỉ dùng nội bộ máy Mac, chưa có auth):
+DATABASE_URL="sqlite:///$HOME/Artifacts/fnb-supplier-api/master.db" \
+AUTO_CREATE_SCHEMA=false AUTO_SEED_CATEGORIES=false \
+uv run uvicorn fnb_supplier_api.main:app --host 127.0.0.1 --port 8000
+```
+
 ## Thiết kế dữ liệu cốt lõi
 
 - **`suppliers`**: `supplier_id`, `name`, `supplier_role` (`distributor | manufacturer | wholesaler | retailer | producer`), `city_code` (`HCM | HAN | DAD`), `address` *(nullable khi nguồn công khai không cung cấp — không bịa)*, `phone` *(nullable)*, `secondary_phones[]`, `website_url`, `external_refs`, `dedupe_key`.

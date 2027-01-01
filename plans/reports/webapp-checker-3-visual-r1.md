@@ -1,0 +1,21 @@
+# Checker 3 Report (Archived Verbatim Summary) — Visual, Responsive & States Proof (`run_webapp_20261231`, Round 1)
+
+- Subagent ID: `fa815bed-6171-4432-9f51-8aee1a17a63b`
+- Verdict: **FAIL** (`L1=0`, `L2=26/29 FAIL`, `L3=0`, `L4=0`, `L5=0`; `L6=7, L7=8, L8=5, L9=5, L10=6`)
+- Findings (5 HIGH · 9 MED · 11 LOW):
+  - **D01 [HIGH]:** `14_state_loading_375.png` byte-for-byte duplicate of `01_lookup_default_375.png` (`69665d93...`).
+  - **D02 [HIGH]:** KPI math contradiction (`5` != `1+1+1`; `2+5+3=10` for 8 rows) on `09_menu_step3_results_*`.
+  - **D03 [HIGH]:** `768px` header clips `3 vùng` and total count pill past right edge.
+  - **D04 [HIGH]:** `L2` `< 24px` tap targets on `26/29` probes (`18px` checkboxes, `19px` website links, `20px` desktop `tel:` links, `18–22px` title buttons).
+  - **D05 [HIGH]:** Fixed bottom nav covers mid-page content in mobile `full_page=True` captures (`08_375`, `09_375`).
+  - **D06 [MED]:** Double `×` clear buttons in `#offer-search-input` (native WebKit + custom).
+  - **D07 [MED]:** Raw English/dev tokens (`unit_price`, `total_price`, `source.raw_price`, `Decimal`, `null`, `canned_preserved`).
+  - **D08 [MED]:** Step 2 mobile hides `Giá đã đọc` column in horizontal overflow table.
+  - **D09 [MED]:** Clipped placeholder `(vd` and scope chip `(ẩn 1'` at `375px`.
+  - **D10 [MED]:** Clipped Menu results filter pill strip at `375`/`768px`.
+  - **D11 [MED]:** Unlabeled mobile stepper (`1 2 3 4`) and misleading Step `4 Xuất CSV`.
+  - **D12 [MED]:** Menu results omits normalized `₫/kg` or `₫/l` inside proposal box.
+  - **D13 [MED]:** Duplicate city suffix `CloudMart (TP.HCM) (HCM)`.
+  - **D14 [MED]:** `03_detail_drawer_375.png` pushes phone CTAs below 812px fold.
+  - **D15–D25 [LOW]:** Mobile step1 tab/trash/CTA polish, 9 stacked phones on L's Place, inconsistent `TP.HCM` badge wrapping, half-width role select, orphan `Chép mã SP`, borderless `Xem chi tiết`, 4dp visual clutter/copy drift, national vs filtered pill counts, `"của bạn"` register mix, icon inconsistency, `ctx_load`/`ctx_err` listeners.
+- Uncaptured states to add in round 2: true skeleton loading, `Liên hệ` no-price card, `Chờ duyệt DM` badge, 127-char product title, scrolled drawer price history, `.csv` upload tab, parse-error / zero-rows import state.
