@@ -68,6 +68,7 @@ fnb-refresh-vuatraicaynhapkhau = "fnb_supplier_api.scripts.refresh_vuatraicaynha
 fnb-refresh-phuclocphatfruits = "fnb_supplier_api.scripts.refresh_phuclocphatfruits:main"
 fnb-refresh-dacsandalat = "fnb_supplier_api.scripts.refresh_dacsandalat:main"
 fnb-refresh-chosachaloha = "fnb_supplier_api.scripts.refresh_chosachaloha:main"
+fnb-refresh-thucphamtantai = "fnb_supplier_api.scripts.refresh_thucphamtantai:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
