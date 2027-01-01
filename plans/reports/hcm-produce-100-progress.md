@@ -26,7 +26,7 @@
 | 17 | `organicmart.com.vn` | `organicmart` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `done` | 571 / 424 / 113 / 34 | C1 FAIL->R2 FAIL->R3 `PASS_WITH_FLAGS` / C2 FAIL->fixed / C3 `PASS_WITH_FLAGS` | `ae6cfea` |
 | 18 | `raucuqua24h.com` | `raucuqua24h` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `done` | 849 / 797 / 40 / 12 | C1 FAIL->R2 `PASS_WITH_FLAGS` / C2 FAIL->fixed / C3 `PASS_WITH_FLAGS` | `5d460df` |
 | 19 | `rautuoi247.vn` | `rautuoi247` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `done` | 69 / 68 / 1 / 0 | C1 FAIL->fixed R2 / C2/C3 `PASS_WITH_FLAGS` | `f2ec399` |
-| 20 | `thefarmhouse.vn` | `thefarmhouse` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 20 | `thefarmhouse.vn` | `thefarmhouse` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `done` | 52 / 52 / 0 / 0 | C1 R1->R2 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` | `PENDING_HASH` |
 | 21 | `vuonnhatrinh.com` | `vuonnhatrinh` | Rau củ & nông sản sạch / Đà Lạt | WooCommerce Store API (JSON) | `done` | 7 / 3 / 4 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | `5f72e91` |
 | 22 | `chohuuco.vn` | `chohuuco` | Rau củ & nông sản sạch / Đà Lạt | HTML (web công khai) | `queued` | - | - | - |
 | 23 | `dalatfarm.net` | `dalatfarm` | Rau củ & nông sản sạch / Đà Lạt | HTML (web công khai) | `queued` | - | - | - |
@@ -35,7 +35,7 @@
 | 26 | `orfarm.com.vn` | `orfarm` | Rau củ & nông sản sạch / Đà Lạt | HTML (web công khai) | `queued` | - | - | - |
 | 27 | `3sach.vn` | `3sach` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `queued` | - | - | - |
 | 28 | `farmersmarket.vn` | `farmersmarket` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `queued` | - | - | - |
-| 29 | `homefarm.vn` | `homefarm` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `done` | 785 / 649 / 136 / 0 | C1 FAIL->R2 FAIL->R3 verified / C2 FAIL->fixed / C3 `PASS_WITH_FLAGS` | pending_hash |
+| 29 | `homefarm.vn` | `homefarm` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `done` | 785 / 649 / 136 / 0 | C1 FAIL->R2 FAIL->R3 verified / C2 FAIL->fixed / C3 `PASS_WITH_FLAGS` | `39607b9` |
 | 30 | `mekonggourmet.com` | `mekonggourmet` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `done` | 787 / 710 / 48 / 29 | C1/C2 FAIL->R3 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` | `3fd7e3b` |
 | 31 | `namanmarket.com` | `namanmarket` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `queued` | - | - | - |
 | 32 | `sibamart.vn` | `sibamart` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `queued` | - | - | - |
