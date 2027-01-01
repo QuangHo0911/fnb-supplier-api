@@ -64,6 +64,7 @@ fnb-refresh-nambonmua = "fnb_supplier_api.scripts.refresh_nambonmua:main"
 fnb-refresh-traicaydonglanh = "fnb_supplier_api.scripts.refresh_traicaydonglanh:main"
 fnb-refresh-casana = "fnb_supplier_api.scripts.refresh_casana:main"
 fnb-refresh-namxanh = "fnb_supplier_api.scripts.refresh_namxanh:main"
+fnb-refresh-vuatraicaynhapkhau = "fnb_supplier_api.scripts.refresh_vuatraicaynhapkhau:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
