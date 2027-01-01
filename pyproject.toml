@@ -78,6 +78,7 @@ fnb-refresh-organicfood = "fnb_supplier_api.scripts.refresh_organicfood:main"
 fnb-refresh-traicay187 = "fnb_supplier_api.scripts.refresh_traicay187:main"
 fnb-refresh-traicayxanh = "fnb_supplier_api.scripts.refresh_traicayxanh:main"
 fnb-refresh-thegioitraicay = "fnb_supplier_api.scripts.refresh_thegioitraicay:main"
+fnb-refresh-chomienque = "fnb_supplier_api.scripts.refresh_chomienque:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
