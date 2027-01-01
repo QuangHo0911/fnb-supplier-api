@@ -91,6 +91,7 @@ fnb-refresh-raucuqua24h = "fnb_supplier_api.scripts.refresh_raucuqua24h:main"
 fnb-refresh-tamfruit = "fnb_supplier_api.scripts.refresh_tamfruit:main"
 fnb-refresh-tfruit = "fnb_supplier_api.scripts.refresh_tfruit:main"
 fnb-refresh-kieufarm = "fnb_supplier_api.scripts.refresh_kieufarm:main"
+fnb-refresh-kleverfruits = "fnb_supplier_api.scripts.refresh_kleverfruits:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
