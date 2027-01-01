@@ -57,6 +57,7 @@ fnb-refresh-langbiangfarm = "fnb_supplier_api.scripts.refresh_langbiangfarm:main
 fnb-refresh-dalafood = "fnb_supplier_api.scripts.refresh_dalafood:main"
 fnb-refresh-rautuoi247 = "fnb_supplier_api.scripts.refresh_rautuoi247:main"
 fnb-refresh-dalatgapstore = "fnb_supplier_api.scripts.refresh_dalatgapstore:main"
+fnb-refresh-fsf = "fnb_supplier_api.scripts.refresh_fsf:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
