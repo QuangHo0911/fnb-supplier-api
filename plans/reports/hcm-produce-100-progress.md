@@ -67,7 +67,7 @@
 | 58 | `lesfruitmart.vn` | `lesfruitmart` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
 | 59 | `likefruit.com.vn` | `likefruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `queued` | - | - | - |
 | 60 | `morningfruit.com.vn` | `morningfruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `queued` | - | - | - |
-| 61 | `phucfresh.vn` | `phucfresh` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `done` | 459 / 449 / 9 / 1 | C1 FAIL->R2 `PASS_WITH_FLAGS` / C2/C3 `PASS_WITH_FLAGS` | pending_hash |
+| 61 | `phucfresh.vn` | `phucfresh` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `done` | 459 / 449 / 9 / 1 | C1 FAIL->R2 `PASS_WITH_FLAGS` / C2/C3 `PASS_WITH_FLAGS` | `39eb707` |
 | 62 | `phuclocphatfruits.com` | `phuclocphatfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 66 / 66 / 0 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` | `19703e6` |
 | 63 | `sunrisefruits.vn` | `sunrisefruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `queued` | - | - | - |
 | 64 | `tamfruit.vn` | `tamfruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
