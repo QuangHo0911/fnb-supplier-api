@@ -53,6 +53,7 @@ fnb-refresh-qkawine = "fnb_supplier_api.scripts.refresh_qkawine:main"
 fnb-refresh-winecellar = "fnb_supplier_api.scripts.refresh_winecellar:main"
 fnb-refresh-ruouvn = "fnb_supplier_api.scripts.refresh_ruouvn:main"
 fnb-refresh-vuonnhatrinh = "fnb_supplier_api.scripts.refresh_vuonnhatrinh:main"
+fnb-refresh-langbiangfarm = "fnb_supplier_api.scripts.refresh_langbiangfarm:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
