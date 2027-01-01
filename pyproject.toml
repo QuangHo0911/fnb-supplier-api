@@ -70,6 +70,7 @@ fnb-refresh-dacsandalat = "fnb_supplier_api.scripts.refresh_dacsandalat:main"
 fnb-refresh-chosachaloha = "fnb_supplier_api.scripts.refresh_chosachaloha:main"
 fnb-refresh-thucphamtantai = "fnb_supplier_api.scripts.refresh_thucphamtantai:main"
 fnb-refresh-phucfresh = "fnb_supplier_api.scripts.refresh_phucfresh:main"
+fnb-refresh-morningfruit = "fnb_supplier_api.scripts.refresh_morningfruit:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
