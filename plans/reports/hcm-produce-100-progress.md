@@ -15,7 +15,7 @@
 | 6 | `thucphamnhanh.com` | `thucphamnhanh` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (web công khai) | `queued` | - | - | - |
 | 7 | `chomienque.com` | `chomienque` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `queued` | - | - | - |
 | 8 | `chosachaloha.vn` | `chosachaloha` | Rau củ & nông sản sạch / Đà Lạt | WooCommerce Store API (JSON) | `queued` | - | - | - |
-| 9 | `dacsandalat.com.vn` | `dacsandalat` | Rau củ & nông sản sạch / Đà Lạt | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 9 | `dacsandalat.com.vn` | `dacsandalat` | Rau củ & nông sản sạch / Đà Lạt | WooCommerce Store API (JSON) | `done` | 134 / 99 / 34 / 1 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | committed (see `git log`) |
 | 10 | `dalafood.vn` | `dalafood` | Rau củ & nông sản sạch / Đà Lạt | WooCommerce Store API (JSON) | `done` | 142 / 140 / 1 / 1 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | `ad6134e` |
 | 11 | `dalatgapstore.com` | `dalatgapstore` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `done` | 150 / 139 / 11 / 0 | C1 FAIL->fixed R2 / C2/C3 `PASS_WITH_FLAGS` | `c011b4b` |
 | 12 | `fsf.com.vn` | `fsf` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `done` | 572 / 545 / 27 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | `c1cf772` |
@@ -68,7 +68,7 @@
 | 59 | `likefruit.com.vn` | `likefruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `queued` | - | - | - |
 | 60 | `morningfruit.com.vn` | `morningfruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `queued` | - | - | - |
 | 61 | `phucfresh.vn` | `phucfresh` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `queued` | - | - | - |
-| 62 | `phuclocphatfruits.com` | `phuclocphatfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 66 / 66 / 0 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` | committed (see `git log`) |
+| 62 | `phuclocphatfruits.com` | `phuclocphatfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 66 / 66 / 0 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` | `19703e6` |
 | 63 | `sunrisefruits.vn` | `sunrisefruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `queued` | - | - | - |
 | 64 | `tamfruit.vn` | `tamfruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
 | 65 | `tfruit.com.vn` | `tfruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
