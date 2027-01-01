@@ -75,6 +75,7 @@ fnb-refresh-mekonggourmet = "fnb_supplier_api.scripts.refresh_mekonggourmet:main
 fnb-refresh-sunrisefruits = "fnb_supplier_api.scripts.refresh_sunrisefruits:main"
 fnb-refresh-vinfruits = "fnb_supplier_api.scripts.refresh_vinfruits:main"
 fnb-refresh-organicfood = "fnb_supplier_api.scripts.refresh_organicfood:main"
+fnb-refresh-traicay187 = "fnb_supplier_api.scripts.refresh_traicay187:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
