@@ -72,6 +72,7 @@ fnb-refresh-thucphamtantai = "fnb_supplier_api.scripts.refresh_thucphamtantai:ma
 fnb-refresh-phucfresh = "fnb_supplier_api.scripts.refresh_phucfresh:main"
 fnb-refresh-morningfruit = "fnb_supplier_api.scripts.refresh_morningfruit:main"
 fnb-refresh-mekonggourmet = "fnb_supplier_api.scripts.refresh_mekonggourmet:main"
+fnb-refresh-sunrisefruits = "fnb_supplier_api.scripts.refresh_sunrisefruits:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
