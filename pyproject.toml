@@ -62,6 +62,7 @@ fnb-refresh-yuthfarmandfoods = "fnb_supplier_api.scripts.refresh_yuthfarmandfood
 fnb-refresh-lafruit = "fnb_supplier_api.scripts.refresh_lafruit:main"
 fnb-refresh-nambonmua = "fnb_supplier_api.scripts.refresh_nambonmua:main"
 fnb-refresh-traicaydonglanh = "fnb_supplier_api.scripts.refresh_traicaydonglanh:main"
+fnb-refresh-casana = "fnb_supplier_api.scripts.refresh_casana:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
