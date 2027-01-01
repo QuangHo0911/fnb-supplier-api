@@ -55,7 +55,7 @@
 | 46 | `lysonfoods.com` | `lysonfoods` | Nấm tươi & đặc sản chuyên biệt | HTML (web công khai) | `queued` | - | - | - |
 | 47 | `meronfarm.vn` | `meronfarm` | Nấm tươi & đặc sản chuyên biệt | HTML (web công khai) | `queued` | - | - | - |
 | 48 | `nongsanbaolam.vn` | `nongsanbaolam` | Nấm tươi & đặc sản chuyên biệt | HTML (web công khai) | `queued` | - | - | - |
-| 49 | `anfruits.vn` | `anfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 49 | `anfruits.vn` | `anfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 416 / 416 / 0 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` | `pending_hash` |
 | 50 | `casana.vn` | `casana` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 12 / 12 / 0 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` | `4a50623` |
 | 51 | `giotraicayquatang.com` | `giotraicayquatang` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
 | 52 | `giotraicaytphcm.com` | `giotraicaytphcm` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
@@ -76,7 +76,7 @@
 | 67 | `thflowers.vn` | `thflowers` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
 | 68 | `traicay187.com` | `traicay187` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `done` | 547 / 521 / 22 / 4 | C1 FAIL->R2 `PASS_WITH_FLAGS`->R3 / C2/C3 `PASS_WITH_FLAGS` | `ffccd51` |
 | 69 | `traicayhaiminh.vn` | `traicayhaiminh` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
-| 70 | `traicaynhapkhausg.com` | `traicaynhapkhausg` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 183 / 175 / 7 / 1 | C1 FAIL->R2 verified / C2/C3 `PASS_WITH_FLAGS` | `pending_hash` |
+| 70 | `traicaynhapkhausg.com` | `traicaynhapkhausg` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 183 / 175 / 7 / 1 | C1 FAIL->R2 verified / C2/C3 `PASS_WITH_FLAGS` | `45214cd` |
 | 71 | `traicayxanh.vn` | `traicayxanh` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 298 / 246 / 52 / 0 | C1 FAIL->R2/R3->R4 verified / C2/C3 `PASS_WITH_FLAGS` | `a9a4e23` |
 | 72 | `veemart.vn` | `veemart` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `queued` | - | - | - |
 | 73 | `vinfruits.com` | `vinfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 524 / 497 / 27 / 0 | C1 FAIL->R2 `PASS_WITH_FLAGS` / C2/C3 `PASS_WITH_FLAGS` | `2380cf0` |

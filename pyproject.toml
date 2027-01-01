@@ -83,6 +83,7 @@ fnb-refresh-lesfruitmart = "fnb_supplier_api.scripts.refresh_lesfruitmart:main"
 fnb-refresh-gofresh = "fnb_supplier_api.scripts.refresh_gofresh:main"
 fnb-refresh-likefruit = "fnb_supplier_api.scripts.refresh_likefruit:main"
 fnb-refresh-traicaynhapkhausg = "fnb_supplier_api.scripts.refresh_traicaynhapkhausg:main"
+fnb-refresh-anfruits = "fnb_supplier_api.scripts.refresh_anfruits:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
