@@ -38,7 +38,7 @@
 | 29 | `homefarm.vn` | `homefarm` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `done` | 785 / 649 / 136 / 0 | C1 FAIL->R2 FAIL->R3 verified / C2 FAIL->fixed / C3 `PASS_WITH_FLAGS` | `39607b9` |
 | 30 | `mekonggourmet.com` | `mekonggourmet` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `done` | 787 / 710 / 48 / 29 | C1/C2 FAIL->R3 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` | `3fd7e3b` |
 | 31 | `namanmarket.com` | `namanmarket` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `queued` | - | - | - |
-| 32 | `sibamart.vn` | `sibamart` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 32 | `sibamart.vn` | `sibamart` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `done` | 3007 / 1259 / 1502 / 246 | C1 R1->R2 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` | `PENDING_HASH` |
 | 33 | `bachhoaxanh.com` | `bachhoaxanh` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `queued` | - | - | - |
 | 34 | `cooponline.vn` | `cooponline` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `queued` | - | - | - |
 | 35 | `emartmall.com.vn` | `emartmall` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `queued` | - | - | - |
@@ -48,7 +48,7 @@
 | 39 | `kieufarm.vn` | `kieufarm` | Nấm tươi & đặc sản chuyên biệt | Haravan/Sapo JSON API | `done` | 217 / 42 / 0 / 175 | C1 FAIL->R2 `PASS_WITH_FLAGS` / C2 FAIL->fixed / C3 `PASS_WITH_FLAGS` | `096f841` |
 | 40 | `lysonfarm.com` | `lysonfarm` | Nấm tươi & đặc sản chuyên biệt | WooCommerce Store API (JSON) | `skipped` | 0 / 0 / 0 / 0 | C3 `OUTSIDE_HCM` (`CTCP XNK Lý Sơn Farm`, MST `4300881437`, chỉ có Lý Sơn & TP Quảng Ngãi, không có chi nhánh HCM) | `0c8ca08` |
 | 41 | `nambonmua.com` | `nambonmua` | Nấm tươi & đặc sản chuyên biệt | Haravan/Sapo JSON API | `done` | 135 / 100 / 10 / 25 | C1/C2/C3 `PASS_WITH_FLAGS` | `943770a` |
-| 42 | `namphugia.vn` | `namphugia` | Nấm tươi & đặc sản chuyên biệt | Haravan/Sapo JSON API | `skipped` | 0 / 0 / 0 / 0 | C3 `OUTSIDE_HCM` (`CT TNHH Công Nghệ Sinh Học Phú Gia`, MST `4600908030`, nông trại Thái Nguyên + showroom Hà Nội, không có chi nhánh HCM) | `PENDING_HASH` |
+| 42 | `namphugia.vn` | `namphugia` | Nấm tươi & đặc sản chuyên biệt | Haravan/Sapo JSON API | `skipped` | 0 / 0 / 0 / 0 | C3 `OUTSIDE_HCM` (`CT TNHH Công Nghệ Sinh Học Phú Gia`, MST `4600908030`, nông trại Thái Nguyên + showroom Hà Nội, không có chi nhánh HCM) | `e7d5a9d` |
 | 43 | `namxanh.vn` | `namxanh` | Nấm tươi & đặc sản chuyên biệt | WooCommerce Store API (JSON) | `done` | 250 / 240 / 0 / 10 | C1 FAIL->fixed R2 / C2/C3 `PASS_WITH_FLAGS` | `e773bf5` |
 | 44 | `traicaydonglanh.com` | `traicaydonglanh` | Nấm tươi & đặc sản chuyên biệt | WooCommerce Store API (JSON) | `done` | 12 / 12 / 0 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | `79e4177` |
 | 45 | `yuthfarmandfoods.com` | `yuthfarmandfoods` | Nấm tươi & đặc sản chuyên biệt | Haravan/Sapo JSON API | `done` | 567 / 538 / 0 / 29 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | `e1e7838` |

@@ -96,6 +96,7 @@ fnb-refresh-homefarm = "fnb_supplier_api.scripts.refresh_homefarm:main"
 fnb-refresh-thefarmhouse = "fnb_supplier_api.scripts.refresh_thefarmhouse:main"
 fnb-refresh-giotraicaytphcm = "fnb_supplier_api.scripts.refresh_giotraicaytphcm:main"
 fnb-refresh-three-sach = "fnb_supplier_api.scripts.refresh_three_sach:main"
+fnb-refresh-sibamart = "fnb_supplier_api.scripts.refresh_sibamart:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
