@@ -93,9 +93,9 @@
 | 84 | `giotraicaynhapkhau.vn` | `giotraicaynhapkhau` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 85 | `grandmarket.vn` | `grandmarket` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (SSR static categories) | `done` | 8 / 6 / 2 / 0 | C1 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (respects `Disallow: /?*`, `VAT=None`) | `2281d87` |
 | 86 | `greenspacepht.com` | `greenspacepht` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
-| 87 | `happyfruits.vn` | `happyfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (AngularJS SSR gift baskets) | `done` | 161 / 0 / 161 / 0 | C1 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (161 gift baskets `BRAND_REQUIRED`, `VAT=None`) | `PENDING_HASH` |
+| 87 | `happyfruits.vn` | `happyfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (AngularJS SSR gift baskets) | `done` | 161 / 0 / 161 / 0 | C1 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (161 gift baskets `BRAND_REQUIRED`, `VAT=None`) | `a2c6061` |
 | 88 | `kingfruit.net` | `kingfruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (SSR category lists) | `done` | 64 / 0 / 64 / 0 | C1 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (64 gift baskets `BRAND_REQUIRED`, `VAT=None`) | `89938ea` |
-| 89 | `lovelyfruits.vn` | `lovelyfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 89 | `lovelyfruits.vn` | `lovelyfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (SSR price-tier lists) | `done` | 73 / 0 / 73 / 0 | C1 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (73 gift baskets `BRAND_REQUIRED`, `VAT=None`) | `PENDING_HASH` |
 | 90 | `minhphuongfruit.com` | `minhphuongfruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 91 | `phuongnhifruit.vn` | `phuongnhifruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 92 | `traicay130.vn` | `traicay130` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
