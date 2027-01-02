@@ -9,8 +9,8 @@
 |---|---|---|---|---|---|---|---|---|
 | 1 | `kamereo.vn` | `kamereo` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | GraphQL (đã nạp master.db) | `done_baseline` | master.db (HCM: 2444) | baseline | `9861be7` |
 | 2 | `thucphamtantai.com` | `thucphamtantai` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | WooCommerce Store API (JSON) | `done` | 1136 / 820 / 316 / 0 | C1 FAIL->R2 `PASS_WITH_FLAGS`->R3 / C2/C3 `PASS_WITH_FLAGS` | `6675a6e` |
-| 3 | `hungthinhfood.com` | `hungthinhfood` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (web công khai) | `queued` | - | - | - |
-| 4 | `phanphoithucpham.com.vn` | `phanphoithucpham` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (SSR category cards) | `done` | 143 / 117 / 26 / 0 | C1 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `PENDING_HASH` |
+| 3 | `hungthinhfood.com` | `hungthinhfood` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (SSR `/bang-gia` table) | `done` | 278 / 235 / 42 / 1 | C1 R1->R2 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (respects `Disallow: /api/`, `VAT=None`) | `PENDING_HASH` |
+| 4 | `phanphoithucpham.com.vn` | `phanphoithucpham` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (SSR category cards) | `done` | 143 / 117 / 26 / 0 | C1 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `eba4660` |
 | 5 | `tdgmart.com` | `tdgmart` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (web công khai) | `queued` | - | - | - |
 | 6 | `thucphamnhanh.com` | `thucphamnhanh` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (web công khai) | `queued` | - | - | - |
 | 7 | `chomienque.com` | `chomienque` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `done` | 304 / 229 / 74 / 1 | C1 FAIL->R2 `PASS_WITH_FLAGS` / C2 FAIL->fixed / C3 `PASS_WITH_FLAGS` | `6660a03` |

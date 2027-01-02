@@ -104,6 +104,7 @@ fnb-refresh-nongsandungha = "fnb_supplier_api.scripts.refresh_nongsandungha:main
 fnb-refresh-nongsanbaolam = "fnb_supplier_api.scripts.refresh_nongsanbaolam:main"
 fnb-refresh-traicayhoabien = "fnb_supplier_api.scripts.refresh_traicayhoabien:main"
 fnb-refresh-phanphoithucpham = "fnb_supplier_api.scripts.refresh_phanphoithucpham:main"
+fnb-refresh-hungthinhfood = "fnb_supplier_api.scripts.refresh_hungthinhfood:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
