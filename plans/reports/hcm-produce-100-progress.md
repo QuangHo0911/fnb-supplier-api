@@ -101,9 +101,9 @@
 | 92 | `traicay130.vn` | `traicay130` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 93 | `traicay4u.vn` | `traicay4u` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 94 | `traicayhoabien.com` | `traicayhoabien` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON, hidden in Tier B) | `done` | 5817 / 589 / 3662 / 1566 | C1 R1->R2 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `3f6ac60` |
-| 95 | `traicayhuybao.com` | `traicayhuybao` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 95 | `traicayhuybao.com` | `traicayhuybao` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (SSR category cards) | `done` | 59 / 19 / 40 / 0 | C1 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `PENDING_HASH` |
 | 96 | `traicaynhapkhauhcm.com` | `traicaynhapkhauhcm` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
-| 97 | `traicaysach7fruit.com` | `traicaysach7fruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `skipped` | 0 / 0 / 0 / 0 | C3 `NO_PUBLIC_PRICE` (tất cả trái cây tươi/đặc sản hiện `"Giá: Liên hệ"`, `MẬN HẬU` lỗi `"Giá: 90 VNĐ"`, không có đơn vị/trọng lượng) | `PENDING_HASH` |
+| 97 | `traicaysach7fruit.com` | `traicaysach7fruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `skipped` | 0 / 0 / 0 / 0 | C3 `NO_PUBLIC_PRICE` (tất cả trái cây tươi/đặc sản hiện `"Giá: Liên hệ"`, `MẬN HẬU` lỗi `"Giá: 90 VNĐ"`, không có đơn vị/trọng lượng) | `fc3d6a7` |
 | 98 | `traicaytonyteo.com` | `traicaytonyteo` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 99 | `tu-farm.com` | `tufarm` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 100 | `vuatraicaysi.com` | `vuatraicaysi` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |

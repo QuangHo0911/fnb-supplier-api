@@ -128,6 +128,7 @@ fnb-refresh-grandmarket = "fnb_supplier_api.scripts.refresh_grandmarket:main"
 fnb-refresh-happyfruits = "fnb_supplier_api.scripts.refresh_happyfruits:main"
 fnb-refresh-lovelyfruits = "fnb_supplier_api.scripts.refresh_lovelyfruits:main"
 fnb-refresh-minhphuongfruit = "fnb_supplier_api.scripts.refresh_minhphuongfruit:main"
+fnb-refresh-traicayhuybao = "fnb_supplier_api.scripts.refresh_traicayhuybao:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
