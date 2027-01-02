@@ -91,9 +91,9 @@
 | 82 | `gioquatraicaygiatot.com` | `gioquatraicaygiatot` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (SSR category cards) | `done` | 33 / 0 / 33 / 0 | C1 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (33 gift trays/baskets `BRAND_REQUIRED`, fake MST omitted, `VAT=None`) | `1d27ed5` |
 | 83 | `gioquatraicayhcm.com` | `gioquatraicayhcm` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (SSR `/trai-cay-nhap-khau` + gift) | `done` | 226 / 17 / 209 / 0 | C1 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=True`) | `162de53` |
 | 84 | `giotraicaynhapkhau.vn` | `giotraicaynhapkhau` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
-| 85 | `grandmarket.vn` | `grandmarket` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (SSR static categories) | `done` | 8 / 6 / 2 / 0 | C1 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (respects `Disallow: /?*`, `VAT=None`) | `PENDING_HASH` |
+| 85 | `grandmarket.vn` | `grandmarket` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (SSR static categories) | `done` | 8 / 6 / 2 / 0 | C1 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (respects `Disallow: /?*`, `VAT=None`) | `2281d87` |
 | 86 | `greenspacepht.com` | `greenspacepht` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
-| 87 | `happyfruits.vn` | `happyfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 87 | `happyfruits.vn` | `happyfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (AngularJS SSR gift baskets) | `done` | 161 / 0 / 161 / 0 | C1 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (161 gift baskets `BRAND_REQUIRED`, `VAT=None`) | `PENDING_HASH` |
 | 88 | `kingfruit.net` | `kingfruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (SSR category lists) | `done` | 64 / 0 / 64 / 0 | C1 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (64 gift baskets `BRAND_REQUIRED`, `VAT=None`) | `89938ea` |
 | 89 | `lovelyfruits.vn` | `lovelyfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 90 | `minhphuongfruit.com` | `minhphuongfruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
