@@ -119,6 +119,7 @@ fnb-refresh-emartmall = "fnb_supplier_api.scripts.refresh_emartmall:main"
 fnb-refresh-dtpro = "fnb_supplier_api.scripts.refresh_dtpro:main"
 fnb-refresh-360fruit = "fnb_supplier_api.scripts.refresh_fruit360:main"
 fnb-refresh-efruit = "fnb_supplier_api.scripts.refresh_efruit:main"
+fnb-refresh-chuyensitraicay = "fnb_supplier_api.scripts.refresh_chuyensitraicay:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
