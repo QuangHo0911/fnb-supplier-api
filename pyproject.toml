@@ -134,6 +134,7 @@ fnb-refresh-traicaytonyteo = "fnb_supplier_api.scripts.refresh_traicaytonyteo:ma
 fnb-refresh-traicaynhapkhauhcm = "fnb_supplier_api.scripts.refresh_traicaynhapkhauhcm:main"
 fnb-refresh-traicay130 = "fnb_supplier_api.scripts.refresh_traicay130:main"
 fnb-refresh-traicay4u = "fnb_supplier_api.scripts.refresh_traicay4u:main"
+fnb-refresh-tufarm = "fnb_supplier_api.scripts.refresh_tufarm:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
