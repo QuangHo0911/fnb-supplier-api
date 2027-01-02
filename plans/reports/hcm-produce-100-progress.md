@@ -29,7 +29,7 @@
 | 20 | `thefarmhouse.vn` | `thefarmhouse` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `done` | 52 / 52 / 0 / 0 | C1 R1->R2 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` | `c2760b6` |
 | 21 | `vuonnhatrinh.com` | `vuonnhatrinh` | Rau củ & nông sản sạch / Đà Lạt | WooCommerce Store API (JSON) | `done` | 7 / 3 / 4 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | `5f72e91` |
 | 22 | `chohuuco.vn` | `chohuuco` | Rau củ & nông sản sạch / Đà Lạt | HTML (web công khai) | `queued` | - | - | - |
-| 23 | `dalatfarm.net` | `dalatfarm` | Rau củ & nông sản sạch / Đà Lạt | HTML (SSR category cards) | `done` | 204 / 143 / 61 / 0 | C1 R1->R2 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `PENDING_HASH` |
+| 23 | `dalatfarm.net` | `dalatfarm` | Rau củ & nông sản sạch / Đà Lạt | HTML (SSR category cards) | `done` | 204 / 143 / 61 / 0 | C1 R1->R2 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `b5329b9` |
 | 24 | `docmofarm.com` | `docmofarm` | Rau củ & nông sản sạch / Đà Lạt | HTML (web công khai) | `skipped` | 0 / 0 / 0 / 0 | C3 `OUTSIDE_HCM` (`HỢP TÁC XÃ NÔNG TRẠI DỐC MƠ`, MST `3603554772`, trụ sở Gia Kiệm Đồng Nai ~75km từ TP.HCM, chỉ ship SG T3/T6) | `0eae809` |
 | 25 | `nongsansachphuongnam.com` | `nongsansachphuongnam` | Rau củ & nông sản sạch / Đà Lạt | HTML (SSR category cards) | `done` | 89 / 77 / 12 / 0 | C1 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`Ông Cua` canon, `VAT=None`) | `7436ccc` |
 | 26 | `orfarm.com.vn` | `orfarm` | Rau củ & nông sản sạch / Đà Lạt | HTML (Schema.org microdata) | `done` | 62 / 51 / 11 / 0 | C1 R1->R2 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (HCM online warehouse, `VAT=None`) | `88dacc7` |
@@ -40,7 +40,7 @@
 | 31 | `namanmarket.com` | `namanmarket` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `done` | 10001 / 1160 / 8136 / 705 | C1 R1->R2->R3 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `70b1c2f` |
 | 32 | `sibamart.vn` | `sibamart` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `done` | 3007 / 1259 / 1502 / 246 | C1 R1->R2 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` | `b8537a8` |
 | 33 | `bachhoaxanh.com` | `bachhoaxanh` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `skipped` | 0 / 0 / 0 / 0 | C3 `BLOCKED` (`net::ERR_HTTP2_PROTOCOL_ERROR` trên `/robots.txt`, `net::ERR_TIMED_OUT` trên `/`; không bypass) | `9db8f69` |
-| 34 | `cooponline.vn` | `cooponline` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `queued` | - | - | - |
+| 34 | `cooponline.vn` | `cooponline` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (Next.js SSR category pages) | `done` | 265 / 250 / 14 / 1 | C1 R1->R2 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `PENDING_HASH` |
 | 35 | `emartmall.com.vn` | `emartmall` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `queued` | - | - | - |
 | 36 | `foodmap.asia` | `foodmap` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `queued` | - | - | - |
 | 37 | `kingfoodmart.com` | `kingfoodmart` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `queued` | - | - | - |
