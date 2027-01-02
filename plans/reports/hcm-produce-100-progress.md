@@ -26,7 +26,7 @@
 | 17 | `organicmart.com.vn` | `organicmart` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `done` | 571 / 424 / 113 / 34 | C1 FAIL->R2 FAIL->R3 `PASS_WITH_FLAGS` / C2 FAIL->fixed / C3 `PASS_WITH_FLAGS` | `ae6cfea` |
 | 18 | `raucuqua24h.com` | `raucuqua24h` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `done` | 849 / 797 / 40 / 12 | C1 FAIL->R2 `PASS_WITH_FLAGS` / C2 FAIL->fixed / C3 `PASS_WITH_FLAGS` | `5d460df` |
 | 19 | `rautuoi247.vn` | `rautuoi247` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `done` | 69 / 68 / 1 / 0 | C1 FAIL->fixed R2 / C2/C3 `PASS_WITH_FLAGS` | `f2ec399` |
-| 20 | `thefarmhouse.vn` | `thefarmhouse` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `done` | 52 / 52 / 0 / 0 | C1 R1->R2 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` | `PENDING_HASH` |
+| 20 | `thefarmhouse.vn` | `thefarmhouse` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `done` | 52 / 52 / 0 / 0 | C1 R1->R2 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` | `c2760b6` |
 | 21 | `vuonnhatrinh.com` | `vuonnhatrinh` | Rau củ & nông sản sạch / Đà Lạt | WooCommerce Store API (JSON) | `done` | 7 / 3 / 4 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | `5f72e91` |
 | 22 | `chohuuco.vn` | `chohuuco` | Rau củ & nông sản sạch / Đà Lạt | HTML (web công khai) | `queued` | - | - | - |
 | 23 | `dalatfarm.net` | `dalatfarm` | Rau củ & nông sản sạch / Đà Lạt | HTML (web công khai) | `queued` | - | - | - |
@@ -58,7 +58,7 @@
 | 49 | `anfruits.vn` | `anfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 416 / 416 / 0 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` | `07ef5ca` |
 | 50 | `casana.vn` | `casana` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 12 / 12 / 0 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` | `4a50623` |
 | 51 | `giotraicayquatang.com` | `giotraicayquatang` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
-| 52 | `giotraicaytphcm.com` | `giotraicaytphcm` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
+| 52 | `giotraicaytphcm.com` | `giotraicaytphcm` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 225 / 221 / 4 / 0 | C1 R1->R2 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` | `PENDING_HASH` |
 | 53 | `gofresh.vn` | `gofresh` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 296 / 254 / 1 / 41 | C1 FAIL->R2 `PASS_WITH_FLAGS` / C2/C3 `PASS_WITH_FLAGS` | `17c50c4` |
 | 54 | `hoa88.com` | `hoa88` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
 | 55 | `jodi.vn` | `jodi` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `done` | 140 / 103 / 37 / 0 | C1 FAIL->R2->R3 verified / C2/C3 `PASS_WITH_FLAGS` | `f428a0a` |
