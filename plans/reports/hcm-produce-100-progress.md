@@ -82,9 +82,9 @@
 | 73 | `vinfruits.com` | `vinfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 524 / 497 / 27 / 0 | C1 FAIL->R2 `PASS_WITH_FLAGS` / C2/C3 `PASS_WITH_FLAGS` | `2380cf0` |
 | 74 | `vitaminhouse.vn` | `vitaminhouse` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `done` | 7284 / 3738 / 2841 / 705 | C1 R1->R2->R3 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=True`) | `20445f5` |
 | 75 | `vuatraicaynhapkhau.com` | `vuatraicaynhapkhau` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 19 / 19 / 0 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | `f998313` |
-| 76 | `360fruit.vn` | `360fruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 76 | `360fruit.vn` | `360fruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (SSR category lists) | `done` | 119 / 0 / 119 / 0 | C1 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (119 pre-arranged gift baskets `BRAND_REQUIRED`, `VAT=None`) | `PENDING_HASH` |
 | 77 | `chuyensitraicay.com` | `chuyensitraicay` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
-| 78 | `dt-pro.vn` | `dtpro` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (SSR `/san-pham`) | `done` | 24 / 24 / 0 / 0 | C1 R1->R2 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=False`, `5%`) | `PENDING_HASH` |
+| 78 | `dt-pro.vn` | `dtpro` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (SSR `/san-pham`) | `done` | 24 / 24 / 0 / 0 | C1 R1->R2 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=False`, `5%`) | `16b1b5a` |
 | 79 | `efruit.vn` | `efruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 80 | `floli.vn` | `floli` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `skipped` | 0 / 0 / 0 / 0 | C3 `SKIP_FLOWERS_ONLY` (`Công ty TNHH TOPAZ MEDIA`, GPKD `0314774533`, 157 Võ Thị Sáu Q.3 HCM; nền tảng điện hoa toàn quốc, chỉ có 38 giỏ quà trái cây kèm hoa tươi, 0 rau củ/trái cây kg) | `c983bd8` |
 | 81 | `fruitstt.vn` | `fruitstt` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
