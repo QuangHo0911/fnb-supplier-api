@@ -95,9 +95,9 @@
 | 86 | `greenspacepht.com` | `greenspacepht` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 87 | `happyfruits.vn` | `happyfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (AngularJS SSR gift baskets) | `done` | 161 / 0 / 161 / 0 | C1 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (161 gift baskets `BRAND_REQUIRED`, `VAT=None`) | `a2c6061` |
 | 88 | `kingfruit.net` | `kingfruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (SSR category lists) | `done` | 64 / 0 / 64 / 0 | C1 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (64 gift baskets `BRAND_REQUIRED`, `VAT=None`) | `89938ea` |
-| 89 | `lovelyfruits.vn` | `lovelyfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (SSR price-tier lists) | `done` | 73 / 0 / 73 / 0 | C1 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (73 gift baskets `BRAND_REQUIRED`, `VAT=None`) | `PENDING_HASH` |
+| 89 | `lovelyfruits.vn` | `lovelyfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (SSR price-tier lists) | `done` | 73 / 0 / 73 / 0 | C1 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (73 gift baskets `BRAND_REQUIRED`, `VAT=None`) | `0ec0cd9` |
 | 90 | `minhphuongfruit.com` | `minhphuongfruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
-| 91 | `phuongnhifruit.vn` | `phuongnhifruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 91 | `phuongnhifruit.vn` | `phuongnhifruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `skipped` | 0 / 0 / 0 / 0 | C3 `SKIP_SEO_SPAM` (không MST/pháp nhân/địa chỉ đường phố, `/lien-he` 404, `Lorem ipsum`, copy-paste `japana.vn`, live chat `"Bánh Kem Ngon Mỗi Ngày"`, 67 bài SEO tỉnh thành, tồn kho `999`) | `PENDING_HASH` |
 | 92 | `traicay130.vn` | `traicay130` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 93 | `traicay4u.vn` | `traicay4u` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 94 | `traicayhoabien.com` | `traicayhoabien` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON, hidden in Tier B) | `done` | 5817 / 589 / 3662 / 1566 | C1 R1->R2 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `3f6ac60` |
