@@ -33,7 +33,7 @@
 | 24 | `docmofarm.com` | `docmofarm` | Rau củ & nông sản sạch / Đà Lạt | HTML (web công khai) | `queued` | - | - | - |
 | 25 | `nongsansachphuongnam.com` | `nongsansachphuongnam` | Rau củ & nông sản sạch / Đà Lạt | HTML (web công khai) | `queued` | - | - | - |
 | 26 | `orfarm.com.vn` | `orfarm` | Rau củ & nông sản sạch / Đà Lạt | HTML (web công khai) | `queued` | - | - | - |
-| 27 | `3sach.vn` | `3sach` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 27 | `3sach.vn` | `3sach` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `done` | 2138 / 1373 / 666 / 99 | C1 R1->R2->R3 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` | `PENDING_HASH` |
 | 28 | `farmersmarket.vn` | `farmersmarket` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `queued` | - | - | - |
 | 29 | `homefarm.vn` | `homefarm` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `done` | 785 / 649 / 136 / 0 | C1 FAIL->R2 FAIL->R3 verified / C2 FAIL->fixed / C3 `PASS_WITH_FLAGS` | `39607b9` |
 | 30 | `mekonggourmet.com` | `mekonggourmet` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `done` | 787 / 710 / 48 / 29 | C1/C2 FAIL->R3 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` | `3fd7e3b` |
@@ -75,7 +75,7 @@
 | 66 | `thegioitraicay.net` | `thegioitraicay` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `done` | 640 / 601 / 39 / 0 | C1 FAIL->R2->R3 verified / C2/C3 `PASS_WITH_FLAGS` | `406f2dd` |
 | 67 | `thflowers.vn` | `thflowers` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `queued` | - | - | - |
 | 68 | `traicay187.com` | `traicay187` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `done` | 547 / 521 / 22 / 4 | C1 FAIL->R2 `PASS_WITH_FLAGS`->R3 / C2/C3 `PASS_WITH_FLAGS` | `ffccd51` |
-| 69 | `traicayhaiminh.vn` | `traicayhaiminh` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `skipped` | 0 / 0 / 0 / 0 | C3 `PLACEHOLDER_SITE` (`0111.111.111`, `111 Đường số 1, Phường 1, TP. Hồ Chí Minh`, `11111111@traicayhaiminh.vn`, không có MST, `/cart/` mặc định EN) | `PENDING_HASH` |
+| 69 | `traicayhaiminh.vn` | `traicayhaiminh` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `skipped` | 0 / 0 / 0 / 0 | C3 `PLACEHOLDER_SITE` (`0111.111.111`, `111 Đường số 1, Phường 1, TP. Hồ Chí Minh`, `11111111@traicayhaiminh.vn`, không có MST, `/cart/` mặc định EN) | `b883a34` |
 | 70 | `traicaynhapkhausg.com` | `traicaynhapkhausg` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 183 / 175 / 7 / 1 | C1 FAIL->R2 verified / C2/C3 `PASS_WITH_FLAGS` | `45214cd` |
 | 71 | `traicayxanh.vn` | `traicayxanh` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 298 / 246 / 52 / 0 | C1 FAIL->R2/R3->R4 verified / C2/C3 `PASS_WITH_FLAGS` | `a9a4e23` |
 | 72 | `veemart.vn` | `veemart` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | Haravan/Sapo JSON API | `done` | 66 / 63 / 0 / 3 | C1 FAIL->R2 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` | `da5231a` |
