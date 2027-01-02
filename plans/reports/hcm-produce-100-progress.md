@@ -12,7 +12,7 @@
 | 3 | `hungthinhfood.com` | `hungthinhfood` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (SSR `/bang-gia` table) | `done` | 278 / 235 / 42 / 1 | C1 R1->R2 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (respects `Disallow: /api/`, `VAT=None`) | `a5f199e` |
 | 4 | `phanphoithucpham.com.vn` | `phanphoithucpham` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (SSR category cards) | `done` | 143 / 117 / 26 / 0 | C1 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `eba4660` |
 | 5 | `tdgmart.com` | `tdgmart` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (web công khai) | `queued` | - | - | - |
-| 6 | `thucphamnhanh.com` | `thucphamnhanh` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (web công khai) | `queued` | - | - | - |
+| 6 | `thucphamnhanh.com` | `thucphamnhanh` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (Flatsome WooCommerce SSR) | `done` | 318 / 274 / 44 / 0 | C1 R1->R2->R3 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=True`) | `PENDING_HASH` |
 | 7 | `chomienque.com` | `chomienque` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `done` | 304 / 229 / 74 / 1 | C1 FAIL->R2 `PASS_WITH_FLAGS` / C2 FAIL->fixed / C3 `PASS_WITH_FLAGS` | `6660a03` |
 | 8 | `chosachaloha.vn` | `chosachaloha` | Rau củ & nông sản sạch / Đà Lạt | WooCommerce Store API (JSON) | `done` | 257 / 123 / 133 / 1 | C1 FAIL->R2 `PASS_WITH_FLAGS` / C2/C3 `PASS_WITH_FLAGS` | `6e9ca6a` |
 | 9 | `dacsandalat.com.vn` | `dacsandalat` | Rau củ & nông sản sạch / Đà Lạt | WooCommerce Store API (JSON) | `done` | 134 / 99 / 34 / 1 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | `0a09068` |
@@ -39,7 +39,7 @@
 | 30 | `mekonggourmet.com` | `mekonggourmet` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `done` | 787 / 710 / 48 / 29 | C1/C2 FAIL->R3 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` | `3fd7e3b` |
 | 31 | `namanmarket.com` | `namanmarket` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `done` | 10001 / 1160 / 8136 / 705 | C1 R1->R2->R3 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `70b1c2f` |
 | 32 | `sibamart.vn` | `sibamart` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `done` | 3007 / 1259 / 1502 / 246 | C1 R1->R2 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` | `b8537a8` |
-| 33 | `bachhoaxanh.com` | `bachhoaxanh` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `skipped` | 0 / 0 / 0 / 0 | C3 `BLOCKED` (`net::ERR_HTTP2_PROTOCOL_ERROR` trên `/robots.txt`, `net::ERR_TIMED_OUT` trên `/`; không bypass) | `PENDING_HASH` |
+| 33 | `bachhoaxanh.com` | `bachhoaxanh` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `skipped` | 0 / 0 / 0 / 0 | C3 `BLOCKED` (`net::ERR_HTTP2_PROTOCOL_ERROR` trên `/robots.txt`, `net::ERR_TIMED_OUT` trên `/`; không bypass) | `9db8f69` |
 | 34 | `cooponline.vn` | `cooponline` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `queued` | - | - | - |
 | 35 | `emartmall.com.vn` | `emartmall` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `queued` | - | - | - |
 | 36 | `foodmap.asia` | `foodmap` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `queued` | - | - | - |

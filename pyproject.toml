@@ -108,6 +108,7 @@ fnb-refresh-hungthinhfood = "fnb_supplier_api.scripts.refresh_hungthinhfood:main
 fnb-refresh-nongsansachphuongnam = "fnb_supplier_api.scripts.refresh_nongsansachphuongnam:main"
 fnb-refresh-orfarm = "fnb_supplier_api.scripts.refresh_orfarm:main"
 fnb-refresh-meronfarm = "fnb_supplier_api.scripts.refresh_meronfarm:main"
+fnb-refresh-thucphamnhanh = "fnb_supplier_api.scripts.refresh_thucphamnhanh:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
