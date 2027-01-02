@@ -122,6 +122,7 @@ fnb-refresh-efruit = "fnb_supplier_api.scripts.refresh_efruit:main"
 fnb-refresh-chuyensitraicay = "fnb_supplier_api.scripts.refresh_chuyensitraicay:main"
 fnb-refresh-gioquatraicayhcm = "fnb_supplier_api.scripts.refresh_gioquatraicayhcm:main"
 fnb-refresh-roots = "fnb_supplier_api.scripts.refresh_roots:main"
+fnb-refresh-kingfruit = "fnb_supplier_api.scripts.refresh_kingfruit:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]

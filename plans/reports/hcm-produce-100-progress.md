@@ -44,7 +44,7 @@
 | 35 | `emartmall.com.vn` | `emartmall` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (OpenCart SSR) | `done` | 388 / 357 / 31 / 0 | C1 R1->R2 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `5b4a5b7` |
 | 36 | `foodmap.asia` | `foodmap` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (SSR product cards) | `done` | 7 / 7 / 0 / 0 | C1 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `feacd89` |
 | 37 | `kingfoodmart.com` | `kingfoodmart` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (Next.js `__NEXT_DATA__`) | `done` | 819 / 631 / 185 / 3 | C1 R1->R2->R3 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=True`) | `0c5ea53` |
-| 38 | `roots.vn` | `roots` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (embedded JSON array) | `done` | 1862 / 1862 / 0 / 0 | C1 R1->R2->R3 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (0 brand collisions, `VAT=True`) | `PENDING_HASH` |
+| 38 | `roots.vn` | `roots` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (embedded JSON array) | `done` | 1862 / 1862 / 0 / 0 | C1 R1->R2->R3 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (0 brand collisions, `VAT=True`) | `932de0f` |
 | 39 | `kieufarm.vn` | `kieufarm` | Nấm tươi & đặc sản chuyên biệt | Haravan/Sapo JSON API | `done` | 217 / 42 / 0 / 175 | C1 FAIL->R2 `PASS_WITH_FLAGS` / C2 FAIL->fixed / C3 `PASS_WITH_FLAGS` | `096f841` |
 | 40 | `lysonfarm.com` | `lysonfarm` | Nấm tươi & đặc sản chuyên biệt | WooCommerce Store API (JSON) | `skipped` | 0 / 0 / 0 / 0 | C3 `OUTSIDE_HCM` (`CTCP XNK Lý Sơn Farm`, MST `4300881437`, chỉ có Lý Sơn & TP Quảng Ngãi, không có chi nhánh HCM) | `0c8ca08` |
 | 41 | `nambonmua.com` | `nambonmua` | Nấm tươi & đặc sản chuyên biệt | Haravan/Sapo JSON API | `done` | 135 / 100 / 10 / 25 | C1/C2/C3 `PASS_WITH_FLAGS` | `943770a` |
@@ -94,7 +94,7 @@
 | 85 | `grandmarket.vn` | `grandmarket` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 86 | `greenspacepht.com` | `greenspacepht` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 87 | `happyfruits.vn` | `happyfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
-| 88 | `kingfruit.net` | `kingfruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 88 | `kingfruit.net` | `kingfruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (SSR category lists) | `done` | 64 / 0 / 64 / 0 | C1 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (64 gift baskets `BRAND_REQUIRED`, `VAT=None`) | `PENDING_HASH` |
 | 89 | `lovelyfruits.vn` | `lovelyfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 90 | `minhphuongfruit.com` | `minhphuongfruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 91 | `phuongnhifruit.vn` | `phuongnhifruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
