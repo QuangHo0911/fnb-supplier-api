@@ -41,7 +41,7 @@
 | 32 | `sibamart.vn` | `sibamart` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `done` | 3007 / 1259 / 1502 / 246 | C1 R1->R2 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` | `b8537a8` |
 | 33 | `bachhoaxanh.com` | `bachhoaxanh` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `skipped` | 0 / 0 / 0 / 0 | C3 `BLOCKED` (`net::ERR_HTTP2_PROTOCOL_ERROR` trên `/robots.txt`, `net::ERR_TIMED_OUT` trên `/`; không bypass) | `9db8f69` |
 | 34 | `cooponline.vn` | `cooponline` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (Next.js SSR category pages) | `done` | 265 / 250 / 14 / 1 | C1 R1->R2 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `0557aa5` |
-| 35 | `emartmall.com.vn` | `emartmall` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (OpenCart SSR) | `done` | 388 / 357 / 31 / 0 | C1 R1->R2 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `PENDING_HASH` |
+| 35 | `emartmall.com.vn` | `emartmall` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (OpenCart SSR) | `done` | 388 / 357 / 31 / 0 | C1 R1->R2 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `5b4a5b7` |
 | 36 | `foodmap.asia` | `foodmap` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (SSR product cards) | `done` | 7 / 7 / 0 / 0 | C1 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `feacd89` |
 | 37 | `kingfoodmart.com` | `kingfoodmart` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (Next.js `__NEXT_DATA__`) | `done` | 819 / 631 / 185 / 3 | C1 R1->R2->R3 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=True`) | `0c5ea53` |
 | 38 | `roots.vn` | `roots` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `queued` | - | - | - |
@@ -86,7 +86,7 @@
 | 77 | `chuyensitraicay.com` | `chuyensitraicay` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 78 | `dt-pro.vn` | `dtpro` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 79 | `efruit.vn` | `efruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
-| 80 | `floli.vn` | `floli` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 80 | `floli.vn` | `floli` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `skipped` | 0 / 0 / 0 / 0 | C3 `SKIP_FLOWERS_ONLY` (`Công ty TNHH TOPAZ MEDIA`, GPKD `0314774533`, 157 Võ Thị Sáu Q.3 HCM; nền tảng điện hoa toàn quốc, chỉ có 38 giỏ quà trái cây kèm hoa tươi, 0 rau củ/trái cây kg) | `PENDING_HASH` |
 | 81 | `fruitstt.vn` | `fruitstt` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 82 | `gioquatraicaygiatot.com` | `gioquatraicaygiatot` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 83 | `gioquatraicayhcm.com` | `gioquatraicayhcm` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
