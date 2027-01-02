@@ -2,7 +2,7 @@
 
 - **Baseline commit:** `3f4690f`
 - **Source list:** `/Users/apple/Artifacts/fnb-supplier-api/hcm_100_produce_suppliers.json`
-- **Total suppliers:** 100 (`2` already done: `kamereo`, `organica` · `98` queued)
+- **Total suppliers:** 100 (`100` settled: `2` baseline + `86` ingested + `12` verified skips · `0` queued)
 - **Disk free at start:** `9.2Gi`
 
 | # | Domain | Slug | Nhóm | Access | Status | Raw / Off / Pend / Disc | Checkers (C1/C2/C3) | Commit / Note |
@@ -87,7 +87,7 @@
 | 78 | `dt-pro.vn` | `dtpro` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (SSR `/san-pham`) | `done` | 24 / 24 / 0 / 0 | C1 R1->R2 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=False`, `5%`) | `16b1b5a` |
 | 79 | `efruit.vn` | `efruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (AngularJS SSR `/vi/trai-cay-kg`) | `done` | 86 / 66 / 20 / 0 | C1 R1->R2 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=False`, `8%`) | `060f55f` |
 | 80 | `floli.vn` | `floli` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `skipped` | 0 / 0 / 0 / 0 | C3 `SKIP_FLOWERS_ONLY` (`Công ty TNHH TOPAZ MEDIA`, GPKD `0314774533`, 157 Võ Thị Sáu Q.3 HCM; nền tảng điện hoa toàn quốc, chỉ có 38 giỏ quà trái cây kèm hoa tươi, 0 rau củ/trái cây kg) | `c983bd8` |
-| 81 | `fruitstt.vn` | `fruitstt` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (WooCommerce SSR paginated) | `done` | 59 / 54 / 5 / 0 | C1 R1->R2 `PASS` / C2 R2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`Crawl-Delay: 10`, `VAT=None`) | `PENDING_HASH` |
+| 81 | `fruitstt.vn` | `fruitstt` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (WooCommerce SSR paginated) | `done` | 59 / 54 / 5 / 0 | C1 R1->R2 `PASS` / C2 R2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`Crawl-Delay: 10`, `VAT=None`) | `4857946` |
 | 82 | `gioquatraicaygiatot.com` | `gioquatraicaygiatot` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (SSR category cards) | `done` | 33 / 0 / 33 / 0 | C1 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (33 gift trays/baskets `BRAND_REQUIRED`, fake MST omitted, `VAT=None`) | `1d27ed5` |
 | 83 | `gioquatraicayhcm.com` | `gioquatraicayhcm` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (SSR `/trai-cay-nhap-khau` + gift) | `done` | 226 / 17 / 209 / 0 | C1 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=True`) | `162de53` |
 | 84 | `giotraicaynhapkhau.vn` | `giotraicaynhapkhau` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (SSR static collections) | `done` | 143 / 0 / 143 / 0 | C1 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (143 gift baskets `BRAND_REQUIRED`, respects `Disallow: /*?page*`, `VAT=None`) | `ecb0c87` |
