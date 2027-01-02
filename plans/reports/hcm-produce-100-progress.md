@@ -20,7 +20,7 @@
 | 11 | `dalatgapstore.com` | `dalatgapstore` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `done` | 150 / 139 / 11 / 0 | C1 FAIL->fixed R2 / C2/C3 `PASS_WITH_FLAGS` | `c011b4b` |
 | 12 | `fsf.com.vn` | `fsf` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `done` | 572 / 545 / 27 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | `c1cf772` |
 | 13 | `langbiangfarm.com.vn` | `langbiangfarm` | Rau củ & nông sản sạch / Đà Lạt | WooCommerce Store API (JSON) | `done` | 28 / 24 / 1 / 3 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | `bf42f26` |
-| 14 | `nongsandungha.com` | `nongsandungha` | Rau củ & nông sản sạch / Đà Lạt | WooCommerce Store API (JSON) | `done` | 3020 / 782 / 1749 / 489 | C1 R1->R2->R3->R4 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (HCM-only variations, `VAT=None`) | `PENDING_HASH` |
+| 14 | `nongsandungha.com` | `nongsandungha` | Rau củ & nông sản sạch / Đà Lạt | WooCommerce Store API (JSON) | `done` | 3020 / 782 / 1749 / 489 | C1 R1->R2->R3->R4 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (HCM-only variations, `VAT=None`) | `fb7f7d3` |
 | 15 | `organica.vn` | `organica` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `done_baseline` | 242 / 227 / 3 / 12 | baseline | `5495fe1` |
 | 16 | `organicfood.vn` | `organicfood` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `done` | 1178 / 1081 / 33 / 64 | C1/C2 FAIL->R3 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` | `f4bf940` |
 | 17 | `organicmart.com.vn` | `organicmart` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `done` | 571 / 424 / 113 / 34 | C1 FAIL->R2 FAIL->R3 `PASS_WITH_FLAGS` / C2 FAIL->fixed / C3 `PASS_WITH_FLAGS` | `ae6cfea` |
@@ -54,7 +54,7 @@
 | 45 | `yuthfarmandfoods.com` | `yuthfarmandfoods` | Nấm tươi & đặc sản chuyên biệt | Haravan/Sapo JSON API | `done` | 567 / 538 / 0 / 29 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | `e1e7838` |
 | 46 | `lysonfoods.com` | `lysonfoods` | Nấm tươi & đặc sản chuyên biệt | HTML (web công khai) | `queued` | - | - | - |
 | 47 | `meronfarm.vn` | `meronfarm` | Nấm tươi & đặc sản chuyên biệt | HTML (web công khai) | `queued` | - | - | - |
-| 48 | `nongsanbaolam.vn` | `nongsanbaolam` | Nấm tươi & đặc sản chuyên biệt | HTML (web công khai) | `queued` | - | - | - |
+| 48 | `nongsanbaolam.vn` | `nongsanbaolam` | Nấm tươi & đặc sản chuyên biệt | WooCommerce Store API (JSON, hidden in Tier B) | `done` | 305 / 234 / 70 / 1 | C1 R1->R2 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`Crawl-delay: 10`, `VAT=None`) | `PENDING_HASH` |
 | 49 | `anfruits.vn` | `anfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 416 / 416 / 0 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` | `07ef5ca` |
 | 50 | `casana.vn` | `casana` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 12 / 12 / 0 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` | `4a50623` |
 | 51 | `giotraicayquatang.com` | `giotraicayquatang` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `skipped` | 0 / 0 / 0 / 0 | C3 `SKIP_SEO_SPAM` (site vệ tinh SEO, logo `LUXE FRUITS`, rò rỉ nội dung copy từ `dienhoa.net.vn`, `/lien-he/` `Số 123 Đường ABC, Quận 1`, không MST/pháp nhân, thiếu mô tả quy cách) | `0cc6594` |
