@@ -158,6 +158,8 @@ BRAND_CANONICAL_ALIASES: dict[str, str] = {
     "charles-heidsieck": "Charles Heidsieck",
     "champagne-dom-perignon": "Dom Perignon",
     "dom-perignon": "Dom Perignon",
+    # Produce supplier legal-entity casing alias (CÔNG TY TNHH TM DV VIFOOD).
+    "vifood": "VIFOOD",
 }
 
 
