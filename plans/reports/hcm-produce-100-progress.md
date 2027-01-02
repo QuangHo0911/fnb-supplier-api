@@ -9,7 +9,7 @@
 |---|---|---|---|---|---|---|---|---|
 | 1 | `kamereo.vn` | `kamereo` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | GraphQL (đã nạp master.db) | `done_baseline` | master.db (HCM: 2444) | baseline | `9861be7` |
 | 2 | `thucphamtantai.com` | `thucphamtantai` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | WooCommerce Store API (JSON) | `done` | 1136 / 820 / 316 / 0 | C1 FAIL->R2 `PASS_WITH_FLAGS`->R3 / C2/C3 `PASS_WITH_FLAGS` | `6675a6e` |
-| 3 | `hungthinhfood.com` | `hungthinhfood` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (SSR `/bang-gia` table) | `done` | 278 / 235 / 42 / 1 | C1 R1->R2 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (respects `Disallow: /api/`, `VAT=None`) | `PENDING_HASH` |
+| 3 | `hungthinhfood.com` | `hungthinhfood` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (SSR `/bang-gia` table) | `done` | 278 / 235 / 42 / 1 | C1 R1->R2 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (respects `Disallow: /api/`, `VAT=None`) | `a5f199e` |
 | 4 | `phanphoithucpham.com.vn` | `phanphoithucpham` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (SSR category cards) | `done` | 143 / 117 / 26 / 0 | C1 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `eba4660` |
 | 5 | `tdgmart.com` | `tdgmart` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (web công khai) | `queued` | - | - | - |
 | 6 | `thucphamnhanh.com` | `thucphamnhanh` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (web công khai) | `queued` | - | - | - |
@@ -52,7 +52,7 @@
 | 43 | `namxanh.vn` | `namxanh` | Nấm tươi & đặc sản chuyên biệt | WooCommerce Store API (JSON) | `done` | 250 / 240 / 0 / 10 | C1 FAIL->fixed R2 / C2/C3 `PASS_WITH_FLAGS` | `e773bf5` |
 | 44 | `traicaydonglanh.com` | `traicaydonglanh` | Nấm tươi & đặc sản chuyên biệt | WooCommerce Store API (JSON) | `done` | 12 / 12 / 0 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | `79e4177` |
 | 45 | `yuthfarmandfoods.com` | `yuthfarmandfoods` | Nấm tươi & đặc sản chuyên biệt | Haravan/Sapo JSON API | `done` | 567 / 538 / 0 / 29 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | `e1e7838` |
-| 46 | `lysonfoods.com` | `lysonfoods` | Nấm tươi & đặc sản chuyên biệt | HTML (web công khai) | `queued` | - | - | - |
+| 46 | `lysonfoods.com` | `lysonfoods` | Nấm tươi & đặc sản chuyên biệt | HTML (web công khai) | `skipped` | 0 / 0 / 0 / 0 | C3 `OUTSIDE_HCM` (`LÝ SƠN FOODS - BGG VIỆT NAM`, MST `0313642076`, trụ sở chỉ Lý Sơn & Quảng Ngãi, chi nhánh `(đang cập nhật)`, TP.HCM ship máy bay/nhà xe) | `PENDING_HASH` |
 | 47 | `meronfarm.vn` | `meronfarm` | Nấm tươi & đặc sản chuyên biệt | HTML (web công khai) | `queued` | - | - | - |
 | 48 | `nongsanbaolam.vn` | `nongsanbaolam` | Nấm tươi & đặc sản chuyên biệt | WooCommerce Store API (JSON, hidden in Tier B) | `done` | 305 / 234 / 70 / 1 | C1 R1->R2 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`Crawl-delay: 10`, `VAT=None`) | `2e5551f` |
 | 49 | `anfruits.vn` | `anfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 416 / 416 / 0 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` | `07ef5ca` |
