@@ -10,7 +10,7 @@
 | 1 | `kamereo.vn` | `kamereo` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | GraphQL (đã nạp master.db) | `done_baseline` | master.db (HCM: 2444) | baseline | `9861be7` |
 | 2 | `thucphamtantai.com` | `thucphamtantai` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | WooCommerce Store API (JSON) | `done` | 1136 / 820 / 316 / 0 | C1 FAIL->R2 `PASS_WITH_FLAGS`->R3 / C2/C3 `PASS_WITH_FLAGS` | `6675a6e` |
 | 3 | `hungthinhfood.com` | `hungthinhfood` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (web công khai) | `queued` | - | - | - |
-| 4 | `phanphoithucpham.com.vn` | `phanphoithucpham` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (web công khai) | `queued` | - | - | - |
+| 4 | `phanphoithucpham.com.vn` | `phanphoithucpham` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (SSR category cards) | `done` | 143 / 117 / 26 / 0 | C1 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `PENDING_HASH` |
 | 5 | `tdgmart.com` | `tdgmart` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (web công khai) | `queued` | - | - | - |
 | 6 | `thucphamnhanh.com` | `thucphamnhanh` | Cung cấp sỉ rau củ quả (B2B / nhà hàng) | HTML (web công khai) | `queued` | - | - | - |
 | 7 | `chomienque.com` | `chomienque` | Rau củ & nông sản sạch / Đà Lạt | Haravan/Sapo JSON API | `done` | 304 / 229 / 74 / 1 | C1 FAIL->R2 `PASS_WITH_FLAGS` / C2 FAIL->fixed / C3 `PASS_WITH_FLAGS` | `6660a03` |
@@ -100,7 +100,7 @@
 | 91 | `phuongnhifruit.vn` | `phuongnhifruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 92 | `traicay130.vn` | `traicay130` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 93 | `traicay4u.vn` | `traicay4u` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
-| 94 | `traicayhoabien.com` | `traicayhoabien` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON, hidden in Tier B) | `done` | 5817 / 589 / 3662 / 1566 | C1 R1->R2 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `PENDING_HASH` |
+| 94 | `traicayhoabien.com` | `traicayhoabien` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON, hidden in Tier B) | `done` | 5817 / 589 / 3662 / 1566 | C1 R1->R2 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `3f6ac60` |
 | 95 | `traicayhuybao.com` | `traicayhuybao` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 96 | `traicaynhapkhauhcm.com` | `traicaynhapkhauhcm` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 97 | `traicaysach7fruit.com` | `traicaysach7fruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
