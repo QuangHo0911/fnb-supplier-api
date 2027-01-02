@@ -54,7 +54,7 @@
 | 45 | `yuthfarmandfoods.com` | `yuthfarmandfoods` | Nấm tươi & đặc sản chuyên biệt | Haravan/Sapo JSON API | `done` | 567 / 538 / 0 / 29 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | `e1e7838` |
 | 46 | `lysonfoods.com` | `lysonfoods` | Nấm tươi & đặc sản chuyên biệt | HTML (web công khai) | `queued` | - | - | - |
 | 47 | `meronfarm.vn` | `meronfarm` | Nấm tươi & đặc sản chuyên biệt | HTML (web công khai) | `queued` | - | - | - |
-| 48 | `nongsanbaolam.vn` | `nongsanbaolam` | Nấm tươi & đặc sản chuyên biệt | WooCommerce Store API (JSON, hidden in Tier B) | `done` | 305 / 234 / 70 / 1 | C1 R1->R2 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`Crawl-delay: 10`, `VAT=None`) | `PENDING_HASH` |
+| 48 | `nongsanbaolam.vn` | `nongsanbaolam` | Nấm tươi & đặc sản chuyên biệt | WooCommerce Store API (JSON, hidden in Tier B) | `done` | 305 / 234 / 70 / 1 | C1 R1->R2 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`Crawl-delay: 10`, `VAT=None`) | `2e5551f` |
 | 49 | `anfruits.vn` | `anfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 416 / 416 / 0 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` | `07ef5ca` |
 | 50 | `casana.vn` | `casana` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 12 / 12 / 0 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` | `4a50623` |
 | 51 | `giotraicayquatang.com` | `giotraicayquatang` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `skipped` | 0 / 0 / 0 / 0 | C3 `SKIP_SEO_SPAM` (site vệ tinh SEO, logo `LUXE FRUITS`, rò rỉ nội dung copy từ `dienhoa.net.vn`, `/lien-he/` `Số 123 Đường ABC, Quận 1`, không MST/pháp nhân, thiếu mô tả quy cách) | `0cc6594` |
@@ -100,7 +100,7 @@
 | 91 | `phuongnhifruit.vn` | `phuongnhifruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 92 | `traicay130.vn` | `traicay130` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 93 | `traicay4u.vn` | `traicay4u` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
-| 94 | `traicayhoabien.com` | `traicayhoabien` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 94 | `traicayhoabien.com` | `traicayhoabien` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON, hidden in Tier B) | `done` | 5817 / 589 / 3662 / 1566 | C1 R1->R2 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `PENDING_HASH` |
 | 95 | `traicayhuybao.com` | `traicayhuybao` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 96 | `traicaynhapkhauhcm.com` | `traicaynhapkhauhcm` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 97 | `traicaysach7fruit.com` | `traicaysach7fruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
