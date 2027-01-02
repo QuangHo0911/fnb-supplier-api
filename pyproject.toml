@@ -124,6 +124,7 @@ fnb-refresh-gioquatraicayhcm = "fnb_supplier_api.scripts.refresh_gioquatraicayhc
 fnb-refresh-roots = "fnb_supplier_api.scripts.refresh_roots:main"
 fnb-refresh-kingfruit = "fnb_supplier_api.scripts.refresh_kingfruit:main"
 fnb-refresh-gioquatraicaygiatot = "fnb_supplier_api.scripts.refresh_gioquatraicaygiatot:main"
+fnb-refresh-grandmarket = "fnb_supplier_api.scripts.refresh_grandmarket:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
