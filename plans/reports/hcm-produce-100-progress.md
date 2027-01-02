@@ -39,7 +39,7 @@
 | 30 | `mekonggourmet.com` | `mekonggourmet` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `done` | 787 / 710 / 48 / 29 | C1/C2 FAIL->R3 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` | `3fd7e3b` |
 | 31 | `namanmarket.com` | `namanmarket` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `done` | 10001 / 1160 / 8136 / 705 | C1 R1->R2->R3 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `70b1c2f` |
 | 32 | `sibamart.vn` | `sibamart` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `done` | 3007 / 1259 / 1502 / 246 | C1 R1->R2 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` | `b8537a8` |
-| 33 | `bachhoaxanh.com` | `bachhoaxanh` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `queued` | - | - | - |
+| 33 | `bachhoaxanh.com` | `bachhoaxanh` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `skipped` | 0 / 0 / 0 / 0 | C3 `BLOCKED` (`net::ERR_HTTP2_PROTOCOL_ERROR` trên `/robots.txt`, `net::ERR_TIMED_OUT` trên `/`; không bypass) | `PENDING_HASH` |
 | 34 | `cooponline.vn` | `cooponline` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `queued` | - | - | - |
 | 35 | `emartmall.com.vn` | `emartmall` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `queued` | - | - | - |
 | 36 | `foodmap.asia` | `foodmap` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `queued` | - | - | - |
@@ -53,7 +53,7 @@
 | 44 | `traicaydonglanh.com` | `traicaydonglanh` | Nấm tươi & đặc sản chuyên biệt | WooCommerce Store API (JSON) | `done` | 12 / 12 / 0 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | `79e4177` |
 | 45 | `yuthfarmandfoods.com` | `yuthfarmandfoods` | Nấm tươi & đặc sản chuyên biệt | Haravan/Sapo JSON API | `done` | 567 / 538 / 0 / 29 | C1/C2/C3 `PASS_WITH_FLAGS` (fixed R2) | `e1e7838` |
 | 46 | `lysonfoods.com` | `lysonfoods` | Nấm tươi & đặc sản chuyên biệt | HTML (web công khai) | `skipped` | 0 / 0 / 0 / 0 | C3 `OUTSIDE_HCM` (`LÝ SƠN FOODS - BGG VIỆT NAM`, MST `0313642076`, trụ sở chỉ Lý Sơn & Quảng Ngãi, chi nhánh `(đang cập nhật)`, TP.HCM ship máy bay/nhà xe) | `cd40bcd` |
-| 47 | `meronfarm.vn` | `meronfarm` | Nấm tươi & đặc sản chuyên biệt | HTML (SSR non-query category pages) | `done` | 363 / 306 / 57 / 0 | C1 R1->R2 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (respects `Disallow: /*?*page=`, `VAT=None`) | `PENDING_HASH` |
+| 47 | `meronfarm.vn` | `meronfarm` | Nấm tươi & đặc sản chuyên biệt | HTML (SSR non-query category pages) | `done` | 363 / 306 / 57 / 0 | C1 R1->R2 `PASS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (respects `Disallow: /*?*page=`, `VAT=None`) | `87afbf8` |
 | 48 | `nongsanbaolam.vn` | `nongsanbaolam` | Nấm tươi & đặc sản chuyên biệt | WooCommerce Store API (JSON, hidden in Tier B) | `done` | 305 / 234 / 70 / 1 | C1 R1->R2 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`Crawl-delay: 10`, `VAT=None`) | `2e5551f` |
 | 49 | `anfruits.vn` | `anfruits` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 416 / 416 / 0 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` | `07ef5ca` |
 | 50 | `casana.vn` | `casana` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | WooCommerce Store API (JSON) | `done` | 12 / 12 / 0 / 0 | C1/C2/C3 `PASS_WITH_FLAGS` | `4a50623` |
