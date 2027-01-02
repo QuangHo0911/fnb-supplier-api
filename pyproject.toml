@@ -114,6 +114,7 @@ fnb-refresh-cooponline = "fnb_supplier_api.scripts.refresh_cooponline:main"
 fnb-refresh-tdgmart = "fnb_supplier_api.scripts.refresh_tdgmart:main"
 fnb-refresh-chohuuco = "fnb_supplier_api.scripts.refresh_chohuuco:main"
 fnb-refresh-foodmap = "fnb_supplier_api.scripts.refresh_foodmap:main"
+fnb-refresh-kingfoodmart = "fnb_supplier_api.scripts.refresh_kingfoodmart:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
