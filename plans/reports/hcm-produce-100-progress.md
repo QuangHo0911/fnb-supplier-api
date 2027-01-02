@@ -37,7 +37,7 @@
 | 28 | `farmersmarket.vn` | `farmersmarket` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `done` | 5220 / 2044 / 2712 / 464 | C1 R1->R2->R3 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` | `30fa4bd` |
 | 29 | `homefarm.vn` | `homefarm` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `done` | 785 / 649 / 136 / 0 | C1 FAIL->R2 FAIL->R3 verified / C2 FAIL->fixed / C3 `PASS_WITH_FLAGS` | `39607b9` |
 | 30 | `mekonggourmet.com` | `mekonggourmet` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `done` | 787 / 710 / 48 / 29 | C1/C2 FAIL->R3 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` | `3fd7e3b` |
-| 31 | `namanmarket.com` | `namanmarket` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `queued` | - | - | - |
+| 31 | `namanmarket.com` | `namanmarket` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `done` | 10001 / 1160 / 8136 / 705 | C1 R1->R2->R3 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `PENDING_HASH` |
 | 32 | `sibamart.vn` | `sibamart` | Siêu thị & chuỗi thực phẩm tươi sống | Haravan/Sapo JSON API | `done` | 3007 / 1259 / 1502 / 246 | C1 R1->R2 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` | `b8537a8` |
 | 33 | `bachhoaxanh.com` | `bachhoaxanh` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `queued` | - | - | - |
 | 34 | `cooponline.vn` | `cooponline` | Siêu thị & chuỗi thực phẩm tươi sống | HTML (web công khai) | `queued` | - | - | - |

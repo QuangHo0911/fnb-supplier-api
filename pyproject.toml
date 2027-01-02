@@ -99,6 +99,8 @@ fnb-refresh-three-sach = "fnb_supplier_api.scripts.refresh_three_sach:main"
 fnb-refresh-sibamart = "fnb_supplier_api.scripts.refresh_sibamart:main"
 fnb-refresh-farmersmarket = "fnb_supplier_api.scripts.refresh_farmersmarket:main"
 fnb-refresh-vitaminhouse = "fnb_supplier_api.scripts.refresh_vitaminhouse:main"
+fnb-refresh-namanmarket = "fnb_supplier_api.scripts.refresh_namanmarket:main"
+fnb-refresh-nongsandungha = "fnb_supplier_api.scripts.refresh_nongsandungha:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
