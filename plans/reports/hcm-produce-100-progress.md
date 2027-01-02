@@ -104,6 +104,6 @@
 | 95 | `traicayhuybao.com` | `traicayhuybao` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (SSR category cards) | `done` | 59 / 19 / 40 / 0 | C1 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `684c0bd` |
 | 96 | `traicaynhapkhauhcm.com` | `traicaynhapkhauhcm` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
 | 97 | `traicaysach7fruit.com` | `traicaysach7fruit` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `skipped` | 0 / 0 / 0 / 0 | C3 `NO_PUBLIC_PRICE` (tất cả trái cây tươi/đặc sản hiện `"Giá: Liên hệ"`, `MẬN HẬU` lỗi `"Giá: 90 VNĐ"`, không có đơn vị/trọng lượng) | `fc3d6a7` |
-| 98 | `traicaytonyteo.com` | `traicaytonyteo` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
+| 98 | `traicaytonyteo.com` | `traicaytonyteo` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (SSR category cards) | `done` | 66 / 64 / 2 / 0 | C1 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `PENDING_HASH` |
 | 99 | `tu-farm.com` | `tufarm` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (web công khai) | `queued` | - | - | - |
-| 100 | `vuatraicaysi.com` | `vuatraicaysi` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (SSR category lists) | `done` | 19 / 19 / 0 / 0 | C1 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `PENDING_HASH` |
+| 100 | `vuatraicaysi.com` | `vuatraicaysi` | Trái cây tươi, nhập khẩu & giỏ quà trái cây | HTML (SSR category lists) | `done` | 19 / 19 / 0 / 0 | C1 `PASS_WITH_FLAGS` / C2 `PASS_WITH_FLAGS` / C3 `PASS_WITH_FLAGS` (`VAT=None`) | `7259eea` |

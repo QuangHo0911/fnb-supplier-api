@@ -130,6 +130,7 @@ fnb-refresh-lovelyfruits = "fnb_supplier_api.scripts.refresh_lovelyfruits:main"
 fnb-refresh-minhphuongfruit = "fnb_supplier_api.scripts.refresh_minhphuongfruit:main"
 fnb-refresh-traicayhuybao = "fnb_supplier_api.scripts.refresh_traicayhuybao:main"
 fnb-refresh-vuatraicaysi = "fnb_supplier_api.scripts.refresh_vuatraicaysi:main"
+fnb-refresh-traicaytonyteo = "fnb_supplier_api.scripts.refresh_traicaytonyteo:main"
 fnb-verify-gate = "fnb_supplier_api.scripts.verify_supplier_gate:main"
 
 [build-system]
